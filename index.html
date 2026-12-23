@@ -81,7 +81,7 @@
     </div>
   </div>
 
-  <!-- En Üst Banner (Mevcut Logo, Temiz Hijyen Şeridi) -->
+  <!-- En Üst Banner -->
   <header id="topBannerHeader" class="hidden bg-white/95 backdrop-blur-md sticky top-0 z-30 border-b border-sky-200 shadow-sm">
     <div id="topBannerBtn" class="max-w-5xl mx-auto cursor-pointer overflow-hidden py-1.5 px-3 flex justify-center">
       <img
@@ -192,7 +192,7 @@
       <div class="p-5 overflow-y-auto">
         <div class="flex items-start justify-between gap-3 mb-2">
           <h3 id="detailTitle" class="text-lg font-bold text-white"></h3>
-          <span id="detailPrice" class="text-lg font-extrabold text-amber-300 whitespace-nowrap"></span>
+          <div id="detailPrice" class="text-lg font-extrabold text-amber-300 whitespace-nowrap text-right"></div>
         </div>
         <p id="detailDesc" class="text-sm text-sky-100/90 whitespace-pre-line mb-4"></p>
         <div class="flex flex-wrap gap-2">
@@ -327,6 +327,20 @@
                 </label>
               </div>
             </div>
+
+            <!-- Ekstra KDV Ayar Ekranı -->
+            <div class="bg-[#0c4a6e]/70 border border-sky-300/25 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+                <input id="prodVatEnabled" type="checkbox" class="w-4 h-4 accent-amber-400 rounded" />
+                <span class="text-xs sm:text-sm font-bold text-white">Artı KDV Uygula</span>
+                <span class="text-[11px] text-amber-300 font-semibold">(+KDV notu eklenir)</span>
+              </label>
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-sky-100 font-semibold">KDV %</span>
+                <input id="prodVatRate" type="number" min="0" max="100" step="1" value="20" class="w-20 px-2.5 py-1.5 text-sm bg-[#082f49] text-white border border-white/20 rounded-lg text-center font-bold" />
+              </div>
+            </div>
+
             <textarea id="prodDesc" rows="2" placeholder="Ölçü, adet, kullanım alanı..." class="w-full px-3 py-2 text-sm bg-[#0c4a6e] text-white border border-white/20 rounded-lg"></textarea>
             <div class="flex justify-end">
               <button type="submit" class="bg-amber-400 text-slate-950 text-sm font-bold px-4 py-2 rounded-lg">Kaydet</button>
@@ -438,10 +452,10 @@
           phone: '', instagram: '', address: '', logo: '', adminPass: '1234'
         },
         products: [
-          { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
-          { id: 'p2', category: 'deterjan', name: 'Yüzey Temizleyici 20 L', price: '650 TL', img: FALLBACK_IMG, desc: 'Endüstriyel kullanım.' },
-          { id: 'p3', category: 'cop-poseti', name: 'Jumbo Çöp Poşeti', price: '95 TL', img: FALLBACK_IMG, desc: '80x110 cm dayanıklı.' },
-          { id: 'p4', category: 'arac-gerec', name: 'Mikrofiber Mop Seti', price: '310 TL', img: FALLBACK_IMG, desc: '40 cm profesyonel mop.' }
+          { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', vatEnabled: false, vatRate: 20, img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
+          { id: 'p2', category: 'deterjan', name: 'Yüzey Temizleyici 20 L', price: '650 TL', vatEnabled: false, vatRate: 20, img: FALLBACK_IMG, desc: 'Endüstriyel kullanım.' },
+          { id: 'p3', category: 'cop-poseti', name: 'Jumbo Çöp Poşeti', price: '95 TL', vatEnabled: false, vatRate: 20, img: FALLBACK_IMG, desc: '80x110 cm dayanıklı.' },
+          { id: 'p4', category: 'arac-gerec', name: 'Mikrofiber Mop Seti', price: '310 TL', vatEnabled: false, vatRate: 20, img: FALLBACK_IMG, desc: '40 cm profesyonel mop.' }
         ]
       };
 
@@ -452,21 +466,9 @@
       var toastTimer = null;
       var pullInFlight = false;
 
-      // Kırpma durumu
       var cropState = {
-        mode: 'product', // 'product' | 'logo'
-        img: null,
-        ratio: 1.333,
-        zoom: 1,
-        panX: 0,
-        panY: 0,
-        rotation: 0,
-        flipX: 1,
-        brightness: 100,
-        contrast: 100,
-        dragging: false,
-        lastX: 0,
-        lastY: 0
+        mode: 'product', img: null, ratio: 1.333, zoom: 1, panX: 0, panY: 0,
+        rotation: 0, flipX: 1, brightness: 100, contrast: 100, dragging: false, lastX: 0, lastY: 0
       };
 
       function $(id) { return document.getElementById(id); }
@@ -476,6 +478,36 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
       }
+
+      // KDV hesaplama yardımcıları
+      function parsePriceValue(priceStr) {
+        var raw = String(priceStr || '').trim();
+        var match = raw.match(/(\d+(?:[.,]\d+)?)/);
+        if (!match) return null;
+        var num = parseFloat(match[1].replace(',', '.'));
+        if (isNaN(num)) return null;
+        var suffix = raw.slice(match.index + match[1].length).trim();
+        return { num: num, suffix: suffix };
+      }
+      function formatNumberTR(num) {
+        var rounded = Math.round(num * 100) / 100;
+        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace('.', ',');
+      }
+      function applyVatToPriceString(priceStr, rate) {
+        var parsed = parsePriceValue(priceStr);
+        if (!parsed) return priceStr;
+        var vatRate = (typeof rate === 'number' && !isNaN(rate)) ? rate : 20;
+        var nextNum = parsed.num * (1 + vatRate / 100);
+        return formatNumberTR(nextNum) + (parsed.suffix ? ' ' + parsed.suffix : ' TL');
+      }
+      function renderPriceHtml(p, compact) {
+        var base = p.price || '';
+        var vatBadge = p.vatEnabled
+          ? ' <span class="' + (compact ? 'text-[10px]' : 'text-xs') + ' font-semibold text-teal-200 bg-teal-400/15 border border-teal-300/30 px-1.5 py-0.5 rounded align-middle">artı KDV</span>'
+          : '';
+        return '<span>' + base + '</span>' + vatBadge;
+      }
+
       function normalizeInstagramUrl(val) {
         var raw = (val || '').trim();
         if (!raw) return '';
@@ -497,6 +529,9 @@
       function normalize(raw) {
         if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_DATA));
         var prods = Array.isArray(raw.products) ? raw.products : (raw.products && typeof raw.products === 'object' ? Object.values(raw.products) : JSON.parse(JSON.stringify(DEFAULT_DATA.products)));
+        prods = prods.map(function (p) {
+          return Object.assign({ vatEnabled: false, vatRate: 20 }, p);
+        });
         return { settings: Object.assign({}, DEFAULT_DATA.settings, raw.settings || {}), products: prods };
       }
       function persist(msg) {
@@ -542,113 +577,71 @@
 
       // Kırpma & Düzenleme Motoru
       function getCropDimensions() {
-        var maxW = 440;
-        var maxH = 300;
+        var maxW = 440, maxH = 300;
         if (!cropState.ratio) return { w: maxW, h: maxH };
         if (cropState.ratio >= 1) {
-          var w = maxW;
-          var h = Math.round(w / cropState.ratio);
+          var w = maxW, h = Math.round(w / cropState.ratio);
           if (h > maxH) { h = maxH; w = Math.round(h * cropState.ratio); }
           return { w: w, h: h };
-        } else {
-          var h2 = maxH;
-          var w2 = Math.round(h2 * cropState.ratio);
-          return { w: w2, h: h2 };
         }
+        var h2 = maxH, w2 = Math.round(h2 * cropState.ratio);
+        return { w: w2, h: h2 };
       }
-
       function renderCropCanvas(forExport) {
-        var img = cropState.img;
-        if (!img) return;
+        var img = cropState.img; if (!img) return;
         var dims = getCropDimensions();
         var outW = forExport ? (cropState.mode === 'logo' ? 512 : 900) : dims.w;
         var outH = forExport ? (cropState.mode === 'logo' ? Math.round(512 / (cropState.ratio || 1)) : Math.round(900 / (cropState.ratio || 1.333))) : dims.h;
         var scaleFactor = forExport ? (outW / dims.w) : 1;
-
         var c = forExport ? document.createElement('canvas') : $('cropCanvas');
-        c.width = outW;
-        c.height = outH;
+        c.width = outW; c.height = outH;
         var ctx = c.getContext('2d');
-
         ctx.fillStyle = cropState.mode === 'logo' ? '#ffffff' : '#020617';
         ctx.fillRect(0, 0, outW, outH);
-
         ctx.save();
         ctx.filter = 'brightness(' + cropState.brightness + '%) contrast(' + cropState.contrast + '%)';
         ctx.translate(outW / 2 + cropState.panX * scaleFactor, outH / 2 + cropState.panY * scaleFactor);
         ctx.rotate((cropState.rotation * Math.PI) / 180);
         ctx.scale(cropState.flipX, 1);
-
         var rad = (cropState.rotation * Math.PI) / 180;
-        var sin = Math.abs(Math.sin(rad));
-        var cos = Math.abs(Math.cos(rad));
-        var rotW = img.width * cos + img.height * sin;
-        var rotH = img.width * sin + img.height * cos;
+        var sin = Math.abs(Math.sin(rad)), cos = Math.abs(Math.cos(rad));
+        var rotW = img.width * cos + img.height * sin, rotH = img.width * sin + img.height * cos;
         var baseFit = Math.min(outW / rotW, outH / rotH);
-        var drawW = img.width * baseFit * cropState.zoom;
-        var drawH = img.height * baseFit * cropState.zoom;
-
+        var drawW = img.width * baseFit * cropState.zoom, drawH = img.height * baseFit * cropState.zoom;
         ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
         ctx.restore();
-
         if (!forExport) {
-          // İnce ızgara çizgileri
-          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(outW / 3, 0); ctx.lineTo(outW / 3, outH);
-          ctx.moveTo((outW * 2) / 3, 0); ctx.lineTo((outW * 2) / 3, outH);
-          ctx.moveTo(0, outH / 3); ctx.lineTo(outW, outH / 3);
-          ctx.moveTo(0, (outH * 2) / 3); ctx.lineTo(outW, (outH * 2) / 3);
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1; ctx.beginPath();
+          ctx.moveTo(outW / 3, 0); ctx.lineTo(outW / 3, outH); ctx.moveTo((outW * 2) / 3, 0); ctx.lineTo((outW * 2) / 3, outH);
+          ctx.moveTo(0, outH / 3); ctx.lineTo(outW, outH / 3); ctx.moveTo(0, (outH * 2) / 3); ctx.lineTo(outW, (outH * 2) / 3);
           ctx.stroke();
-
           $('cropCardPreview').src = c.toDataURL('image/jpeg', 0.85);
         }
         return c;
       }
-
       function openCropModal(file, mode) {
         var r = new FileReader();
         r.onload = function (ev) {
           var img = new Image();
           img.onload = function () {
-            cropState.mode = mode;
-            cropState.img = img;
-            cropState.ratio = mode === 'logo' ? 1 : 1.333;
-            cropState.zoom = 1;
-            cropState.panX = 0;
-            cropState.panY = 0;
-            cropState.rotation = 0;
-            cropState.flipX = 1;
-            cropState.brightness = 100;
-            cropState.contrast = 100;
-
+            cropState.mode = mode; cropState.img = img; cropState.ratio = mode === 'logo' ? 1 : 1.333;
+            cropState.zoom = 1; cropState.panX = 0; cropState.panY = 0; cropState.rotation = 0; cropState.flipX = 1;
+            cropState.brightness = 100; cropState.contrast = 100;
             $('cropModalTitle').textContent = mode === 'logo' ? 'Logoyu Kırp & Düzenle' : 'Ürün Görselini Kırp & Düzenle';
-            $('cropZoom').value = 1;
-            $('cropBrightness').value = 100;
-            $('cropContrast').value = 100;
-            $('zoomVal').textContent = '100%';
-            $('brightVal').textContent = '100%';
-            $('contrastVal').textContent = '100%';
-
+            $('cropZoom').value = 1; $('cropBrightness').value = 100; $('cropContrast').value = 100;
+            $('zoomVal').textContent = '100%'; $('brightVal').textContent = '100%'; $('contrastVal').textContent = '100%';
             document.querySelectorAll('.crop-ratio').forEach(function (btn) {
               var active = parseFloat(btn.getAttribute('data-ratio')) === cropState.ratio;
               btn.className = 'crop-ratio px-3 py-1.5 rounded-lg text-xs ' + (active ? 'font-bold bg-teal-300 text-slate-950' : 'font-semibold bg-white/15 text-white');
             });
-
-            $('cropModal').classList.remove('hidden');
-            $('cropModal').classList.add('flex');
+            $('cropModal').classList.remove('hidden'); $('cropModal').classList.add('flex');
             renderCropCanvas(false);
           };
           img.src = ev.target.result;
         };
         r.readAsDataURL(file);
       }
-
-      function closeCropModal() {
-        $('cropModal').classList.add('hidden');
-        $('cropModal').classList.remove('flex');
-      }
+      function closeCropModal() { $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); }
 
       function renderBrand() {
         var s = state.settings;
@@ -656,45 +649,26 @@
         $('heroTitle').textContent = s.companyName + ' Ürün Kataloğu';
         $('heroDesc').textContent = s.heroDesc;
         $('footerCompanyName').textContent = s.companyName;
-
         var addr = (s.address || '').trim();
-        $('footerAddressWrap').classList.toggle('hidden', !addr);
-        $('footerAddressWrap').classList.toggle('flex', !!addr);
+        $('footerAddressWrap').classList.toggle('hidden', !addr); $('footerAddressWrap').classList.toggle('flex', !!addr);
         $('footerAddressText').textContent = addr;
-
         var logoSrc = (s.logo || '').trim();
-        var topHeader = $('topBannerHeader');
-        var topImg = $('topBannerImg');
+        var topHeader = $('topBannerHeader'), topImg = $('topBannerImg');
         if (topHeader && topImg) {
           if (logoSrc) {
             topImg.onerror = function () { topHeader.classList.add('hidden'); };
-            topImg.alt = s.companyName;
-            topImg.src = logoSrc;
-            topHeader.classList.remove('hidden');
-          } else {
-            topImg.removeAttribute('src');
-            topHeader.classList.add('hidden');
-          }
+            topImg.alt = s.companyName; topImg.src = logoSrc; topHeader.classList.remove('hidden');
+          } else { topImg.removeAttribute('src'); topHeader.classList.add('hidden'); }
         }
-
-        var logoH = logoSrc
-          ? '<img src="' + logoSrc + '" alt="' + s.companyName + '" class="w-full h-full object-contain p-1 bg-white" />'
-          : '<i class="fa-solid fa-droplet text-xl"></i>';
+        var logoH = logoSrc ? '<img src="' + logoSrc + '" alt="' + s.companyName + '" class="w-full h-full object-contain p-1 bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
         $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
-
         var igUrl = normalizeInstagramUrl(s.instagram);
-        $('belowInstagramBtn').classList.toggle('hidden', !igUrl);
-        $('belowInstagramBtn').classList.toggle('flex', !!igUrl);
-        $('belowInstagramBtn').href = igUrl || '#';
-        $('belowInstagramText').textContent = 'Instagram';
-
+        $('belowInstagramBtn').classList.toggle('hidden', !igUrl); $('belowInstagramBtn').classList.toggle('flex', !!igUrl);
+        $('belowInstagramBtn').href = igUrl || '#'; $('belowInstagramText').textContent = 'Instagram';
         var clean = (s.phone || '').replace(/\D/g, '');
         var url = clean ? 'https://wa.me/' + clean : '#';
-        $('belowPhoneBtn').classList.toggle('hidden', !clean);
-        $('belowPhoneBtn').classList.toggle('flex', !!clean);
-        $('belowPhoneBtn').href = url;
-        $('belowWhatsappText').textContent = clean ? 'WhatsApp: +' + clean : 'WhatsApp İletişim';
-
+        $('belowPhoneBtn').classList.toggle('hidden', !clean); $('belowPhoneBtn').classList.toggle('flex', !!clean);
+        $('belowPhoneBtn').href = url; $('belowWhatsappText').textContent = clean ? 'WhatsApp: +' + clean : 'WhatsApp İletişim';
         $('socialQuickBar').classList.toggle('hidden', !igUrl && !clean);
       }
 
@@ -731,7 +705,7 @@
         $('emptyProducts').classList.toggle('hidden', list.length > 0);
         var grid = $('productsGrid');
         grid.innerHTML = list.map(function (p) {
-          return '<div data-pid="' + p.id + '" class="prod-card glass-cat cursor-pointer rounded-2xl overflow-hidden transition-all duration-200 flex flex-col"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-48 object-contain p-2 bg-slate-950/65" /><div class="p-4 flex-1 flex flex-col justify-between"><div><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-sky-100/85 mt-1">' + (p.desc || '') + '</p></div><p class="text-base font-extrabold text-amber-300 mt-3">' + p.price + '</p></div></div>';
+          return '<div data-pid="' + p.id + '" class="prod-card glass-cat cursor-pointer rounded-2xl overflow-hidden transition-all duration-200 flex flex-col"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-48 object-contain p-2 bg-slate-950/65" /><div class="p-4 flex-1 flex flex-col justify-between"><div><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-sky-100/85 mt-1">' + (p.desc || '') + '</p></div><p class="text-base font-extrabold text-amber-300 mt-3">' + renderPriceHtml(p, true) + '</p></div></div>';
         }).join('');
         grid.querySelectorAll('.prod-card').forEach(function (c) { c.addEventListener('click', function () { openProductDetail(c.getAttribute('data-pid')); }); });
       }
@@ -740,8 +714,10 @@
         var cat = CATEGORIES.find(function (c) { return c.id === p.category; });
         $('detailImg').onerror = function () { this.src = FALLBACK_IMG; };
         $('detailImg').src = p.img || FALLBACK_IMG;
-        $('detailCatBadge').textContent = cat ? cat.name : ''; $('detailTitle').textContent = p.name; $('detailPrice').textContent = p.price; $('detailDesc').textContent = p.desc || '';
-        var msg = p.name + ' hakkında bilgi almak istiyorum.';
+        $('detailCatBadge').textContent = cat ? cat.name : ''; $('detailTitle').textContent = p.name;
+        $('detailPrice').innerHTML = renderPriceHtml(p, false);
+        $('detailDesc').textContent = p.desc || '';
+        var msg = p.name + (p.vatEnabled ? ' (artı KDV)' : '') + ' hakkında bilgi almak istiyorum.';
         var clean = (state.settings.phone || '').replace(/\D/g, '');
         $('detailOrderBtn').classList.toggle('hidden', !clean); $('detailOrderBtn').classList.toggle('inline-flex', !!clean);
         if (clean) $('detailOrderBtn').href = 'https://wa.me/' + clean + '?text=' + encodeURIComponent(msg);
@@ -779,21 +755,60 @@
           b.className = 'admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 ' + (t === tab ? 'border-teal-300 text-teal-200' : 'border-transparent text-sky-100/75');
         });
       }
-      function resetProductForm() { $('productForm').reset(); $('editProductId').value = ''; $('productFormTitle').textContent = 'Yeni Ürün Ekle'; $('cancelEditBtn').classList.add('hidden'); }
+      function resetProductForm() {
+        $('productForm').reset();
+        $('editProductId').value = '';
+        $('prodVatEnabled').checked = false;
+        $('prodVatRate').value = 20;
+        $('productFormTitle').textContent = 'Yeni Ürün Ekle';
+        $('cancelEditBtn').classList.add('hidden');
+      }
       function renderAdminProducts() {
         var f = $('adminFilterCat').value;
         var list = f === 'all' ? state.products : state.products.filter(function (p) { return p.category === f; });
         $('adminProdCount').textContent = list.length;
         var wrap = $('adminProductList');
         wrap.innerHTML = list.map(function (p) {
+          var vatBtnLabel = p.vatEnabled ? 'KDV Var' : '+KDV';
+          var vatBtnClass = p.vatEnabled
+            ? 'bg-teal-400/25 text-teal-200 border border-teal-300/40'
+            : 'bg-amber-400/20 text-amber-200 border border-amber-300/35 hover:bg-amber-400/30';
           return '<div class="flex items-center justify-between gap-2 bg-[#082f49] border border-white/15 rounded-xl p-2.5">' +
-            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-11 h-11 rounded-lg object-contain p-0.5 bg-slate-950/65 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + p.price + '</p></div></div>' +
-            '<div class="flex gap-1 shrink-0"><button type="button" data-edit="' + p.id + '" class="edit-btn px-2.5 py-1 text-xs bg-white/15 text-white rounded-lg">Düzenle</button><button type="button" data-del="' + p.id + '" class="del-btn px-2.5 py-1 text-xs bg-rose-500/20 text-rose-200 rounded-lg">Sil</button></div></div>';
+            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-11 h-11 rounded-lg object-contain p-0.5 bg-slate-950/65 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + renderPriceHtml(p, true) + '</p></div></div>' +
+            '<div class="flex flex-wrap gap-1 shrink-0">' +
+              '<button type="button" data-vat="' + p.id + '" class="vat-btn px-2.5 py-1 text-xs font-bold rounded-lg ' + vatBtnClass + '">' + vatBtnLabel + '</button>' +
+              '<button type="button" data-edit="' + p.id + '" class="edit-btn px-2.5 py-1 text-xs bg-white/15 text-white rounded-lg">Düzenle</button>' +
+              '<button type="button" data-del="' + p.id + '" class="del-btn px-2.5 py-1 text-xs bg-rose-500/20 text-rose-200 rounded-lg">Sil</button>' +
+            '</div></div>';
         }).join('');
+
+        wrap.querySelectorAll('.vat-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var id = b.getAttribute('data-vat');
+            var p = state.products.find(function (x) { return x.id === id; });
+            if (!p) return;
+            if (p.vatEnabled) {
+              toast('Bu üründe zaten artı KDV uygulanmış.');
+              return;
+            }
+            var rate = (typeof p.vatRate === 'number' && !isNaN(p.vatRate)) ? p.vatRate : 20;
+            p.price = applyVatToPriceString(p.price, rate);
+            p.vatEnabled = true;
+            p.vatRate = rate;
+            renderAdminProducts();
+            renderCategories();
+            if (activeCategory) renderCategoryProducts();
+            persist('%' + rate + ' KDV eklendi');
+          });
+        });
+
         wrap.querySelectorAll('.edit-btn').forEach(function (b) {
           b.addEventListener('click', function () {
             var p = state.products.find(function (x) { return x.id === b.getAttribute('data-edit'); }); if (!p) return;
-            $('editProductId').value = p.id; $('prodCategory').value = p.category; $('prodName').value = p.name; $('prodPrice').value = p.price; $('prodImgUrl').value = p.img || ''; $('prodDesc').value = p.desc || '';
+            $('editProductId').value = p.id; $('prodCategory').value = p.category; $('prodName').value = p.name;
+            $('prodPrice').value = p.price; $('prodImgUrl').value = p.img || ''; $('prodDesc').value = p.desc || '';
+            $('prodVatEnabled').checked = !!p.vatEnabled;
+            $('prodVatRate').value = (typeof p.vatRate === 'number' && !isNaN(p.vatRate)) ? p.vatRate : 20;
             $('productFormTitle').textContent = 'Ürünü Düzenle'; $('cancelEditBtn').classList.remove('hidden'); switchAdminTab('products');
           });
         });
@@ -833,10 +848,8 @@
       function startDrag(x, y) { cropState.dragging = true; cropState.lastX = x; cropState.lastY = y; }
       function moveDrag(x, y) {
         if (!cropState.dragging) return;
-        cropState.panX += (x - cropState.lastX);
-        cropState.panY += (y - cropState.lastY);
-        cropState.lastX = x; cropState.lastY = y;
-        renderCropCanvas(false);
+        cropState.panX += (x - cropState.lastX); cropState.panY += (y - cropState.lastY);
+        cropState.lastX = x; cropState.lastY = y; renderCropCanvas(false);
       }
       function endDrag() { cropState.dragging = false; }
       canvasEl.addEventListener('mousedown', function (e) { startDrag(e.clientX, e.clientY); });
@@ -850,17 +863,10 @@
       $('cropCancelBtn').addEventListener('click', closeCropModal);
       $('cropModal').addEventListener('click', function (e) { if (e.target === this) closeCropModal(); });
       $('cropApplyBtn').addEventListener('click', function () {
-        var outCanvas = renderCropCanvas(true);
-        if (!outCanvas) return;
+        var outCanvas = renderCropCanvas(true); if (!outCanvas) return;
         var dataUrl = outCanvas.toDataURL('image/jpeg', 0.85);
-        if (cropState.mode === 'logo') {
-          state.settings.logo = dataUrl;
-          renderBrand();
-          persist('Logo kırpılıp kaydedildi');
-        } else {
-          $('prodImgUrl').value = dataUrl;
-          toast('Ürün görseli kırpıldı');
-        }
+        if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kırpılıp kaydedildi'); }
+        else { $('prodImgUrl').value = dataUrl; toast('Ürün görseli kırpıldı'); }
         closeCropModal();
       });
 
@@ -885,22 +891,32 @@
       $('productForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var id = $('editProductId').value;
-        var item = { id: id || 'p_' + Date.now(), category: $('prodCategory').value, name: $('prodName').value.trim(), price: $('prodPrice').value.trim(), img: $('prodImgUrl').value.trim() || FALLBACK_IMG, desc: $('prodDesc').value.trim() };
+        var vatEnabled = $('prodVatEnabled').checked;
+        var vatRate = parseFloat($('prodVatRate').value);
+        if (isNaN(vatRate) || vatRate < 0) vatRate = 20;
+        var rawPrice = $('prodPrice').value.trim();
+        var prev = id ? state.products.find(function (x) { return x.id === id; }) : null;
+        var finalPrice = rawPrice;
+        if (vatEnabled && (!prev || !prev.vatEnabled || prev.price !== rawPrice)) {
+          finalPrice = applyVatToPriceString(rawPrice, vatRate);
+        }
+        var item = {
+          id: id || 'p_' + Date.now(),
+          category: $('prodCategory').value,
+          name: $('prodName').value.trim(),
+          price: finalPrice,
+          vatEnabled: vatEnabled,
+          vatRate: vatRate,
+          img: $('prodImgUrl').value.trim() || FALLBACK_IMG,
+          desc: $('prodDesc').value.trim()
+        };
         if (id) { var i = state.products.findIndex(function (x) { return x.id === id; }); if (i > -1) state.products[i] = item; }
         else state.products.unshift(item);
         resetProductForm(); renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts(); persist('Ürün kaydedildi');
       });
 
-      $('prodImgFile').addEventListener('change', function (e) {
-        var f = e.target.files[0];
-        if (f) openCropModal(f, 'product');
-        e.target.value = '';
-      });
-      $('logoFileInput').addEventListener('change', function (e) {
-        var f = e.target.files[0];
-        if (f) openCropModal(f, 'logo');
-        e.target.value = '';
-      });
+      $('prodImgFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'product'); e.target.value = ''; });
+      $('logoFileInput').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'logo'); e.target.value = ''; });
       $('clearLogoBtn').addEventListener('click', function () { state.settings.logo = ''; renderBrand(); persist('Logo kaldırıldı'); });
       $('saveBrandBtn').addEventListener('click', function () {
         var s = state.settings;
@@ -921,20 +937,11 @@
       });
 
       var cached = readLocalCache();
-      if (cached) {
-        state = cached;
-        lastJson = JSON.stringify(state);
-      }
-      renderBrand();
-      renderCategories();
-      pull(true, false);
+      if (cached) { state = cached; lastJson = JSON.stringify(state); }
+      renderBrand(); renderCategories(); pull(true, false);
 
-      setInterval(function () {
-        if (!document.hidden) pull(false, false);
-      }, 3500);
-      document.addEventListener('visibilitychange', function () {
-        if (!document.hidden) pull(false, true);
-      });
+      setInterval(function () { if (!document.hidden) pull(false, false); }, 3500);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) pull(false, true); });
       window.addEventListener('focus', function () { pull(false, false); });
       window.addEventListener('online', function () { pull(false, true); toast('Bağlantı geldi, eşitlendi'); });
     });

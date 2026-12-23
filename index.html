@@ -61,10 +61,10 @@
           <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="syncText">Senkron</span>
         </span>
-        <a id="headerInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl shadow">
+        <a id="headerInstagramBtn" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="hidden items-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl shadow">
           <i class="fa-brands fa-instagram text-base"></i> <span class="hidden sm:inline">Instagram</span>
         </a>
-        <a id="headerPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl shadow">
+        <a id="headerPhoneBtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl shadow">
           <i class="fa-brands fa-whatsapp text-base"></i> <span class="hidden sm:inline">İletişim</span>
         </a>
         <button id="adminOpenBtn" type="button" class="inline-flex items-center gap-1.5 sm:gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold px-3 sm:px-4 py-2.5 rounded-xl">
@@ -132,11 +132,11 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <a id="footerInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow">
+        <a id="footerInstagramBtn" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="hidden items-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow">
           <i class="fa-brands fa-instagram text-base"></i>
           <span id="footerInstagramText">Instagram</span>
         </a>
-        <a id="footerWhatsappBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow">
+        <a id="footerWhatsappBtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow">
           <i class="fa-brands fa-whatsapp text-base"></i>
           <span id="footerWhatsappText">WhatsApp İletişim</span>
         </a>
@@ -263,8 +263,8 @@
               <input id="setPhone" type="text" placeholder="905xxxxxxxxx" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Instagram Kullanıcı Adı</label>
-              <input id="setInstagram" type="text" placeholder="diyartemizlik" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Instagram URL</label>
+              <input id="setInstagram" type="url" placeholder="https://www.instagram.com/sayfa_adi/" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">Şifre</label>
@@ -364,15 +364,13 @@
         if (dot) dot.className = 'w-2 h-2 rounded-full ' + (ok ? 'bg-emerald-400' : 'bg-amber-400');
         if (text) text.textContent = label;
       }
-      function extractInstagramHandle(val) {
+      function normalizeInstagramUrl(val) {
         var raw = (val || '').trim();
         if (!raw) return '';
-        raw = raw.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@+/, '').split(/[/?#]/)[0];
-        return raw.trim();
-      }
-      function normalizeInstagram(val) {
-        var handle = extractInstagramHandle(val);
-        return handle ? 'https://www.instagram.com/' + handle + '/' : '';
+        if (/^https?:\/\//i.test(raw)) return raw;
+        if (/^(www\.)?instagram\.com\//i.test(raw)) return 'https://' + raw;
+        var clean = raw.replace(/^@+/, '').split(/[/?#]/)[0].trim();
+        return clean ? 'https://www.instagram.com/' + clean + '/' : '';
       }
       function readLocalCache() {
         try {
@@ -472,11 +470,10 @@
           : '<i class="fa-solid fa-spray-can-sparkles text-2xl sm:text-4xl text-amber-300"></i>';
         $('headerLogoWrap').innerHTML = logoH; $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
 
-        var igHandle = extractInstagramHandle(s.instagram);
-        var igUrl = normalizeInstagram(s.instagram);
+        var igUrl = normalizeInstagramUrl(s.instagram);
         $('headerInstagramBtn').classList.toggle('hidden', !igUrl); $('headerInstagramBtn').classList.toggle('inline-flex', !!igUrl); $('headerInstagramBtn').href = igUrl || '#';
         $('footerInstagramBtn').classList.toggle('hidden', !igUrl); $('footerInstagramBtn').classList.toggle('inline-flex', !!igUrl); $('footerInstagramBtn').href = igUrl || '#';
-        $('footerInstagramText').textContent = igHandle ? 'Instagram: @' + igHandle : 'Instagram';
+        $('footerInstagramText').textContent = 'Instagram';
 
         var clean = (s.phone || '').replace(/\D/g, '');
         var url = clean ? 'https://wa.me/' + clean : '#';
@@ -532,10 +529,9 @@
         var clean = (state.settings.phone || '').replace(/\D/g, '');
         $('detailOrderBtn').classList.toggle('hidden', !clean); $('detailOrderBtn').classList.toggle('inline-flex', !!clean);
         if (clean) $('detailOrderBtn').href = 'https://wa.me/' + clean + '?text=' + encodeURIComponent(msg);
-        var igHandle = extractInstagramHandle(state.settings.instagram);
-        var igUrl = normalizeInstagram(state.settings.instagram);
+        var igUrl = normalizeInstagramUrl(state.settings.instagram);
         $('detailInstagramBtn').classList.toggle('hidden', !igUrl); $('detailInstagramBtn').classList.toggle('inline-flex', !!igUrl);
-        if (igUrl) $('detailInstagramBtn').href = igHandle ? 'https://ig.me/m/' + igHandle : igUrl;
+        if (igUrl) $('detailInstagramBtn').href = igUrl;
         $('productDetailModal').classList.remove('hidden'); $('productDetailModal').classList.add('flex');
       }
       function closeProductDetail() { $('productDetailModal').classList.add('hidden'); $('productDetailModal').classList.remove('flex'); }
@@ -627,7 +623,7 @@
         var s = state.settings;
         s.companyName = $('setCompanyName').value.trim() || 'Diyar Temizlik';
         s.companySub = $('setCompanySub').value.trim(); s.phone = $('setPhone').value.trim();
-        s.instagram = $('setInstagram').value.trim();
+        s.instagram = normalizeInstagramUrl($('setInstagram').value);
         s.address = $('setAddress').value.trim(); s.heroDesc = $('setHeroDesc').value.trim();
         var p = $('setAdminPass').value.trim(); if (p) s.adminPass = p;
         renderBrand(); persist('Firma ayarları kaydedildi');

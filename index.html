@@ -91,12 +91,12 @@
     </div>
   </div>
 
-  <!-- En Üst Banner (Sadece Görsel, Arka Plan Değişmez) -->
-  <header class="bg-[#081526]/95 backdrop-blur-md sticky top-0 z-30 border-b border-sky-400/25 shadow-lg">
-    <div id="topBannerBtn" class="max-w-5xl mx-auto cursor-pointer overflow-hidden py-1.5 px-3 flex justify-center">
+  <!-- En Üst Banner (Mevcut Logo, Arka Plan Değişmez) -->
+  <header id="topBannerHeader" class="hidden bg-[#081526]/95 backdrop-blur-md sticky top-0 z-30 border-b border-sky-400/25 shadow-lg">
+    <div id="topBannerBtn" class="max-w-5xl mx-auto cursor-pointer overflow-hidden py-2 px-3 flex justify-center">
       <img
         id="topBannerImg"
-        src="./banner.png"
+        src=""
         alt="Diyar Temizlik"
         class="h-20 sm:h-28 md:h-32 w-auto max-w-full object-contain rounded-xl block"
       />
@@ -487,10 +487,7 @@
       function initBgBanner() {
         var layer = $('bgBannerLayer');
         if (!layer) return;
-        var probe = new Image();
-        probe.onload = function () { layer.style.backgroundImage = 'url("./banner.png")'; };
-        probe.onerror = function () { layer.style.display = 'none'; };
-        probe.src = './banner.png';
+        layer.style.display = 'none';
       }
 
       function renderBrand() {
@@ -505,8 +502,25 @@
         $('footerAddressWrap').classList.toggle('flex', !!addr);
         $('footerAddressText').textContent = addr;
 
-        var logoH = s.logo
-          ? '<img src="' + s.logo + '" alt="' + s.companyName + '" class="w-full h-full object-contain p-1.5" />'
+        var logoSrc = (s.logo || '').trim();
+        var topHeader = $('topBannerHeader');
+        var topImg = $('topBannerImg');
+        if (topHeader && topImg) {
+          if (logoSrc) {
+            topImg.onerror = function () {
+              topHeader.classList.add('hidden');
+            };
+            topImg.alt = s.companyName;
+            topImg.src = logoSrc;
+            topHeader.classList.remove('hidden');
+          } else {
+            topImg.removeAttribute('src');
+            topHeader.classList.add('hidden');
+          }
+        }
+
+        var logoH = logoSrc
+          ? '<img src="' + logoSrc + '" alt="' + s.companyName + '" class="w-full h-full object-contain p-1.5" />'
           : '<i class="fa-solid fa-droplet text-xl"></i>';
         $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
 

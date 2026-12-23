@@ -24,7 +24,6 @@
         #071220;
       color: #e2e8f0;
     }
-    /* Arka plan görsel & filigran katmanı */
     .bg-scene {
       position: fixed;
       inset: 0;
@@ -83,7 +82,6 @@
 </head>
 <body class="min-h-screen flex flex-col text-slate-100">
 
-  <!-- Görselleştirilmiş Arka Tema -->
   <div class="bg-scene" aria-hidden="true">
     <div id="bgBannerLayer" class="bg-scene-banner"></div>
     <div class="bg-scene-grid"></div>
@@ -95,14 +93,14 @@
 
   <header class="bg-[#081526]/90 backdrop-blur-md sticky top-0 z-30 border-b border-sky-400/25 shadow-lg">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
-      <div id="brandHomeBtn" class="flex items-center gap-3 sm:gap-3.5 cursor-pointer min-w-0">
+      <div id="brandHomeBtn" class="flex items-center gap-3 sm:gap-3.5 cursor-pointer min-w-0 flex-1">
         <div id="headerLogoWrap" class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl brand-emblem text-white flex items-center justify-center overflow-hidden shrink-0 border border-sky-300/40">
           <i class="fa-solid fa-droplet text-xl"></i>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 id="headerCompanyName" class="text-lg sm:text-2xl font-extrabold text-white truncate">Diyar Temizlik</h1>
-            <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-sky-400/15 text-sky-300 border border-sky-400/30">
+            <h1 id="headerCompanyName" class="text-base sm:text-2xl font-extrabold text-white truncate">Diyar Temizlik</h1>
+            <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-sky-400/15 text-sky-300 border border-sky-400/30 shrink-0">
               <i class="fa-solid fa-shield-check"></i> Hijyen
             </span>
           </div>
@@ -110,28 +108,17 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <span id="syncBadge" title="Bulut senkronizasyon durumu" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-slate-900/75 border border-slate-700/80 text-emerald-300">
-          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span id="syncText">Senkron</span>
-        </span>
-        <a id="headerInstagramBtn" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="hidden items-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl shadow">
-          <i class="fa-brands fa-instagram text-base"></i> <span class="hidden sm:inline">Instagram</span>
-        </a>
-        <a id="headerPhoneBtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl shadow">
-          <i class="fa-brands fa-whatsapp text-base"></i> <span class="hidden sm:inline">İletişim</span>
-        </a>
-        <button id="adminOpenBtn" type="button" class="inline-flex items-center gap-1.5 sm:gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold px-3 sm:px-4 py-2.5 rounded-xl shadow">
-          <i class="fa-solid fa-gear"></i> <span>Yönetici</span>
-        </button>
-      </div>
+      <span id="syncBadge" title="Bulut senkronizasyon durumu" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-slate-900/75 border border-slate-700/80 text-emerald-300 shrink-0">
+        <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="syncText">Senkron</span>
+      </span>
     </div>
   </header>
 
   <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6">
     <section id="homeView">
       <!-- Kompakt Vitrin Şeridi -->
-      <div class="glass-cat rounded-2xl p-4 sm:p-5 mb-4 sm:mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+      <div class="glass-cat rounded-2xl p-4 sm:p-5 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <div class="flex items-center gap-3.5 min-w-0">
           <div id="heroLogoWrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl brand-emblem text-white flex items-center justify-center overflow-hidden shrink-0 border border-sky-300/40">
             <i class="fa-solid fa-droplet text-xl"></i>
@@ -151,6 +138,18 @@
           <span>Kategoriler</span>
           <i class="fa-solid fa-chevron-down text-xs"></i>
         </button>
+      </div>
+
+      <!-- Amblem Kartı Altı Sosyal Butonlar (Instagram & WhatsApp) -->
+      <div id="socialQuickBar" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 sm:mb-5">
+        <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="hidden items-center justify-center gap-2.5 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-lg transition">
+          <i class="fa-brands fa-instagram text-base"></i>
+          <span id="belowInstagramText">Instagram</span>
+        </a>
+        <a id="belowPhoneBtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" class="hidden items-center justify-center gap-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-lg transition">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span id="belowWhatsappText">WhatsApp İletişim</span>
+        </a>
       </div>
 
       <!-- 4 Temel Hijyen Rozeti -->
@@ -214,17 +213,12 @@
           <i class="fa-solid fa-location-dot text-sky-400 mt-0.5 shrink-0"></i>
           <span id="footerAddressText"></span>
         </p>
+        <span class="block text-[11px] text-slate-500">Güvenilir Çözüm Ortağınız</span>
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <a id="footerInstagramBtn" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="hidden items-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow">
-          <i class="fa-brands fa-instagram text-base"></i>
-          <span id="footerInstagramText">Instagram</span>
-        </a>
-        <a id="footerWhatsappBtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow">
-          <i class="fa-brands fa-whatsapp text-base"></i>
-          <span id="footerWhatsappText">WhatsApp İletişim</span>
-        </a>
-        <span class="text-[11px] text-slate-500">Güvenilir Çözüm Ortağınız</span>
+        <button id="adminOpenBtn" type="button" class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow">
+          <i class="fa-solid fa-gear"></i> <span>Yönetici</span>
+        </button>
       </div>
     </div>
   </footer>
@@ -564,15 +558,19 @@
         $('headerLogoWrap').innerHTML = logoH; $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
 
         var igUrl = normalizeInstagramUrl(s.instagram);
-        $('headerInstagramBtn').classList.toggle('hidden', !igUrl); $('headerInstagramBtn').classList.toggle('inline-flex', !!igUrl); $('headerInstagramBtn').href = igUrl || '#';
-        $('footerInstagramBtn').classList.toggle('hidden', !igUrl); $('footerInstagramBtn').classList.toggle('inline-flex', !!igUrl); $('footerInstagramBtn').href = igUrl || '#';
-        $('footerInstagramText').textContent = 'Instagram';
+        $('belowInstagramBtn').classList.toggle('hidden', !igUrl);
+        $('belowInstagramBtn').classList.toggle('flex', !!igUrl);
+        $('belowInstagramBtn').href = igUrl || '#';
+        $('belowInstagramText').textContent = 'Instagram';
 
         var clean = (s.phone || '').replace(/\D/g, '');
         var url = clean ? 'https://wa.me/' + clean : '#';
-        $('headerPhoneBtn').classList.toggle('hidden', !clean); $('headerPhoneBtn').classList.toggle('inline-flex', !!clean); $('headerPhoneBtn').href = url;
-        $('footerWhatsappBtn').classList.toggle('hidden', !clean); $('footerWhatsappBtn').classList.toggle('inline-flex', !!clean); $('footerWhatsappBtn').href = url;
-        $('footerWhatsappText').textContent = clean ? 'WhatsApp: +' + clean : 'WhatsApp İletişim';
+        $('belowPhoneBtn').classList.toggle('hidden', !clean);
+        $('belowPhoneBtn').classList.toggle('flex', !!clean);
+        $('belowPhoneBtn').href = url;
+        $('belowWhatsappText').textContent = clean ? 'WhatsApp: +' + clean : 'WhatsApp İletişim';
+
+        $('socialQuickBar').classList.toggle('hidden', !igUrl && !clean);
       }
 
       function renderCategories() {

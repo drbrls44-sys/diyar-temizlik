@@ -9,8 +9,6 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     body { font-family: 'Inter', sans-serif; background-color: #0b1320; color: #e2e8f0; }
-    .fade-in { animation: fadeIn 0.2s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -20,20 +18,515 @@
   <header class="bg-[#0f1b2d] sticky top-0 z-30 border-b border-amber-400/30 shadow-lg">
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div id="brandHomeBtn" class="flex items-center gap-4 cursor-pointer min-w-0">
-        <div id="headerLogoWrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-400 via-teal-500 to-cyan-600 text-slate-950 flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-amber-300/60 shadow-lg">
+        <div id="headerLogoWrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-400 via-teal-500 to-cyan-600 text-slate-950 flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-amber-300/60">
           <i class="fa-solid fa-spray-can-sparkles text-3xl sm:text-4xl"></i>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 id="headerCompanyName" class="text-xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight truncate">Diyar Temizlik</h1>
-            <span class="hidden md:inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-amber-400/15 text-amber-300 border border-amber-400/30">Kurumsal</span>
+            <h1 id="headerCompanyName" class="text-xl sm:text-3xl font-extrabold text-white truncate">Diyar Temizlik</h1>
+            <span class="hidden md:inline-block text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-md bg-amber-400/15 text-amber-300 border border-amber-400/30">Kurumsal</span>
           </div>
-          <p id="headerCompanySub" class="text-xs sm:text-sm text-teal-200 font-medium truncate mt-0.5">Endüstriyel Temizlik Ürünleri</p>
+          <p id="headerCompanySub" class="text-xs sm:text-sm text-teal-200 truncate">Endüstriyel Temizlik Ürünleri</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a id="headerPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl transition shadow">
+        <a id="headerPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl">
           <i class="fa-brands fa-whatsapp text-base"></i> <span class="hidden sm:inline">İletişim</span>
         </a>
-        <button id="
+        <button id="adminOpenBtn" type="button" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl">
+          <i class="fa-solid fa-gear"></i> <span>Yönetici</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <section id="homeView">
+      <div class="bg-gradient-to-r from-[#13243b] via-[#123347] to-[#0f3f4a] border border-slate-700/80 rounded-2xl p-6 sm:p-8 text-white mb-7 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+          <div id="heroLogoWrap" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#0b1320]/80 border border-amber-400/40 flex items-center justify-center overflow-hidden shrink-0">
+            <i class="fa-solid fa-spray-can-sparkles text-3xl sm:text-4xl text-amber-300"></i>
+          </div>
+          <div>
+            <span class="inline-block bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[11px] font-semibold px-3 py-1 rounded-full mb-2">QR Dijital Katalog</span>
+            <h2 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold mb-1">Diyar Temizlik Ürün Kataloğu</h2>
+            <p id="heroDesc" class="text-slate-200 text-sm sm:text-base">Kategorilerden birini seçerek güncel ürünlerimizi ve fiyatlarımızı inceleyebilirsiniz.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="text-xs font-bold text-amber-300 uppercase tracking-widest mb-3 px-1">Kategoriler</h3>
+      <div id="categoryGrid" class="flex flex-col gap-3.5"></div>
+    </section>
+
+    <section id="categoryView" class="hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+        <div class="flex items-center gap-3">
+          <button id="backHomeBtn" type="button" class="w-11 h-11 rounded-xl bg-[#132236] border border-slate-700 flex items-center justify-center text-white">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <div>
+            <h2 id="activeCategoryTitle" class="text-xl sm:text-2xl font-extrabold text-white">Kategori</h2>
+            <p id="activeCategoryCount" class="text-xs text-slate-400">0 ürün</p>
+          </div>
+        </div>
+        <div class="relative w-full sm:w-64">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input id="searchInput" type="text" placeholder="Ürün ara..." class="w-full pl-8 pr-3 py-2 text-sm bg-[#132236] text-white border border-slate-700 rounded-xl" />
+        </div>
+      </div>
+      <div id="quickCatTabs" class="flex gap-2 overflow-x-auto pb-2 mb-4 no-scrollbar"></div>
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="emptyProducts" class="hidden bg-[#132236] border border-dashed border-slate-700 rounded-2xl p-10 text-center text-slate-400">
+        Bu kategoride henüz ürün bulunmuyor.
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#0f1b2d] border-t border-slate-800 mt-10 py-6 px-4 text-slate-300">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1.5">
+        <p id="footerCompanyName" class="text-sm font-extrabold text-white">Diyar Temizlik</p>
+        <p id="footerAddressWrap" class="hidden items-start gap-2 text-xs text-slate-400">
+          <i class="fa-solid fa-location-dot text-amber-400 mt-0.5"></i>
+          <span id="footerAddressText"></span>
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a id="footerWhatsappBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          <span id="footerWhatsappText">WhatsApp İletişim</span>
+        </a>
+        <span class="text-[11px] text-slate-500">Dijital QR Katalog</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Ürün Detay Modal -->
+  <div id="productDetailModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#132236] border border-slate-700 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="relative bg-slate-900 h-56">
+        <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
+        <button id="closeDetailBtn" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="detailCatBadge" class="absolute bottom-3 left-3 bg-amber-400 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
+      </div>
+      <div class="p-5">
+        <div class="flex items-start justify-between gap-3 mb-2">
+          <h3 id="detailTitle" class="text-lg font-bold text-white"></h3>
+          <span id="detailPrice" class="text-lg font-extrabold text-amber-300 whitespace-nowrap"></span>
+        </div>
+        <p id="detailDesc" class="text-sm text-slate-300 whitespace-pre-line mb-4"></p>
+        <div class="flex gap-2">
+          <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-600 text-white text-sm font-semibold py-2.5 rounded-xl">
+            <i class="fa-brands fa-whatsapp"></i> Sipariş / Bilgi
+          </a>
+          <button id="closeDetailBtn2" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-200 text-sm font-semibold">Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yönetici Modal -->
+  <div id="adminModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#132236] border border-slate-700 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-[#0b1320] text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800">
+        <h3 class="font-bold text-sm sm:text-base"><i class="fa-solid fa-shield-halved text-amber-400 mr-2"></i>Yönetim Paneli</h3>
+        <div class="flex items-center gap-3">
+          <button id="adminLogoutBtn" type="button" class="hidden text-xs text-slate-300 hover:text-white">Çıkış</button>
+          <button id="adminCloseBtn" type="button" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+      </div>
+
+      <div id="adminLoginView" class="p-6 sm:p-10 text-center max-w-sm mx-auto w-full">
+        <div class="w-14 h-14 rounded-2xl bg-amber-400/15 text-amber-300 border border-amber-400/30 flex items-center justify-center mx-auto mb-3 text-2xl">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h4 class="font-bold text-lg text-white mb-1">Yönetici Girişi</h4>
+        <p class="text-xs text-slate-400 mb-4">Devam etmek için şifreyi girin.</p>
+        <input id="adminPassInput" type="password" placeholder="Şifre" class="w-full px-4 py-2.5 bg-[#0b1320] text-white border border-slate-700 rounded-xl text-center text-sm mb-3" />
+        <p id="adminPassError" class="text-xs text-rose-400 mb-2 hidden">Hatalı şifre!</p>
+        <button id="adminLoginBtn" type="button" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-2.5 rounded-xl text-sm">Giriş Yap</button>
+      </div>
+
+      <div id="adminPanelView" class="hidden flex-1 overflow-y-auto">
+        <div class="flex border-b border-slate-800 bg-[#0f1b2d] px-4 gap-2">
+          <button id="tabBtnProducts" type="button" data-tab="products" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-amber-400 text-amber-300">Ürünler</button>
+          <button id="tabBtnBrand" type="button" data-tab="brand" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400">Firma & Logo</button>
+          <button id="tabBtnQr" type="button" data-tab="qr" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400">QR & Yedek</button>
+        </div>
+
+        <div id="adminTabProducts" class="p-4 sm:p-5 space-y-5">
+          <form id="productForm" class="bg-[#0f1b2d] border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="productFormTitle" class="text-sm font-bold text-white">Yeni Ürün Ekle</h4>
+              <button id="cancelEditBtn" type="button" class="hidden text-xs text-rose-400 font-semibold">İptal</button>
+            </div>
+            <input type="hidden" id="editProductId" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="prodCategory" class="px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg">
+                <option value="pecete">Peçete</option>
+                <option value="deterjan">Deterjan</option>
+                <option value="cop-poseti">Çöp Poşeti</option>
+                <option value="arac-gerec">Araç Gereç</option>
+              </select>
+              <input id="prodName" type="text" required placeholder="Ürün Adı" class="px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450 TL / Koli)" class="px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <div class="flex gap-2">
+                <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL veya yükle" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+                <label class="cursor-pointer bg-slate-800 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg flex items-center">
+                  <i class="fa-solid fa-upload"></i>
+                  <input id="prodImgFile" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+            <textarea id="prodDesc" rows="2" placeholder="Ölçü, adet, kullanım alanı..." class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg"></textarea>
+            <div class="flex justify-end">
+              <button type="submit" class="bg-amber-400 text-slate-950 text-sm font-bold px-4 py-2 rounded-lg">Kaydet</button>
+            </div>
+          </form>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-sm font-bold text-white">Ürünler (<span id="adminProdCount">0</span>)</h4>
+              <select id="adminFilterCat" class="text-xs px-2.5 py-1.5 border border-slate-700 rounded-lg bg-[#0b1320] text-white">
+                <option value="all">Tümü</option>
+                <option value="pecete">Peçete</option>
+                <option value="deterjan">Deterjan</option>
+                <option value="cop-poseti">Çöp Poşeti</option>
+                <option value="arac-gerec">Araç Gereç</option>
+              </select>
+            </div>
+            <div id="adminProductList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <div id="adminTabBrand" class="hidden p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Firma Adı</label>
+              <input id="setCompanyName" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Alt Başlık</label>
+              <input id="setCompanySub" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">WhatsApp (905xxxxxxxxx)</label>
+              <input id="setPhone" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Şifre</label>
+              <input id="setAdminPass" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Dükkan Adresi</label>
+              <input id="setAddress" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Açıklama</label>
+              <input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+            </div>
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-[#0f1b2d] p-3 rounded-xl border border-slate-800">
+              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center overflow-hidden">
+                <i class="fa-solid fa-spray-can-sparkles text-2xl"></i>
+              </div>
+              <label class="cursor-pointer bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg">
+                Logo Yükle
+                <input id="logoFileInput" type="file" accept="image/*" class="hidden" />
+              </label>
+              <button id="clearLogoBtn" type="button" class="text-xs text-rose-400">Logoyu Kaldır</button>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button id="saveBrandBtn" type="button" class="bg-amber-400 text-slate-950 text-sm font-bold px-5 py-2.5 rounded-lg">Kaydet</button>
+          </div>
+        </div>
+
+        <div id="adminTabQr" class="hidden p-4 sm:p-5 space-y-5">
+          <div class="bg-[#0f1b2d] border border-slate-800 rounded-xl p-4">
+            <h4 class="text-sm font-bold text-white mb-2">QR Kod Oluşturucu</h4>
+            <div class="flex gap-2 mb-3">
+              <input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <button id="qrGenBtn" type="button" class="bg-amber-400 text-slate-950 text-xs font-bold px-4 py-2 rounded-lg">Oluştur</button>
+            </div>
+            <div id="qrResult" class="hidden flex flex-col items-center p-4 bg-[#0b1320] rounded-xl">
+              <img id="qrImg" src="" alt="QR Kod" class="w-48 h-48" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 justify-end">
+            <button id="exportJsonBtn" type="button" class="bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek İndir</button>
+            <label class="cursor-pointer bg-[#0f1b2d] border border-slate-700 text-slate-200 text-xs font-semibold px-3.5 py-2 rounded-lg">
+              Yedek Yükle
+              <input id="importJsonFile" type="file" accept=".json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 text-xs font-bold px-4 py-2.5 rounded-full opacity-0 pointer-events-none transition-opacity z-[60]"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
+      var CATEGORIES = [
+        { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', color: 'from-sky-500 to-blue-700' },
+        { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', color: 'from-teal-500 to-emerald-700' },
+        { id: 'cop-poseti', name: 'Çöp Poşeti', icon: 'fa-trash-can', desc: 'Büro, battal, jumbo ve ağır hizmet çöp torbaları', color: 'from-slate-600 to-slate-800' },
+        { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', color: 'from-amber-500 to-orange-700' }
+      ];
+      var DEFAULT_DATA = {
+        settings: {
+          companyName: 'Diyar Temizlik',
+          companySub: 'Endüstriyel Temizlik Ürünleri',
+          heroDesc: 'Kategorilerden birini seçerek güncel ürünlerimizi ve fiyatlarımızı inceleyebilirsiniz.',
+          phone: '', address: '', logo: '', adminPass: '1234'
+        },
+        products: [
+          { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', img: 'https://placehold.co/600x400/0f172a/38bdf8?text=Pecete', desc: '12 paket x 200 yaprak.' },
+          { id: 'p2', category: 'deterjan', name: 'Yüzey Temizleyici 20 L', price: '650 TL', img: 'https://placehold.co/600x400/0f172a/2dd4bf?text=Deterjan', desc: 'Endüstriyel kullanım.' },
+          { id: 'p3', category: 'cop-poseti', name: 'Jumbo Çöp Poşeti', price: '95 TL', img: 'https://placehold.co/600x400/0f172a/94a3b8?text=Cop+Poseti', desc: '80x110 cm dayanıklı.' },
+          { id: 'p4', category: 'arac-gerec', name: 'Mikrofiber Mop Seti', price: '310 TL', img: 'https://placehold.co/600x400/0f172a/fbbf24?text=Arac+Gerec', desc: '40 cm profesyonel mop.' }
+        ]
+      };
+
+      var state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      var activeCategory = null;
+      var isAdminAuth = false;
+      var lastJson = '';
+      var toastTimer = null;
+
+      function $(id) { return document.getElementById(id); }
+      function toast(msg) {
+        var el = $('toast'); if (!el) return;
+        el.textContent = msg; el.classList.remove('opacity-0'); el.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
+      }
+      function normalize(raw) {
+        if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_DATA));
+        var prods = Array.isArray(raw.products) ? raw.products : (raw.products && typeof raw.products === 'object' ? Object.values(raw.products) : JSON.parse(JSON.stringify(DEFAULT_DATA.products)));
+        return { settings: Object.assign({}, DEFAULT_DATA.settings, raw.settings || {}), products: prods };
+      }
+      function persist(msg) {
+        var json = JSON.stringify(state); lastJson = json;
+        fetch(DB_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: json })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); toast(msg || 'Kaydedildi'); })
+          .catch(function () { toast('Kayıt hatası!'); });
+      }
+      function pull(initIfEmpty) {
+        fetch(DB_URL + '?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && typeof d === 'object') {
+              var next = normalize(d); var j = JSON.stringify(next);
+              if (j !== lastJson) {
+                lastJson = j; state = next;
+                renderBrand(); renderCategories();
+                if (activeCategory) renderCategoryProducts();
+                if (isAdminAuth && !$('adminPanelView').classList.contains('hidden')) renderAdminProducts();
+              }
+            } else if (initIfEmpty) persist('İlk katalog oluşturuldu');
+          }).catch(function () {});
+      }
+      function compress(file, maxSize, q) {
+        return new Promise(function (res) {
+          var r = new FileReader();
+          r.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var sc = Math.min(1, maxSize / Math.max(img.width, img.height));
+              var c = document.createElement('canvas');
+              c.width = Math.max(1, Math.round(img.width * sc)); c.height = Math.max(1, Math.round(img.height * sc));
+              c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+              res(c.toDataURL('image/jpeg', q));
+            };
+            img.src = ev.target.result;
+          };
+          r.readAsDataURL(file);
+        });
+      }
+
+      function renderBrand() {
+        var s = state.settings;
+        document.title = s.companyName + ' | Dijital Katalog';
+        $('headerCompanyName').textContent = s.companyName;
+        $('headerCompanySub').textContent = s.companySub;
+        $('heroTitle').textContent = s.companyName + ' Ürün Kataloğu';
+        $('heroDesc').textContent = s.heroDesc;
+        $('footerCompanyName').textContent = s.companyName;
+
+        var addr = (s.address || '').trim();
+        $('footerAddressWrap').classList.toggle('hidden', !addr);
+        $('footerAddressWrap').classList.toggle('flex', !!addr);
+        $('footerAddressText').textContent = addr;
+
+        var logoH = s.logo ? '<img src="' + s.logo + '" class="w-full h-full object-cover" />' : '<i class="fa-solid fa-spray-can-sparkles text-3xl sm:text-4xl"></i>';
+        $('headerLogoWrap').innerHTML = logoH; $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
+
+        var clean = (s.phone || '').replace(/\D/g, '');
+        var url = clean ? 'https://wa.me/' + clean : '#';
+        $('headerPhoneBtn').classList.toggle('hidden', !clean); $('headerPhoneBtn').classList.toggle('inline-flex', !!clean); $('headerPhoneBtn').href = url;
+        $('footerWhatsappBtn').classList.toggle('hidden', !clean); $('footerWhatsappBtn').classList.toggle('inline-flex', !!clean); $('footerWhatsappBtn').href = url;
+        $('footerWhatsappText').textContent = clean ? 'WhatsApp: +' + clean : 'WhatsApp İletişim';
+      }
+
+      function renderCategories() {
+        var grid = $('categoryGrid');
+        grid.innerHTML = CATEGORIES.map(function (cat) {
+          var cnt = state.products.filter(function (p) { return p.category === cat.id; }).length;
+          return '<button type="button" data-cat="' + cat.id + '" class="cat-card w-full text-left bg-[#132236] rounded-2xl p-5 sm:p-6 border border-slate-700/80 hover:border-amber-400/70 transition flex items-center justify-between gap-4">' +
+            '<div class="flex items-center gap-4 min-w-0">' +
+              '<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ' + cat.color + ' text-white flex items-center justify-center text-2xl shrink-0"><i class="fa-solid ' + cat.icon + '"></i></div>' +
+              '<div class="min-w-0"><h4 class="text-lg sm:text-xl font-extrabold text-white truncate">' + cat.name + '</h4><p class="text-xs sm:text-sm text-slate-400 truncate">' + cat.desc + '</p></div>' +
+            '</div>' +
+            '<div class="flex items-center gap-3 shrink-0"><span class="text-xs font-bold text-amber-300 bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">' + cnt + ' Ürün</span><i class="fa-solid fa-chevron-right text-slate-400"></i></div>' +
+          '</button>';
+        }).join('');
+        grid.querySelectorAll('.cat-card').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
+      }
+
+      function goHome() { activeCategory = null; $('categoryView').classList.add('hidden'); $('homeView').classList.remove('hidden'); renderCategories(); }
+      function openCategory(id) {
+        activeCategory = id; $('searchInput').value = ''; $('homeView').classList.add('hidden'); $('categoryView').classList.remove('hidden');
+        var tabs = $('quickCatTabs');
+        tabs.innerHTML = CATEGORIES.map(function (c) {
+          return '<button type="button" data-cat="' + c.id + '" class="quick-tab px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border ' + (c.id === id ? 'bg-amber-400 text-slate-950 border-amber-400 font-bold' : 'bg-[#132236] text-slate-300 border-slate-700') + '">' + c.name + '</button>';
+        }).join('');
+        tabs.querySelectorAll('.quick-tab').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
+        renderCategoryProducts();
+      }
+      function renderCategoryProducts() {
+        var cat = CATEGORIES.find(function (c) { return c.id === activeCategory; }); if (!cat) return;
+        var q = ($('searchInput').value || '').trim().toLowerCase();
+        var list = state.products.filter(function (p) { return p.category === activeCategory && (!q || (p.name || '').toLowerCase().indexOf(q) > -1 || (p.desc || '').toLowerCase().indexOf(q) > -1); });
+        $('activeCategoryTitle').textContent = cat.name; $('activeCategoryCount').textContent = list.length + ' ürün';
+        $('emptyProducts').classList.toggle('hidden', list.length > 0);
+        var grid = $('productsGrid');
+        grid.innerHTML = list.map(function (p) {
+          return '<div data-pid="' + p.id + '" class="prod-card cursor-pointer bg-[#132236] rounded-2xl border border-slate-700/80 overflow-hidden"><img src="' + (p.img || 'https://placehold.co/600x400/0f172a/94a3b8?text=Urun') + '" class="w-full h-44 object-cover bg-slate-900" /><div class="p-4"><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-slate-400 mt-1">' + (p.desc || '') + '</p><p class="text-base font-extrabold text-amber-300 mt-3">' + p.price + '</p></div></div>';
+        }).join('');
+        grid.querySelectorAll('.prod-card').forEach(function (c) { c.addEventListener('click', function () { openProductDetail(c.getAttribute('data-pid')); }); });
+      }
+      function openProductDetail(id) {
+        var p = state.products.find(function (x) { return x.id === id; }); if (!p) return;
+        var cat = CATEGORIES.find(function (c) { return c.id === p.category; });
+        $('detailImg').src = p.img || 'https://placehold.co/600x400/0f172a/94a3b8?text=Urun';
+        $('detailCatBadge').textContent = cat ? cat.name : ''; $('detailTitle').textContent = p.name; $('detailPrice').textContent = p.price; $('detailDesc').textContent = p.desc || '';
+        var clean = (state.settings.phone || '').replace(/\D/g, '');
+        $('detailOrderBtn').classList.toggle('hidden', !clean); $('detailOrderBtn').classList.toggle('inline-flex', !!clean);
+        if (clean) $('detailOrderBtn').href = 'https://wa.me/' + clean + '?text=' + encodeURIComponent(p.name + ' hakkında bilgi almak istiyorum.');
+        $('productDetailModal').classList.remove('hidden'); $('productDetailModal').classList.add('flex');
+      }
+      function closeProductDetail() { $('productDetailModal').classList.add('hidden'); $('productDetailModal').classList.remove('flex'); }
+
+      function openAdminModal() {
+        $('adminModal').classList.remove('hidden'); $('adminModal').classList.add('flex');
+        if (isAdminAuth) showAdminPanel();
+        else { $('adminLogoutBtn').classList.add('hidden'); $('adminLoginView').classList.remove('hidden'); $('adminPanelView').classList.add('hidden'); $('adminPassInput').value = ''; $('adminPassError').classList.add('hidden'); }
+      }
+      function closeAdminModal() { $('adminModal').classList.add('hidden'); $('adminModal').classList.remove('flex'); }
+      function loginAdmin() {
+        if ($('adminPassInput').value === (state.settings.adminPass || '1234')) { isAdminAuth = true; showAdminPanel(); }
+        else $('adminPassError').classList.remove('hidden');
+      }
+      function showAdminPanel() {
+        $('adminLogoutBtn').classList.remove('hidden'); $('adminLoginView').classList.add('hidden'); $('adminPanelView').classList.remove('hidden');
+        var s = state.settings;
+        $('setCompanyName').value = s.companyName || ''; $('setCompanySub').value = s.companySub || '';
+        $('setPhone').value = s.phone || ''; $('setAddress').value = s.address || '';
+        $('setHeroDesc').value = s.heroDesc || ''; $('setAdminPass').value = s.adminPass || '1234';
+        $('qrUrlInput').value = window.location.href;
+        renderAdminProducts();
+      }
+      function switchAdminTab(tab) {
+        ['products', 'brand', 'qr'].forEach(function (t) {
+          $('adminTab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+          var b = $('tabBtn' + t[0].toUpperCase() + t.slice(1));
+          b.className = 'admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 ' + (t === tab ? 'border-amber-400 text-amber-300' : 'border-transparent text-slate-400');
+        });
+      }
+      function resetProductForm() { $('productForm').reset(); $('editProductId').value = ''; $('productFormTitle').textContent = 'Yeni Ürün Ekle'; $('cancelEditBtn').classList.add('hidden'); }
+      function renderAdminProducts() {
+        var f = $('adminFilterCat').value;
+        var list = f === 'all' ? state.products : state.products.filter(function (p) { return p.category === f; });
+        $('adminProdCount').textContent = list.length;
+        var wrap = $('adminProductList');
+        wrap.innerHTML = list.map(function (p) {
+          return '<div class="flex items-center justify-between gap-2 bg-[#0f1b2d] border border-slate-800 rounded-xl p-2.5">' +
+            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || 'https://placehold.co/100x100/0f172a/94a3b8?text=Urun') + '" class="w-11 h-11 rounded-lg object-cover bg-slate-900 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + p.price + '</p></div></div>' +
+            '<div class="flex gap-1 shrink-0"><button type="button" data-edit="' + p.id + '" class="edit-btn px-2.5 py-1 text-xs bg-slate-800 text-slate-200 rounded-lg">Düzenle</button><button type="button" data-del="' + p.id + '" class="del-btn px-2.5 py-1 text-xs bg-rose-500/15 text-rose-300 rounded-lg">Sil</button></div></div>';
+        }).join('');
+        wrap.querySelectorAll('.edit-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            var p = state.products.find(function (x) { return x.id === b.getAttribute('data-edit'); }); if (!p) return;
+            $('editProductId').value = p.id; $('prodCategory').value = p.category; $('prodName').value = p.name; $('prodPrice').value = p.price; $('prodImgUrl').value = p.img || ''; $('prodDesc').value = p.desc || '';
+            $('productFormTitle').textContent = 'Ürünü Düzenle'; $('cancelEditBtn').classList.remove('hidden'); switchAdminTab('products');
+          });
+        });
+        wrap.querySelectorAll('.del-btn').forEach(function (b) {
+          b.addEventListener('click', function () {
+            if (!confirm('Silinsin mi?')) return;
+            state.products = state.products.filter(function (x) { return x.id !== b.getAttribute('data-del'); });
+            renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts(); persist('Ürün silindi');
+          });
+        });
+      }
+
+      $('brandHomeBtn').addEventListener('click', goHome);
+      $('backHomeBtn').addEventListener('click', goHome);
+      $('searchInput').addEventListener('input', renderCategoryProducts);
+      $('closeDetailBtn').addEventListener('click', closeProductDetail);
+      $('closeDetailBtn2').addEventListener('click', closeProductDetail);
+      $('productDetailModal').addEventListener('click', function (e) { if (e.target === this) closeProductDetail(); });
+      $('adminOpenBtn').addEventListener('click', openAdminModal);
+      $('adminCloseBtn').addEventListener('click', closeAdminModal);
+      $('adminModal').addEventListener('click', function (e) { if (e.target === this) closeAdminModal(); });
+      $('adminLogoutBtn').addEventListener('click', function () { isAdminAuth = false; openAdminModal(); });
+      $('adminLoginBtn').addEventListener('click', loginAdmin);
+      $('adminPassInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') loginAdmin(); });
+      document.querySelectorAll('.admin-tab').forEach(function (b) { b.addEventListener('click', function () { switchAdminTab(b.getAttribute('data-tab')); }); });
+      $('cancelEditBtn').addEventListener('click', resetProductForm);
+      $('adminFilterCat').addEventListener('change', renderAdminProducts);
+
+      $('productForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var id = $('editProductId').value;
+        var item = { id: id || 'p_' + Date.now(), category: $('prodCategory').value, name: $('prodName').value.trim(), price: $('prodPrice').value.trim(), img: $('prodImgUrl').value.trim(), desc: $('prodDesc').value.trim() };
+        if (id) { var i = state.products.findIndex(function (x) { return x.id === id; }); if (i > -1) state.products[i] = item; }
+        else state.products.unshift(item);
+        resetProductForm(); renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts(); persist('Ürün kaydedildi');
+      });
+
+      $('prodImgFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) compress(f, 800, 0.78).then(function (u) { $('prodImgUrl').value = u; toast('Fotoğraf hazır'); }); });
+      $('logoFileInput').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) compress(f, 360, 0.85).then(function (u) { state.settings.logo = u; renderBrand(); persist('Logo güncellendi'); }); });
+      $('clearLogoBtn').addEventListener('click', function () { state.settings.logo = ''; renderBrand(); persist('Logo kaldırıldı'); });
+      $('saveBrandBtn').addEventListener('click', function () {
+        var s = state.settings;
+        s.companyName = $('setCompanyName').value.trim() || 'Diyar Temizlik';
+        s.companySub = $('setCompanySub').value.trim(); s.phone = $('setPhone').value.trim();
+        s.address = $('setAddress').value.trim(); s.heroDesc = $('setHeroDesc').value.trim();
+        var p = $('setAdminPass').value.trim(); if (p) s.adminPass = p;
+        renderBrand(); persist('Firma ayarları kaydedildi');
+      });
+      $('qrGenBtn').addEventListener('click', function () { var u = $('qrUrlInput').value.trim(); if (u) { $('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(u); $('qrResult').classList.remove('hidden'); } });
+      $('exportJsonBtn').addEventListener('click', function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'diyar-temizlik-yedek.json'; a.click(); });
+      $('importJsonFile').addEventListener('change', function (e) {
+        var f = e.target.files[0]; if (!f) return;
+        var r = new FileReader();
+        r.onload = function (ev) { try { var d = JSON.parse(ev.target.result); if (d.settings && Array.isArray(d.products)) { state = normalize(d); renderBrand(); renderCategories(); showAdminPanel(); persist('Yedek yüklendi'); } } catch (_) { toast('Geçersiz yedek'); } };
+        r.readAsText(f);
+      });
+
+      renderBrand();
+      renderCategories();
+      pull(true);
+      setInterval(function () { pull(false); }, 4000);
+    });
+  </script>
+</body>
+</html>

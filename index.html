@@ -8,17 +8,37 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Inter', sans-serif; background-color: #0b1320; color: #e2e8f0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(20, 184, 166, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(251, 191, 36, 0.11), transparent 40%),
+        #0b1320;
+      color: #e2e8f0;
+    }
+    .glass-cat {
+      background: linear-gradient(135deg, rgba(19, 34, 54, 0.56) 0%, rgba(15, 27, 45, 0.36) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .glass-cat:hover {
+      background: linear-gradient(135deg, rgba(24, 45, 72, 0.72) 0%, rgba(18, 36, 58, 0.48) 100%);
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(251, 191, 36, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#0b1320] text-slate-100">
+<body class="min-h-screen flex flex-col text-slate-100">
 
-  <header class="bg-[#0f1b2d] sticky top-0 z-30 border-b border-amber-400/30 shadow-lg">
+  <header class="bg-[#0f1b2d]/85 backdrop-blur-md sticky top-0 z-30 border-b border-amber-400/30 shadow-lg">
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div id="brandHomeBtn" class="flex items-center gap-4 cursor-pointer min-w-0">
-        <div id="headerLogoWrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-900 border border-amber-400/40 text-amber-300 flex items-center justify-center overflow-hidden shrink-0">
+        <div id="headerLogoWrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-900/90 border border-amber-400/40 text-amber-300 flex items-center justify-center overflow-hidden shrink-0">
           <i class="fa-solid fa-spray-can-sparkles text-3xl sm:text-4xl"></i>
         </div>
         <div class="min-w-0">
@@ -43,9 +63,9 @@
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
     <section id="homeView">
-      <div class="bg-gradient-to-r from-[#13243b] via-[#123347] to-[#0f3f4a] border border-slate-700/80 rounded-2xl p-6 sm:p-8 text-white mb-7 shadow-xl">
+      <div class="bg-gradient-to-r from-[#13243b]/85 via-[#123347]/75 to-[#0f3f4a]/75 backdrop-blur-md border border-slate-600/50 rounded-2xl p-6 sm:p-8 text-white mb-7 shadow-xl">
         <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-          <div id="heroLogoWrap" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-slate-900 border border-amber-400/50 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
+          <div id="heroLogoWrap" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-slate-900/90 border border-amber-400/50 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
             <i class="fa-solid fa-spray-can-sparkles text-3xl sm:text-4xl text-amber-300"></i>
           </div>
           <div>
@@ -56,14 +76,14 @@
         </div>
       </div>
 
-      <h3 class="text-xs font-bold text-amber-300 uppercase tracking-widest mb-3 px-1">Kategoriler</h3>
+      <h3 class="text-xs font-bold text-amber-300/90 uppercase tracking-widest mb-3 px-1">Kategoriler</h3>
       <div id="categoryGrid" class="flex flex-col gap-3.5"></div>
     </section>
 
     <section id="categoryView" class="hidden">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <div class="flex items-center gap-3">
-          <button id="backHomeBtn" type="button" class="w-11 h-11 rounded-xl bg-[#132236] border border-slate-700 flex items-center justify-center text-white">
+          <button id="backHomeBtn" type="button" class="w-11 h-11 rounded-xl glass-cat flex items-center justify-center text-white">
             <i class="fa-solid fa-arrow-left"></i>
           </button>
           <div>
@@ -73,18 +93,18 @@
         </div>
         <div class="relative w-full sm:w-64">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-          <input id="searchInput" type="text" placeholder="Ürün ara..." class="w-full pl-8 pr-3 py-2 text-sm bg-[#132236] text-white border border-slate-700 rounded-xl" />
+          <input id="searchInput" type="text" placeholder="Ürün ara..." class="w-full pl-8 pr-3 py-2 text-sm bg-[#132236]/80 backdrop-blur-md text-white border border-slate-700/80 rounded-xl" />
         </div>
       </div>
       <div id="quickCatTabs" class="flex gap-2 overflow-x-auto pb-2 mb-4 no-scrollbar"></div>
       <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      <div id="emptyProducts" class="hidden bg-[#132236] border border-dashed border-slate-700 rounded-2xl p-10 text-center text-slate-400">
+      <div id="emptyProducts" class="hidden glass-cat border-dashed rounded-2xl p-10 text-center text-slate-400">
         Bu kategoride henüz ürün bulunmuyor.
       </div>
     </section>
   </main>
 
-  <footer class="bg-[#0f1b2d] border-t border-slate-800 mt-10 py-6 px-4 text-slate-300">
+  <footer class="bg-[#0f1b2d]/85 backdrop-blur-md border-t border-slate-800 mt-10 py-6 px-4 text-slate-300">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1.5">
         <p id="footerCompanyName" class="text-sm font-extrabold text-white">Diyar Temizlik</p>
@@ -275,10 +295,10 @@
       var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
       var FALLBACK_IMG = 'https://placehold.co/600x400/0f172a/fbbf24?text=Diyar+Temizlik';
       var CATEGORIES = [
-        { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', color: 'from-sky-500 to-blue-700' },
-        { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', color: 'from-teal-500 to-emerald-700' },
-        { id: 'cop-poseti', name: 'Çöp Poşeti', icon: 'fa-trash-can', desc: 'Büro, battal, jumbo ve ağır hizmet çöp torbaları', color: 'from-slate-600 to-slate-800' },
-        { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', color: 'from-amber-500 to-orange-700' }
+        { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', color: 'from-sky-400/80 to-blue-600/80', ring: 'ring-sky-300/30' },
+        { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', color: 'from-teal-400/80 to-emerald-600/80', ring: 'ring-teal-300/30' },
+        { id: 'cop-poseti', name: 'Çöp Poşeti', icon: 'fa-trash-can', desc: 'Büro, battal, jumbo ve ağır hizmet çöp torbaları', color: 'from-slate-400/70 to-slate-700/80', ring: 'ring-slate-300/25' },
+        { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', color: 'from-amber-400/85 to-orange-600/80', ring: 'ring-amber-300/30' }
       ];
       var DEFAULT_DATA = {
         settings: {
@@ -382,12 +402,12 @@
         var grid = $('categoryGrid');
         grid.innerHTML = CATEGORIES.map(function (cat) {
           var cnt = state.products.filter(function (p) { return p.category === cat.id; }).length;
-          return '<button type="button" data-cat="' + cat.id + '" class="cat-card w-full text-left bg-[#132236] rounded-2xl p-5 sm:p-6 border border-slate-700/80 hover:border-amber-400/70 transition flex items-center justify-between gap-4">' +
+          return '<button type="button" data-cat="' + cat.id + '" class="cat-card glass-cat w-full text-left rounded-2xl p-5 sm:p-6 transition-all duration-200 flex items-center justify-between gap-4 group">' +
             '<div class="flex items-center gap-4 min-w-0">' +
-              '<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ' + cat.color + ' text-white flex items-center justify-center text-2xl shrink-0"><i class="fa-solid ' + cat.icon + '"></i></div>' +
-              '<div class="min-w-0"><h4 class="text-lg sm:text-xl font-extrabold text-white truncate">' + cat.name + '</h4><p class="text-xs sm:text-sm text-slate-400 truncate">' + cat.desc + '</p></div>' +
+              '<div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ' + cat.color + ' backdrop-blur-sm ring-1 ' + cat.ring + ' text-white flex items-center justify-center text-2xl shrink-0 shadow-inner"><i class="fa-solid ' + cat.icon + '"></i></div>' +
+              '<div class="min-w-0"><h4 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-amber-300 transition-colors truncate">' + cat.name + '</h4><p class="text-xs sm:text-sm text-slate-300/80 truncate">' + cat.desc + '</p></div>' +
             '</div>' +
-            '<div class="flex items-center gap-3 shrink-0"><span class="text-xs font-bold text-amber-300 bg-amber-400/10 border border-amber-400/30 px-3 py-1 rounded-full">' + cnt + ' Ürün</span><i class="fa-solid fa-chevron-right text-slate-400"></i></div>' +
+            '<div class="flex items-center gap-3 shrink-0"><span class="text-xs font-bold text-amber-300 bg-amber-400/10 backdrop-blur-sm border border-amber-400/30 px-3 py-1 rounded-full">' + cnt + ' Ürün</span><i class="fa-solid fa-chevron-right text-slate-300/70 group-hover:text-amber-300 group-hover:translate-x-0.5 transition-all"></i></div>' +
           '</button>';
         }).join('');
         grid.querySelectorAll('.cat-card').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
@@ -398,7 +418,7 @@
         activeCategory = id; $('searchInput').value = ''; $('homeView').classList.add('hidden'); $('categoryView').classList.remove('hidden');
         var tabs = $('quickCatTabs');
         tabs.innerHTML = CATEGORIES.map(function (c) {
-          return '<button type="button" data-cat="' + c.id + '" class="quick-tab px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border ' + (c.id === id ? 'bg-amber-400 text-slate-950 border-amber-400 font-bold' : 'bg-[#132236] text-slate-300 border-slate-700') + '">' + c.name + '</button>';
+          return '<button type="button" data-cat="' + c.id + '" class="quick-tab px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ' + (c.id === id ? 'bg-amber-400 text-slate-950 border-amber-400 font-bold' : 'glass-cat text-slate-200') + '">' + c.name + '</button>';
         }).join('');
         tabs.querySelectorAll('.quick-tab').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
         renderCategoryProducts();
@@ -411,7 +431,7 @@
         $('emptyProducts').classList.toggle('hidden', list.length > 0);
         var grid = $('productsGrid');
         grid.innerHTML = list.map(function (p) {
-          return '<div data-pid="' + p.id + '" class="prod-card cursor-pointer bg-[#132236] rounded-2xl border border-slate-700/80 overflow-hidden"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-44 object-cover bg-slate-900" /><div class="p-4"><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-slate-400 mt-1">' + (p.desc || '') + '</p><p class="text-base font-extrabold text-amber-300 mt-3">' + p.price + '</p></div></div>';
+          return '<div data-pid="' + p.id + '" class="prod-card glass-cat cursor-pointer rounded-2xl overflow-hidden transition-all duration-200"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-44 object-cover bg-slate-900/70" /><div class="p-4"><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-slate-300/80 mt-1">' + (p.desc || '') + '</p><p class="text-base font-extrabold text-amber-300 mt-3">' + p.price + '</p></div></div>';
         }).join('');
         grid.querySelectorAll('.prod-card').forEach(function (c) { c.addEventListener('click', function () { openProductDetail(c.getAttribute('data-pid')); }); });
       }

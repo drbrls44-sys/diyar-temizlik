@@ -107,17 +107,11 @@
           <p id="headerCompanySub" class="text-[11px] sm:text-xs text-sky-200/90 truncate">Güvenilir Çözüm Ortağınız</p>
         </div>
       </div>
-
-      <span id="syncBadge" title="Bulut senkronizasyon durumu" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-slate-900/75 border border-slate-700/80 text-emerald-300 shrink-0">
-        <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-        <span id="syncText">Senkron</span>
-      </span>
     </div>
   </header>
 
   <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6">
     <section id="homeView">
-      <!-- Kompakt Vitrin Şeridi -->
       <div class="glass-cat rounded-2xl p-4 sm:p-5 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <div class="flex items-center gap-3.5 min-w-0">
           <div id="heroLogoWrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl brand-emblem text-white flex items-center justify-center overflow-hidden shrink-0 border border-sky-300/40">
@@ -140,8 +134,7 @@
         </button>
       </div>
 
-      <!-- Amblem Kartı Altı Sosyal Butonlar (Instagram & WhatsApp) -->
-      <div id="socialQuickBar" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 sm:mb-5">
+      <div id="socialQuickBar" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6">
         <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="hidden items-center justify-center gap-2.5 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-lg transition">
           <i class="fa-brands fa-instagram text-base"></i>
           <span id="belowInstagramText">Instagram</span>
@@ -150,26 +143,6 @@
           <i class="fa-brands fa-whatsapp text-base"></i>
           <span id="belowWhatsappText">WhatsApp İletişim</span>
         </a>
-      </div>
-
-      <!-- 4 Temel Hijyen Rozeti -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-6">
-        <div class="glass-cat rounded-2xl px-3.5 py-3 flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved"></i></div>
-          <span class="text-xs font-bold text-slate-100">Üstün Hijyen</span>
-        </div>
-        <div class="glass-cat rounded-2xl px-3.5 py-3 flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-leaf"></i></div>
-          <span class="text-xs font-bold text-slate-100">Çevre Dostu</span>
-        </div>
-        <div class="glass-cat rounded-2xl px-3.5 py-3 flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-gears"></i></div>
-          <span class="text-xs font-bold text-slate-100">Profesyonel</span>
-        </div>
-        <div class="glass-cat rounded-2xl px-3.5 py-3 flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-handshake"></i></div>
-          <span class="text-xs font-bold text-slate-100">Güvenilir Ortak</span>
-        </div>
       </div>
 
       <div id="categoriesSection" class="flex items-center justify-between mb-3 px-1">
@@ -437,11 +410,6 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
       }
-      function setSyncStatus(ok, label) {
-        var dot = $('syncDot'); var text = $('syncText');
-        if (dot) dot.className = 'w-2 h-2 rounded-full ' + (ok ? 'bg-emerald-400' : 'bg-amber-400');
-        if (text) text.textContent = label;
-      }
       function normalizeInstagramUrl(val) {
         var raw = (val || '').trim();
         if (!raw) return '';
@@ -469,15 +437,12 @@
         var json = JSON.stringify(state);
         lastJson = json;
         writeLocalCache(json);
-        setSyncStatus(false, 'Kaydediliyor');
         fetch(DB_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: json })
           .then(function (r) {
             if (!r.ok) throw new Error(r.status);
-            setSyncStatus(true, 'Senkron');
             toast(msg || 'Tüm cihazlara kaydedildi');
           })
           .catch(function () {
-            setSyncStatus(false, 'Çevrimdışı');
             toast('Bulut kaydı başarısız!');
           });
       }
@@ -492,7 +457,6 @@
             if (d && typeof d === 'object') {
               var next = normalize(d); var j = JSON.stringify(next);
               writeLocalCache(j);
-              setSyncStatus(true, 'Senkron');
               if (j !== lastJson) {
                 lastJson = j; state = next;
                 renderBrand(); renderCategories();
@@ -501,11 +465,9 @@
               }
             } else if (initIfEmpty) {
               persist('İlk katalog oluşturuldu');
-            } else {
-              setSyncStatus(true, 'Senkron');
             }
           })
-          .catch(function () { setSyncStatus(false, 'Önbellek'); })
+          .catch(function () {})
           .finally(function () {
             pullInFlight = false;
             if (icon) icon.classList.remove('fa-spin');

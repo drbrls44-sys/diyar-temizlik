@@ -8,164 +8,145 @@
   <meta property="og:title" content="Diyar Temizlik | Dijital Ürün Kataloğu" />
   <meta property="og:description" content="Peçete, deterjan, çöp poşeti ve temizlik araç gereçleri kataloğu." />
   <meta property="og:url" content="https://drbrls44-sys.github.io/diyar-temizlik/" />
-  <meta name="theme-color" content="#0284c7" />
+  <meta name="theme-color" content="#0369a1" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
-      position: relative;
-      background:
-        radial-gradient(circle at 12% 6%, rgba(56, 189, 248, 0.28), transparent 45%),
-        radial-gradient(circle at 88% 12%, rgba(45, 212, 191, 0.24), transparent 44%),
-        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.16), transparent 55%),
-        linear-gradient(180deg, #e0f2fe 0%, #bae6fd 26%, #0c4a6e 72%, #082f49 100%);
-      color: #f8fafc;
-    }
-    .bg-scene {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .bg-scene-grid {
-      position: absolute;
-      inset: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f7fa;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: radial-gradient(circle at 50% 35%, black 20%, transparent 82%);
+        radial-gradient(circle at 85% 0%, rgba(14, 165, 233, 0.09), transparent 42%),
+        radial-gradient(circle at 10% 12%, rgba(13, 148, 136, 0.07), transparent 38%);
+      color: #0f172a;
     }
-    .bg-watermark {
-      position: absolute;
-      left: 50%;
-      top: 58%;
-      transform: translate(-50%, -50%) rotate(-7deg);
-      text-align: center;
-      max-width: 92vw;
-      white-space: nowrap;
-      user-select: none;
-      opacity: 0.04;
+    .surface-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.18);
     }
-    .glass-cat {
-      background: linear-gradient(135deg, rgba(8, 47, 73, 0.84) 0%, rgba(12, 74, 110, 0.78) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(186, 230, 253, 0.28);
-      box-shadow: 0 12px 28px -14px rgba(8, 47, 73, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    .surface-card-hover:hover {
+      border-color: #7dd3fc;
+      box-shadow: 0 14px 28px -18px rgba(3, 105, 161, 0.28);
+      transform: translateY(-1px);
     }
-    .glass-cat:hover {
-      background: linear-gradient(135deg, rgba(7, 89, 133, 0.92) 0%, rgba(13, 148, 136, 0.82) 100%);
-      border-color: rgba(125, 211, 252, 0.7);
-      transform: translateY(-2px);
-    }
-    .brand-emblem {
-      background: linear-gradient(135deg, #0284c7 0%, #06b6d4 55%, #14b8a6 100%);
-      box-shadow: 0 8px 18px -6px rgba(2, 132, 199, 0.5);
+    .brand-grad {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0f766e 100%);
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col text-slate-50">
+<body class="min-h-screen flex flex-col antialiased">
 
-  <div class="bg-scene" aria-hidden="true">
-    <div class="bg-scene-grid"></div>
-    <div class="bg-watermark">
-      <div class="text-2xl sm:text-5xl md:text-6xl font-black tracking-wider text-sky-950">DİYAR TEMİZLİK</div>
-      <div class="text-[10px] sm:text-base font-bold tracking-[0.22em] text-teal-900 mt-1">GÜVENİLİR ÇÖZÜM ORTAĞINIZ</div>
-    </div>
-  </div>
+  <!-- Üst Kurumsal Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <button id="topBrandBtn" type="button" class="flex items-center gap-3 min-w-0 text-left group">
+        <div id="topLogoBox" class="w-10 h-10 rounded-xl brand-grad text-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+          <i class="fa-solid fa-droplet text-base"></i>
+        </div>
+        <div class="min-w-0">
+          <div id="topBrandName" class="text-sm sm:text-base font-extrabold text-slate-900 truncate group-hover:text-sky-700 transition-colors">Diyar Temizlik</div>
+          <div id="topBrandSub" class="text-[11px] font-medium text-slate-500 truncate">Güvenilir Çözüm Ortağınız</div>
+        </div>
+      </button>
 
-  <!-- En Üst Banner -->
-  <header id="topBannerHeader" class="hidden bg-white/95 backdrop-blur-md sticky top-0 z-30 border-b border-sky-200 shadow-sm">
-    <div id="topBannerBtn" class="max-w-5xl mx-auto cursor-pointer overflow-hidden py-1.5 px-3 flex justify-center">
-      <img
-        id="topBannerImg"
-        src=""
-        alt="Diyar Temizlik"
-        class="h-14 sm:h-20 md:h-24 w-auto max-w-full object-contain block"
-      />
+      <nav class="flex items-center gap-2 shrink-0">
+        <button id="navHomeBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition">
+          <i class="fa-solid fa-layer-group text-sky-700"></i> Kategoriler
+        </button>
+        <button id="manualSyncBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition">
+          <i id="syncIcon" class="fa-solid fa-rotate"></i> <span class="hidden sm:inline">Yenile</span>
+        </button>
+        <button id="adminOpenBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition">
+          <i class="fa-solid fa-sliders text-amber-400"></i> <span>Yönetim</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
-    <section id="homeView">
-      <div class="glass-cat rounded-2xl p-4 sm:p-5 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-        <div class="flex items-start sm:items-center gap-3.5 min-w-0">
-          <div id="heroLogoWrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl brand-emblem text-white flex items-center justify-center overflow-hidden shrink-0 border border-white/35">
-            <i class="fa-solid fa-droplet text-xl"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-1.5 mb-1">
-              <span class="inline-flex items-center gap-1 bg-teal-400/20 text-teal-100 border border-teal-300/35 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                <i class="fa-solid fa-sparkles text-amber-300"></i> QR Katalog
-              </span>
-              <span class="text-[11px] font-semibold text-sky-200">Güvenilir Çözüm Ortağınız</span>
+  <!-- Opsiyonel Geniş Banner -->
+  <div id="topBannerWrap" class="hidden bg-white border-b border-slate-200/80">
+    <div id="topBannerBtn" class="max-w-6xl mx-auto px-4 py-2 flex justify-center cursor-pointer">
+      <img id="topBannerImg" src="" alt="Diyar Temizlik" class="h-14 sm:h-20 w-auto max-w-full object-contain" />
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+    <!-- Ana Sayfa -->
+    <section id="homeView" class="space-y-6">
+      <div class="brand-grad rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-sky-50 text-[11px] font-semibold px-3 py-1 rounded-full">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+              <span>Kurumsal Hijyen & Tedarik Kataloğu</span>
             </div>
-            <h2 id="heroTitle" class="text-lg sm:text-2xl font-extrabold text-white leading-snug">Diyar Temizlik Ürün Kataloğu</h2>
-            <p id="heroDesc" class="text-sky-100/90 text-xs sm:text-sm line-clamp-2 mt-0.5">Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.</p>
+            <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Diyar Temizlik Ürün Kataloğu</h1>
+            <p id="heroDesc" class="text-sky-100 text-sm sm:text-base leading-relaxed">Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button id="exploreCatsBtn" type="button" class="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-sky-50 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+              <span>Kategorilere Git</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </button>
+            <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
+              <i class="fa-brands fa-instagram"></i>
+              <span id="belowInstagramText">Instagram</span>
+            </a>
+            <a id="belowPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+              <i class="fa-brands fa-whatsapp"></i>
+              <span id="belowWhatsappText">WhatsApp</span>
+            </a>
           </div>
         </div>
-        <button id="exploreCatsBtn" type="button" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-sky-400 to-teal-300 hover:from-sky-300 hover:to-teal-200 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shrink-0 shadow transition">
-          <span>Ürünlerimiz</span>
-          <i class="fa-solid fa-chevron-down text-xs"></i>
-        </button>
       </div>
 
-      <div id="socialQuickBar" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5">
-        <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="hidden items-center justify-center gap-2.5 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow transition">
-          <i class="fa-brands fa-instagram text-base"></i>
-          <span id="belowInstagramText">Instagram</span>
-        </a>
-        <a id="belowPhoneBtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" class="hidden items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold px-4 py-3 rounded-2xl shadow transition">
-          <i class="fa-brands fa-whatsapp text-base"></i>
-          <span id="belowWhatsappText">WhatsApp İletişim</span>
-        </a>
+      <div id="categoriesSection" class="space-y-3">
+        <div class="flex items-center justify-between px-0.5">
+          <h2 class="text-sm font-extrabold text-slate-800 tracking-wide uppercase">Ürün Kategorileri</h2>
+          <span id="totalProductsBadge" class="text-xs font-semibold text-slate-500">0 ürün</span>
+        </div>
+        <div id="categoryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
-
-      <div id="categoriesSection" class="flex items-center justify-between mb-2.5 px-1">
-        <h3 class="text-xs font-extrabold text-sky-950 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full uppercase tracking-wider">Ürünlerimiz</h3>
-        <button id="manualSyncBtn" type="button" class="text-[11px] font-semibold text-sky-950 bg-white/75 hover:bg-white inline-flex items-center gap-1.5 py-1 px-2.5 rounded-full transition">
-          <i id="syncIcon" class="fa-solid fa-rotate"></i> <span>Yenile</span>
-        </button>
-      </div>
-      <div id="categoryGrid" class="flex flex-col gap-3 sm:gap-3.5"></div>
     </section>
 
-    <section id="categoryView" class="hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-        <div class="flex items-center gap-3">
-          <button id="backHomeBtn" type="button" class="w-11 h-11 rounded-xl glass-cat flex items-center justify-center text-white shrink-0">
-            <i class="fa-solid fa-arrow-left"></i>
+    <!-- Kategori Görünümü -->
+    <section id="categoryView" class="hidden space-y-5">
+      <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <button id="backHomeBtn" type="button" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center justify-center shrink-0 transition">
+            <i class="fa-solid fa-arrow-left text-sm"></i>
           </button>
           <div class="min-w-0">
-            <h2 id="activeCategoryTitle" class="text-xl sm:text-2xl font-extrabold text-white truncate">Ürünlerimiz</h2>
-            <p id="activeCategoryCount" class="text-xs text-sky-950 font-semibold">0 ürün</p>
+            <h2 id="activeCategoryTitle" class="text-xl font-extrabold text-slate-900 truncate">Ürünlerimiz</h2>
+            <p id="activeCategoryCount" class="text-xs font-medium text-slate-500">0 ürün</p>
           </div>
         </div>
-        <div class="relative w-full sm:w-64 md:w-72">
-          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-sky-200/80 text-xs"></i>
-          <input id="searchInput" type="text" placeholder="Ürün ara..." class="w-full pl-8 pr-3 py-2.5 text-sm glass-cat text-white placeholder-sky-100/70 rounded-xl" />
+        <div class="relative w-full md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input id="searchInput" type="text" placeholder="Ürün veya açıklama ara..." class="w-full pl-9 pr-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 focus:border-sky-500 focus:bg-white rounded-xl text-slate-900 placeholder-slate-400 outline-none transition" />
         </div>
       </div>
-      <div id="quickCatTabs" class="flex gap-2 overflow-x-auto pb-2 mb-4 no-scrollbar"></div>
-      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-      <div id="emptyProducts" class="hidden glass-cat border-dashed rounded-2xl p-10 text-center text-sky-100">
+
+      <div id="quickCatTabs" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="emptyProducts" class="hidden surface-card border-dashed rounded-2xl p-12 text-center text-slate-500 text-sm">
         Bu kategoride henüz ürün bulunmuyor.
       </div>
     </section>
   </main>
 
-  <footer class="relative z-10 bg-[#082f49]/95 backdrop-blur-md border-t border-sky-300/20 mt-10 py-6 px-4 text-slate-200">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="space-y-1.5 min-w-0">
+  <!-- Alt Bilgi Barı -->
+  <footer class="bg-slate-900 text-slate-200 border-t border-slate-800 mt-14">
+    <div class="max-w-6xl mx-auto px-4 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <div class="space-y-2 min-w-0">
         <p id="footerCompanyName" class="text-sm font-extrabold text-white">Diyar Temizlik</p>
-        <div id="footerAddressWrap" class="hidden items-center gap-2.5 text-xs text-sky-100/90">
+        <div id="footerAddressWrap" class="hidden items-center gap-2.5 text-xs text-slate-300">
           <a
             id="footerMapPinBtn"
             href="#"
@@ -173,123 +154,127 @@
             rel="noopener noreferrer"
             aria-label="Haritada yol tarifi aç"
             title="Haritada yol tarifi aç"
-            class="w-7 h-7 rounded-lg bg-teal-400/20 hover:bg-teal-400/35 border border-teal-300/40 text-teal-200 flex items-center justify-center shrink-0 transition"
+            class="w-7 h-7 rounded-lg bg-teal-500/20 hover:bg-teal-500/35 border border-teal-400/40 text-teal-300 flex items-center justify-center shrink-0 transition"
           >
             <i class="fa-solid fa-location-dot text-sm"></i>
           </a>
           <span id="footerAddressText" class="leading-snug"></span>
         </div>
-        <span class="block text-[11px] text-sky-200/70">Güvenilir Çözüm Ortağınız</span>
+        <span class="block text-[11px] text-slate-400">Güvenilir Çözüm Ortağınız</span>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <button id="adminOpenBtn" type="button" class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl shadow">
-          <i class="fa-solid fa-gear"></i> <span>Yönetici</span>
+
+      <div class="flex items-center gap-2.5">
+        <button id="footerAdminBtn" type="button" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition">
+          <i class="fa-solid fa-gear"></i> <span>Yönetici Paneli</span>
         </button>
       </div>
     </div>
   </footer>
 
   <!-- Ürün Detay Modal -->
-  <div id="productDetailModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3 sm:p-4">
-    <div class="bg-[#0c4a6e] border border-sky-200/25 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
-      <div class="relative bg-slate-950 aspect-[4/3] w-full shrink-0 overflow-hidden">
+  <div id="productDetailModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="relative bg-slate-100 aspect-[4/3] w-full shrink-0 overflow-hidden">
         <img id="detailImg" src="" alt="" class="w-full h-full object-cover object-center" />
-        <button id="closeDetailBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/90 text-white flex items-center justify-center">
+        <button id="closeDetailBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-900 text-white flex items-center justify-center transition">
           <i class="fa-solid fa-xmark"></i>
         </button>
-        <span id="detailCatBadge" class="absolute bottom-3 left-3 bg-teal-300 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
+        <span id="detailCatBadge" class="absolute bottom-3 left-3 bg-slate-900/85 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
       </div>
-      <div class="p-5 overflow-y-auto">
-        <div class="flex items-start justify-between gap-3 mb-2">
-          <h3 id="detailTitle" class="text-lg font-bold text-white"></h3>
-          <div id="detailPrice" class="text-lg font-extrabold text-amber-300 whitespace-nowrap text-right"></div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <h3 id="detailTitle" class="text-lg font-extrabold text-slate-900"></h3>
+          <div id="detailPrice" class="text-base font-extrabold text-sky-800 whitespace-nowrap text-right"></div>
         </div>
-        <p id="detailDesc" class="text-sm text-sky-100/90 whitespace-pre-line mb-4"></p>
-        <div class="flex flex-wrap gap-2">
-          <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold py-2.5 rounded-xl">
-            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        <p id="detailDesc" class="text-sm text-slate-600 whitespace-pre-line leading-relaxed"></p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold py-2.5 rounded-xl transition">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp Sipariş
           </a>
-          <a id="detailInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-sm font-semibold py-2.5 rounded-xl">
+          <a id="detailInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold py-2.5 rounded-xl transition">
             <i class="fa-brands fa-instagram"></i> Instagram
           </a>
-          <button id="closeDetailBtn2" type="button" class="px-4 py-2.5 rounded-xl bg-white/15 text-white text-sm font-semibold">Kapat</button>
+          <button id="closeDetailBtn2" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Kapat</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- İnteraktif Görsel Kırpma & Düzenleme Modalı -->
-  <div id="cropModal" class="fixed inset-0 bg-black/85 z-[70] hidden items-center justify-center p-2 sm:p-4">
-    <div class="bg-[#082f49] border border-sky-200/30 rounded-2xl w-full max-w-2xl max-h-[95vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-4 py-3 bg-[#062236] border-b border-white/15 flex items-center justify-between shrink-0">
+  <!-- Görsel Kırpma & Düzenleme Modalı -->
+  <div id="cropModal" class="fixed inset-0 bg-slate-950/80 z-[70] hidden items-center justify-center p-2 sm:p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[95vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2">
-          <i class="fa-solid fa-crop-simple text-teal-300"></i>
-          <h3 id="cropModalTitle" class="text-sm sm:text-base font-bold text-white">Görseli Kırp & Düzenle</h3>
+          <i class="fa-solid fa-crop-simple text-teal-400"></i>
+          <h3 id="cropModalTitle" class="text-sm sm:text-base font-bold">Görseli Kırp & Düzenle</h3>
         </div>
-        <button id="cropCloseBtn" type="button" class="text-sky-100/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button id="cropCloseBtn" type="button" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
 
       <div class="p-4 overflow-y-auto space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5" id="cropRatioGroup">
-            <button type="button" data-ratio="1.333" class="crop-ratio px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-300 text-slate-950">4:3 Kart</button>
-            <button type="button" data-ratio="1" class="crop-ratio px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white">1:1 Kare</button>
-            <button type="button" data-ratio="0.75" class="crop-ratio px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white">3:4 Afiş</button>
+            <button type="button" data-ratio="1.333" class="crop-ratio px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-700 text-white">4:3 Kart</button>
+            <button type="button" data-ratio="1" class="crop-ratio px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">1:1 Kare</button>
+            <button type="button" data-ratio="0.75" class="crop-ratio px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700">3:4 Afiş</button>
           </div>
           <div class="flex items-center gap-1.5">
-            <button id="cropRotateBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs bg-white/15 text-white hover:bg-white/25"><i class="fa-solid fa-rotate-right mr-1"></i>90°</button>
-            <button id="cropFlipBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs bg-white/15 text-white hover:bg-white/25"><i class="fa-solid fa-left-right mr-1"></i>Çevir</button>
-            <button id="cropResetBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs bg-white/15 text-white hover:bg-white/25">Sıfırla</button>
+            <button id="cropRotateBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold"><i class="fa-solid fa-rotate-right mr-1"></i>90°</button>
+            <button id="cropFlipBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold"><i class="fa-solid fa-left-right mr-1"></i>Çevir</button>
+            <button id="cropResetBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-100 text-slate-700 hover:bg-slate-200 font-semibold">Sıfırla</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
-          <div class="md:col-span-2 bg-slate-950 rounded-xl border border-white/15 p-2 flex items-center justify-center min-h-[250px] touch-none select-none">
+          <div class="md:col-span-2 bg-slate-950 rounded-xl border border-slate-200 p-2 flex items-center justify-center min-h-[250px] touch-none select-none">
             <canvas id="cropCanvas" class="max-w-full rounded-lg cursor-grab active:cursor-grabbing"></canvas>
           </div>
-          <div class="bg-[#0c4a6e]/70 border border-white/15 rounded-xl p-3 space-y-2">
-            <div class="text-[11px] font-bold text-teal-200 uppercase tracking-wider">Kart Önizlemesi</div>
-            <div class="rounded-xl overflow-hidden border border-white/20 bg-slate-950">
-              <div class="aspect-[4/3] w-full overflow-hidden">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+            <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">Kart Önizlemesi</div>
+            <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-slate-100">
                 <img id="cropCardPreview" src="" alt="Kart Önizleme" class="w-full h-full object-cover object-center" />
               </div>
-              <div class="p-2.5 bg-[#082f49]">
-                <div class="h-2.5 w-2/3 bg-white/30 rounded mb-1.5"></div>
-                <div class="h-2 w-1/3 bg-amber-300/70 rounded"></div>
+              <div class="p-2.5">
+                <div class="h-2.5 w-2/3 bg-slate-200 rounded mb-1.5"></div>
+                <div class="h-2 w-1/3 bg-sky-200 rounded"></div>
               </div>
             </div>
-            <p class="text-[11px] text-sky-100/75 leading-relaxed">Görsel kutuyu kenarsız doldurur; sürükleyip yakınlaştırarak kadrajı ayarla.</p>
+            <p class="text-[11px] text-slate-500 leading-relaxed">Görsel kutuyu kenarsız doldurur; sürükleyip yakınlaştırarak kadrajı ayarla.</p>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#062236] p-3 rounded-xl border border-white/10 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200 text-xs">
           <div>
-            <div class="flex justify-between text-sky-100 mb-1"><span>Yakınlaştır</span><span id="zoomVal">100%</span></div>
-            <input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1" class="w-full accent-teal-300" />
+            <div class="flex justify-between text-slate-700 font-semibold mb-1"><span>Yakınlaştır</span><span id="zoomVal">100%</span></div>
+            <input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1" class="w-full accent-sky-700" />
           </div>
           <div>
-            <div class="flex justify-between text-sky-100 mb-1"><span>Parlaklık</span><span id="brightVal">100%</span></div>
-            <input id="cropBrightness" type="range" min="70" max="135" step="1" value="100" class="w-full accent-teal-300" />
+            <div class="flex justify-between text-slate-700 font-semibold mb-1"><span>Parlaklık</span><span id="brightVal">100%</span></div>
+            <input id="cropBrightness" type="range" min="70" max="135" step="1" value="100" class="w-full accent-sky-700" />
           </div>
           <div>
-            <div class="flex justify-between text-sky-100 mb-1"><span>Kontrast</span><span id="contrastVal">100%</span></div>
-            <input id="cropContrast" type="range" min="70" max="140" step="1" value="100" class="w-full accent-teal-300" />
+            <div class="flex justify-between text-slate-700 font-semibold mb-1"><span>Kontrast</span><span id="contrastVal">100%</span></div>
+            <input id="cropContrast" type="range" min="70" max="140" step="1" value="100" class="w-full accent-sky-700" />
           </div>
         </div>
       </div>
 
-      <div class="px-4 py-3 bg-[#062236] border-t border-white/15 flex items-center justify-end gap-2 shrink-0">
-        <button id="cropCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-white/15 text-white text-xs sm:text-sm font-semibold">İptal</button>
-        <button id="cropApplyBtn" type="button" class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold">Kırp & Uygula</button>
+      <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2 shrink-0">
+        <button id="cropCancelBtn" type="button" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">İptal</button>
+        <button id="cropApplyBtn" type="button" class="px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs sm:text-sm font-bold">Kırp & Uygula</button>
       </div>
     </div>
   </div>
 
-  <!-- Yönetici Modal -->
-  <div id="adminModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-2 sm:p-4">
-    <div class="bg-[#0c4a6e] border border-sky-200/25 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="bg-[#082f49] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between border-b border-white/15 shrink-0">
-        <h3 class="font-bold text-sm sm:text-base"><i class="fa-solid fa-shield-halved text-teal-300 mr-2"></i>Yönetim Paneli</h3>
+  <!-- Yönetim Modal -->
+  <div id="adminModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-slate-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between shrink-0">
+        <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-teal-400"></i>
+          <span>Yönetim Paneli</span>
+        </h3>
         <div class="flex items-center gap-3">
           <button id="adminLogoutBtn" type="button" class="hidden text-xs text-slate-300 hover:text-white">Çıkış</button>
           <button id="adminCloseBtn" type="button" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -297,72 +282,72 @@
       </div>
 
       <div id="adminLoginView" class="p-6 sm:p-10 text-center max-w-sm mx-auto w-full">
-        <div class="w-14 h-14 rounded-2xl bg-teal-400/20 text-teal-200 border border-teal-300/35 flex items-center justify-center mx-auto mb-3 text-2xl">
+        <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center mx-auto mb-3 text-2xl">
           <i class="fa-solid fa-lock"></i>
         </div>
-        <h4 class="font-bold text-lg text-white mb-1">Yönetici Girişi</h4>
-        <p class="text-xs text-sky-100/80 mb-4">Devam etmek için şifreyi girin.</p>
-        <input id="adminPassInput" type="password" placeholder="Şifre" class="w-full px-4 py-2.5 bg-[#082f49] text-white border border-white/20 rounded-xl text-center text-sm mb-3" />
-        <p id="adminPassError" class="text-xs text-rose-300 mb-2 hidden">Hatalı şifre!</p>
-        <button id="adminLoginBtn" type="button" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-2.5 rounded-xl text-sm">Giriş Yap</button>
+        <h4 class="font-bold text-lg text-slate-900 mb-1">Yönetici Girişi</h4>
+        <p class="text-xs text-slate-500 mb-4">Devam etmek için şifreyi girin.</p>
+        <input id="adminPassInput" type="password" placeholder="Şifre" class="w-full px-4 py-2.5 bg-slate-50 text-slate-900 border border-slate-300 rounded-xl text-center text-sm mb-3 outline-none focus:border-sky-600" />
+        <p id="adminPassError" class="text-xs text-rose-600 font-semibold mb-2 hidden">Hatalı şifre!</p>
+        <button id="adminLoginBtn" type="button" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition">Giriş Yap</button>
       </div>
 
       <div id="adminPanelView" class="hidden flex-1 overflow-y-auto">
-        <div class="flex border-b border-white/15 bg-[#082f49] px-3 sm:px-4 gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
-          <button id="tabBtnProducts" type="button" data-tab="products" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-teal-300 text-teal-200 whitespace-nowrap">Ürünler</button>
-          <button id="tabBtnBrand" type="button" data-tab="brand" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-sky-100/75 whitespace-nowrap">Firma & Logo</button>
-          <button id="tabBtnQr" type="button" data-tab="qr" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-sky-100/75 whitespace-nowrap">QR & Yedek</button>
+        <div class="flex border-b border-slate-200 bg-slate-50 px-3 sm:px-4 gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
+          <button id="tabBtnProducts" type="button" data-tab="products" class="admin-tab px-3 py-3 text-xs sm:text-sm font-bold border-b-2 border-sky-700 text-sky-800 whitespace-nowrap">Ürünler</button>
+          <button id="tabBtnBrand" type="button" data-tab="brand" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Firma & Logo</button>
+          <button id="tabBtnQr" type="button" data-tab="qr" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">QR & Yedek</button>
         </div>
 
         <div id="adminTabProducts" class="p-4 sm:p-5 space-y-5">
-          <form id="productForm" class="bg-[#082f49] border border-white/15 rounded-xl p-4 space-y-3">
+          <form id="productForm" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h4 id="productFormTitle" class="text-sm font-bold text-white">Yeni Ürün Ekle</h4>
-              <button id="cancelEditBtn" type="button" class="hidden text-xs text-rose-300 font-semibold">İptal</button>
+              <h4 id="productFormTitle" class="text-sm font-bold text-slate-900">Yeni Ürün Ekle</h4>
+              <button id="cancelEditBtn" type="button" class="hidden text-xs text-rose-600 font-semibold">İptal</button>
             </div>
             <input type="hidden" id="editProductId" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <select id="prodCategory" class="px-3 py-2 text-sm bg-[#0c4a6e] text-white border border-white/20 rounded-lg">
+              <select id="prodCategory" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg">
                 <option value="pecete">Peçete</option>
                 <option value="deterjan">Deterjan</option>
                 <option value="cop-poseti">Çöp Poşeti</option>
                 <option value="arac-gerec">Araç Gereç</option>
               </select>
-              <input id="prodName" type="text" required placeholder="Ürün Adı" class="px-3 py-2 text-sm bg-[#0c4a6e] text-white border border-white/20 rounded-lg" />
-              <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450 TL / Koli)" class="px-3 py-2 text-sm bg-[#0c4a6e] text-white border border-white/20 rounded-lg" />
+              <input id="prodName" type="text" required placeholder="Ürün Adı" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
+              <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450 TL / Koli)" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
               <div class="flex gap-2">
-                <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL veya kırpıp yükle" class="w-full px-3 py-2 text-sm bg-[#0c4a6e] text-white border border-white/20 rounded-lg" />
-                <label class="cursor-pointer bg-white/15 text-white text-xs font-semibold px-3 py-2 rounded-lg flex items-center shrink-0" title="Yükle ve Kırp">
+                <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL veya kırpıp yükle" class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
+                <label class="cursor-pointer bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3 py-2 rounded-lg flex items-center shrink-0" title="Yükle ve Kırp">
                   <i class="fa-solid fa-crop-simple"></i>
                   <input id="prodImgFile" type="file" accept="image/*" class="hidden" />
                 </label>
               </div>
             </div>
 
-            <div class="bg-[#0c4a6e]/70 border border-sky-300/25 rounded-xl p-3 flex items-center justify-between gap-3">
+            <div class="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-3">
               <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                <input id="prodVatEnabled" type="checkbox" class="w-4 h-4 accent-teal-300 rounded" />
-                <span class="text-xs sm:text-sm font-bold text-white">Fiyatın yanına "artı KDV" notu ekle</span>
+                <input id="prodVatEnabled" type="checkbox" class="w-4 h-4 accent-sky-700 rounded" />
+                <span class="text-xs sm:text-sm font-bold text-slate-800">Fiyatın yanına "artı KDV" notu ekle</span>
               </label>
-              <span class="text-[11px] text-teal-200 font-semibold">Fiyat değişmez</span>
+              <span class="text-[11px] text-teal-700 font-semibold">Fiyat değişmez</span>
             </div>
 
-            <textarea id="prodDesc" rows="2" placeholder="Ölçü, adet, kullanım alanı..." class="w-full px-3 py-2 text-sm bg-[#0c4a6e] text-white border border-white/20 rounded-lg"></textarea>
+            <textarea id="prodDesc" rows="2" placeholder="Ölçü, adet, kullanım alanı..." class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg"></textarea>
             <div class="flex justify-end">
-              <button type="submit" class="bg-amber-400 text-slate-950 text-sm font-bold px-4 py-2 rounded-lg">Kaydet</button>
+              <button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold px-4 py-2 rounded-lg transition">Kaydet</button>
             </div>
           </form>
 
           <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 bg-[#082f49]/80 border border-white/15 rounded-xl px-3 py-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
               <div class="flex flex-wrap items-center gap-3">
-                <h4 class="text-sm font-bold text-white">Ürünler (<span id="adminProdCount">0</span>)</h4>
-                <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-teal-400/15 border border-teal-300/35 px-2.5 py-1 rounded-lg">
-                  <input id="bulkVatCheckbox" type="checkbox" class="w-4 h-4 accent-teal-300 rounded" />
-                  <span class="text-xs font-bold text-teal-200">Toplu artı KDV notu</span>
+                <h4 class="text-sm font-bold text-slate-900">Ürünler (<span id="adminProdCount">0</span>)</h4>
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg">
+                  <input id="bulkVatCheckbox" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" />
+                  <span class="text-xs font-bold text-teal-800">Toplu artı KDV notu</span>
                 </label>
               </div>
-              <select id="adminFilterCat" class="text-xs px-2.5 py-1.5 border border-white/20 rounded-lg bg-[#0c4a6e] text-white">
+              <select id="adminFilterCat" class="text-xs px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800">
                 <option value="all">Tümü</option>
                 <option value="pecete">Peçete</option>
                 <option value="deterjan">Deterjan</option>
@@ -377,68 +362,68 @@
         <div id="adminTabBrand" class="hidden p-4 sm:p-5 space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-sky-100 mb-1">Firma Adı</label>
-              <input id="setCompanyName" type="text" class="w-full px-3 py-2 text-sm bg-[#082f49] text-white border border-white/20 rounded-lg" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Firma Adı</label>
+              <input id="setCompanyName" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 text-slate-900 border border-slate-300 rounded-lg" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-sky-100 mb-1">Alt Başlık</label>
-              <input id="setCompanySub" type="text" class="w-full px-3 py-2 text-sm bg-[#082f49] text-white border border-white/20 rounded-lg" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Alt Başlık</label>
+              <input id="setCompanySub" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 text-slate-900 border border-slate-300 rounded-lg" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-sky-100 mb-1">WhatsApp (905xxxxxxxxx)</label>
-              <input id="setPhone" type="text" placeholder="905xxxxxxxxx" class="w-full px-3 py-2 text-sm bg-[#082f49] text-white border border-white/20 rounded-lg" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp (905xxxxxxxxx)</label>
+              <input id="setPhone" type="text" placeholder="905xxxxxxxxx" class="w-full px-3 py-2 text-sm bg-slate-50 text-slate-900 border border-slate-300 rounded-lg" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-sky-100 mb-1">Instagram URL</label>
-              <input id="setInstagram" type="url" placeholder="https://www.instagram.com/sayfa_adi/" class="w-full px-3 py-2 text-sm bg-[#082f49] text-white border border-white/20 rounded-lg" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Instagram URL</label>
+              <input id="setInstagram" type="url" placeholder="https://www.instagram.com/sayfa_adi/" class="w-full px-3 py-2 text-sm bg-slate-50 text-slate-900 border border-slate-300 rounded-lg" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-sky-100 mb-1">Şifre</label>
-              <input id="setAdminPass" type="text" class="w-full px-3 py-2 text-sm bg-[#082f49] text-white border border-white/20 rounded-lg" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Şifre</label>
+              <input id="setAdminPass" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 text-slate-900 border border-slate-300 rounded-lg" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-sky-100 mb-1">Dükkan Açık Adresi</label>
-              <input id="setAddress" type="text" placeholder="Örn: Mezopotamya Mah. Çeysa Plaza Altı, Kayapınar / Diyarbakır" class="w-full px-3 py-2 text-sm bg-[#082f49] text-white border border-white/20 rounded-lg" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Dükkan Açık Adresi</label>
+              <input id="setAddress" type="text" placeholder="Örn: Mezopotamya Mah. Çeysa Plaza Altı, Kayapınar / Diyarbakır" class="w-full px-3 py-2 text-sm bg-slate-50 text-slate-900 border border-slate-300 rounded-lg" />
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-sky-100 mb-1">Konum Lokasyonu (Harita Linki veya Koordinat Yapıştır)</label>
-              <input id="setLocationUrl" type="text" placeholder="https://maps.google.com/... veya 37.9144, 40.2306" class="w-full px-3 py-2 text-sm bg-[#082f49] text-white border border-white/20 rounded-lg" />
-              <p class="text-[11px] text-sky-200/75 mt-1">Konum simgesine tıklandığında haritalarda yol tarifi açılır. Boş bırakılırsa açık adrese göre arama/tarif açılır.</p>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Konum Lokasyonu (Harita Linki veya Koordinat Yapıştır)</label>
+              <input id="setLocationUrl" type="text" placeholder="https://maps.google.com/... veya 37.9144, 40.2306" class="w-full px-3 py-2 text-sm bg-slate-50 text-slate-900 border border-slate-300 rounded-lg" />
+              <p class="text-[11px] text-slate-500 mt-1">Konum simgesine tıklandığında haritalarda yol tarifi açılır. Boş bırakılırsa açık adrese göre arama/tarif açılır.</p>
             </div>
             <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-sky-100 mb-1">Açıklama</label>
-              <input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-[#082f49] text-white border border-white/20 rounded-lg" />
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Açıklama</label>
+              <input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 text-slate-900 border border-slate-300 rounded-lg" />
             </div>
-            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-[#082f49] p-3 rounded-xl border border-white/15">
-              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-white border border-sky-200 text-sky-700 flex items-center justify-center overflow-hidden">
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-white border border-slate-200 text-sky-700 flex items-center justify-center overflow-hidden">
                 <i class="fa-solid fa-droplet text-2xl"></i>
               </div>
-              <label class="cursor-pointer bg-white/15 text-white text-xs font-semibold px-3.5 py-2 rounded-lg">
+              <label class="cursor-pointer bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-semibold px-3.5 py-2 rounded-lg">
                 Logo Yükle & Kırp
                 <input id="logoFileInput" type="file" accept="image/*" class="hidden" />
               </label>
-              <button id="clearLogoBtn" type="button" class="text-xs text-rose-300">Logoyu Kaldır</button>
+              <button id="clearLogoBtn" type="button" class="text-xs text-rose-600 font-semibold">Logoyu Kaldır</button>
             </div>
           </div>
           <div class="flex justify-end">
-            <button id="saveBrandBtn" type="button" class="bg-amber-400 text-slate-950 text-sm font-bold px-5 py-2.5 rounded-lg">Kaydet</button>
+            <button id="saveBrandBtn" type="button" class="bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold px-5 py-2.5 rounded-lg">Kaydet</button>
           </div>
         </div>
 
         <div id="adminTabQr" class="hidden p-4 sm:p-5 space-y-5">
-          <div class="bg-[#082f49] border border-white/15 rounded-xl p-4">
-            <h4 class="text-sm font-bold text-white mb-2">QR Kod Oluşturucu</h4>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h4 class="text-sm font-bold text-slate-900 mb-2">QR Kod Oluşturucu</h4>
             <div class="flex flex-col sm:flex-row gap-2 mb-3">
-              <input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 text-sm bg-[#0c4a6e] text-white border border-white/20 rounded-lg" />
-              <button id="qrGenBtn" type="button" class="bg-amber-400 text-slate-950 text-xs font-bold px-4 py-2 rounded-lg">Oluştur</button>
+              <input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
+              <button id="qrGenBtn" type="button" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-4 py-2 rounded-lg">Oluştur</button>
             </div>
-            <div id="qrResult" class="hidden flex flex-col items-center p-4 bg-[#0c4a6e] rounded-xl">
+            <div id="qrResult" class="hidden flex flex-col items-center p-4 bg-white border border-slate-200 rounded-xl">
               <img id="qrImg" src="" alt="QR Kod" class="w-48 h-48" />
             </div>
           </div>
           <div class="flex flex-wrap gap-2 justify-end">
-            <button id="exportJsonBtn" type="button" class="bg-white/15 text-white text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek İndir</button>
-            <label class="cursor-pointer bg-[#082f49] border border-white/20 text-sky-100 text-xs font-semibold px-3.5 py-2 rounded-lg">
+            <button id="exportJsonBtn" type="button" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek İndir</button>
+            <label class="cursor-pointer bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 text-xs font-semibold px-3.5 py-2 rounded-lg">
               Yedek Yükle
               <input id="importJsonFile" type="file" accept=".json" class="hidden" />
             </label>
@@ -448,18 +433,18 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-teal-300 text-slate-950 text-xs font-bold px-4 py-2.5 rounded-full opacity-0 pointer-events-none transition-opacity z-[80]"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity z-[80]"></div>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
       var CACHE_KEY = 'diyar_temizlik_cache_v1';
-      var FALLBACK_IMG = 'https://placehold.co/900x675/0c4a6e/bae6fd?text=Diyar+Temizlik';
+      var FALLBACK_IMG = 'https://placehold.co/900x675/e2e8f0/0f172a?text=Diyar+Temizlik';
       var CATEGORIES = [
-        { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', color: 'from-sky-400 to-blue-600', ring: 'ring-white/35' },
-        { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', color: 'from-cyan-400 to-teal-600', ring: 'ring-white/35' },
-        { id: 'cop-poseti', name: 'Çöp Poşeti', icon: 'fa-trash-can', desc: 'Büro, battal, jumbo ve ağır hizmet çöp torbaları', color: 'from-indigo-400 to-blue-800', ring: 'ring-white/30' },
-        { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', color: 'from-amber-400 to-sky-600', ring: 'ring-white/35' }
+        { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', accent: 'bg-sky-700 text-white' },
+        { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', accent: 'bg-teal-700 text-white' },
+        { id: 'cop-poseti', name: 'Çöp Poşeti', icon: 'fa-trash-can', desc: 'Büro, battal, jumbo ve ağır hizmet çöp torbaları', accent: 'bg-slate-800 text-white' },
+        { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', accent: 'bg-amber-600 text-white' }
       ];
       var DEFAULT_DATA = {
         settings: {
@@ -499,7 +484,7 @@
       function renderPriceHtml(p, compact) {
         var base = p.price || '';
         var vatBadge = p.vatEnabled
-          ? ' <span class="' + (compact ? 'text-[10px]' : 'text-xs') + ' font-semibold text-teal-200 bg-teal-400/15 border border-teal-300/30 px-1.5 py-0.5 rounded align-middle">artı KDV</span>'
+          ? ' <span class="' + (compact ? 'text-[10px]' : 'text-xs') + ' font-bold text-teal-800 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded align-middle">artı KDV</span>'
           : '';
         return '<span>' + base + '</span>' + vatBadge;
       }
@@ -526,9 +511,7 @@
         var addr = (addressText || '').trim();
         if (rawLoc) {
           var coords = extractCoords(rawLoc);
-          if (coords) {
-            return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(coords);
-          }
+          if (coords) return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(coords);
           var withProto = /^https?:\/\//i.test(rawLoc) ? rawLoc : 'https://' + rawLoc;
           try {
             var u = new URL(withProto);
@@ -536,20 +519,14 @@
             if (host.indexOf('google.') > -1 || host === 'goo.gl' || host === 'maps.app.goo.gl') {
               var q = u.searchParams.get('q') || u.searchParams.get('query') || u.searchParams.get('destination');
               var atMatch = decodeURIComponent(u.pathname + u.search).match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-              if (atMatch) {
-                return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(atMatch[1] + ',' + atMatch[2]);
-              }
-              if (q) {
-                return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
-              }
+              if (atMatch) return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(atMatch[1] + ',' + atMatch[2]);
+              if (q) return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
               return withProto;
             }
             return withProto;
           } catch (_) {}
         }
-        if (addr) {
-          return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr);
-        }
+        if (addr) return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr);
         return '';
       }
 
@@ -560,18 +537,14 @@
           return normalize(JSON.parse(raw));
         } catch (_) { return null; }
       }
-      function writeLocalCache(json) {
-        try { localStorage.setItem(CACHE_KEY, json); } catch (_) {}
-      }
+      function writeLocalCache(json) { try { localStorage.setItem(CACHE_KEY, json); } catch (_) {} }
       function normalize(raw) {
         if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_DATA));
         var prods = Array.isArray(raw.products) ? raw.products : (raw.products && typeof raw.products === 'object' ? Object.values(raw.products) : JSON.parse(JSON.stringify(DEFAULT_DATA.products)));
         prods = prods.map(function (p) { return Object.assign({ vatEnabled: false }, p); });
-        var mergedSettings = Object.assign({}, DEFAULT_DATA.settings, raw.settings || {});
-        if (!mergedSettings.locationUrl && mergedSettings.location) {
-          mergedSettings.locationUrl = mergedSettings.location;
-        }
-        return { settings: mergedSettings, products: prods };
+        var merged = Object.assign({}, DEFAULT_DATA.settings, raw.settings || {});
+        if (!merged.locationUrl && merged.location) merged.locationUrl = merged.location;
+        return { settings: merged, products: prods };
       }
       function persist(msg) {
         var json = JSON.stringify(state);
@@ -612,7 +585,7 @@
           });
       }
 
-      // Tam doluluk (object-cover mantığı) kırpma motoru
+      // Kırpma motoru
       function getCropDimensions() {
         var maxW = 440, maxH = 300;
         var ratio = cropState.ratio || 1.333;
@@ -634,7 +607,7 @@
         var c = forExport ? document.createElement('canvas') : $('cropCanvas');
         c.width = outW; c.height = outH;
         var ctx = c.getContext('2d');
-        ctx.fillStyle = cropState.mode === 'logo' ? '#ffffff' : '#082f49';
+        ctx.fillStyle = cropState.mode === 'logo' ? '#ffffff' : '#0f172a';
         ctx.fillRect(0, 0, outW, outH);
         ctx.save();
         ctx.filter = 'brightness(' + cropState.brightness + '%) contrast(' + cropState.contrast + '%)';
@@ -671,7 +644,7 @@
             $('zoomVal').textContent = '100%'; $('brightVal').textContent = '100%'; $('contrastVal').textContent = '100%';
             document.querySelectorAll('.crop-ratio').forEach(function (btn) {
               var active = parseFloat(btn.getAttribute('data-ratio')) === cropState.ratio;
-              btn.className = 'crop-ratio px-3 py-1.5 rounded-lg text-xs ' + (active ? 'font-bold bg-teal-300 text-slate-950' : 'font-semibold bg-white/15 text-white');
+              btn.className = 'crop-ratio px-3 py-1.5 rounded-lg text-xs ' + (active ? 'font-bold bg-sky-700 text-white' : 'font-semibold bg-slate-100 text-slate-700');
             });
             $('cropModal').classList.remove('hidden'); $('cropModal').classList.add('flex');
             renderCropCanvas(false);
@@ -685,14 +658,17 @@
       function renderBrand() {
         var s = state.settings;
         document.title = s.companyName + ' | Dijital Katalog';
+        $('topBrandName').textContent = s.companyName;
+        $('topBrandSub').textContent = s.companySub || 'Güvenilir Çözüm Ortağınız';
         $('heroTitle').textContent = s.companyName + ' Ürün Kataloğu';
         $('heroDesc').textContent = s.heroDesc;
         $('footerCompanyName').textContent = s.companyName;
+
         var addr = (s.address || '').trim();
         var mapUrl = buildDirectionsUrl(s.locationUrl || s.location, addr);
-        var hasLocationBlock = !!(addr || mapUrl);
-        $('footerAddressWrap').classList.toggle('hidden', !hasLocationBlock);
-        $('footerAddressWrap').classList.toggle('flex', hasLocationBlock);
+        var hasLoc = !!(addr || mapUrl);
+        $('footerAddressWrap').classList.toggle('hidden', !hasLoc);
+        $('footerAddressWrap').classList.toggle('flex', hasLoc);
         $('footerAddressText').textContent = addr || (mapUrl ? 'Haritada Yol Tarifi Al' : '');
         var pinBtn = $('footerMapPinBtn');
         if (mapUrl) {
@@ -702,36 +678,40 @@
           pinBtn.removeAttribute('href');
           pinBtn.classList.add('opacity-40', 'pointer-events-none');
         }
+
         var logoSrc = (s.logo || '').trim();
-        var topHeader = $('topBannerHeader'), topImg = $('topBannerImg');
-        if (topHeader && topImg) {
-          if (logoSrc) {
-            topImg.onerror = function () { topHeader.classList.add('hidden'); };
-            topImg.alt = s.companyName; topImg.src = logoSrc; topHeader.classList.remove('hidden');
-          } else { topImg.removeAttribute('src'); topHeader.classList.add('hidden'); }
+        var bannerWrap = $('topBannerWrap'), bannerImg = $('topBannerImg');
+        if (logoSrc) {
+          bannerImg.onerror = function () { bannerWrap.classList.add('hidden'); };
+          bannerImg.src = logoSrc; bannerWrap.classList.remove('hidden');
+        } else {
+          bannerImg.removeAttribute('src'); bannerWrap.classList.add('hidden');
         }
-        var logoH = logoSrc ? '<img src="' + logoSrc + '" alt="' + s.companyName + '" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
-        $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
+        var logoH = logoSrc ? '<img src="' + logoSrc + '" alt="' + s.companyName + '" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-base"></i>';
+        $('topLogoBox').innerHTML = logoH;
+        $('previewLogoWrap').innerHTML = logoH;
+
         var igUrl = normalizeInstagramUrl(s.instagram);
-        $('belowInstagramBtn').classList.toggle('hidden', !igUrl); $('belowInstagramBtn').classList.toggle('flex', !!igUrl);
-        $('belowInstagramBtn').href = igUrl || '#'; $('belowInstagramText').textContent = 'Instagram';
+        $('belowInstagramBtn').classList.toggle('hidden', !igUrl); $('belowInstagramBtn').classList.toggle('inline-flex', !!igUrl);
+        $('belowInstagramBtn').href = igUrl || '#';
+
         var clean = (s.phone || '').replace(/\D/g, '');
-        var url = clean ? 'https://wa.me/' + clean : '#';
-        $('belowPhoneBtn').classList.toggle('hidden', !clean); $('belowPhoneBtn').classList.toggle('flex', !!clean);
-        $('belowPhoneBtn').href = url; $('belowWhatsappText').textContent = clean ? 'WhatsApp: +' + clean : 'WhatsApp İletişim';
-        $('socialQuickBar').classList.toggle('hidden', !igUrl && !clean);
+        $('belowPhoneBtn').classList.toggle('hidden', !clean); $('belowPhoneBtn').classList.toggle('inline-flex', !!clean);
+        $('belowPhoneBtn').href = clean ? 'https://wa.me/' + clean : '#';
+        $('belowWhatsappText').textContent = clean ? 'WhatsApp' : 'WhatsApp';
       }
 
       function renderCategories() {
+        $('totalProductsBadge').textContent = state.products.length + ' ürün';
         var grid = $('categoryGrid');
         grid.innerHTML = CATEGORIES.map(function (cat) {
           var cnt = state.products.filter(function (p) { return p.category === cat.id; }).length;
-          return '<button type="button" data-cat="' + cat.id + '" class="cat-card glass-cat w-full text-left rounded-2xl p-4 sm:p-5 transition-all duration-200 flex items-center justify-between gap-3 sm:gap-4 group">' +
-            '<div class="flex items-center gap-3 sm:gap-4 min-w-0">' +
-              '<div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br ' + cat.color + ' ring-1 ' + cat.ring + ' text-white flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow"><i class="fa-solid ' + cat.icon + '"></i></div>' +
-              '<div class="min-w-0"><h4 class="text-base sm:text-xl font-extrabold text-white group-hover:text-teal-200 transition-colors truncate">' + cat.name + '</h4><p class="text-xs sm:text-sm text-sky-100/85 line-clamp-2 sm:truncate">' + cat.desc + '</p></div>' +
+          return '<button type="button" data-cat="' + cat.id + '" class="cat-card surface-card surface-card-hover w-full text-left rounded-2xl p-4 sm:p-5 transition-all duration-200 flex items-center justify-between gap-4 group">' +
+            '<div class="flex items-center gap-3.5 min-w-0">' +
+              '<div class="w-12 h-12 rounded-xl ' + cat.accent + ' flex items-center justify-center text-lg shrink-0 shadow-xs"><i class="fa-solid ' + cat.icon + '"></i></div>' +
+              '<div class="min-w-0"><h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition-colors truncate">' + cat.name + '</h3><p class="text-xs sm:text-sm text-slate-500 line-clamp-1">' + cat.desc + '</p></div>' +
             '</div>' +
-            '<div class="flex items-center gap-2 sm:gap-3 shrink-0"><span class="text-[11px] sm:text-xs font-bold text-white bg-white/15 border border-white/25 px-2.5 sm:px-3 py-1 rounded-full">' + cnt + ' Ürün</span><i class="fa-solid fa-chevron-right text-sky-100/80 group-hover:text-white group-hover:translate-x-0.5 transition-all"></i></div>' +
+            '<div class="flex items-center gap-2.5 shrink-0"><span class="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-full">' + cnt + ' Ürün</span><i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-sky-700 group-hover:translate-x-0.5 transition-all text-xs"></i></div>' +
           '</button>';
         }).join('');
         grid.querySelectorAll('.cat-card').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
@@ -742,7 +722,7 @@
         activeCategory = id; $('searchInput').value = ''; $('homeView').classList.add('hidden'); $('categoryView').classList.remove('hidden');
         var tabs = $('quickCatTabs');
         tabs.innerHTML = CATEGORIES.map(function (c) {
-          return '<button type="button" data-cat="' + c.id + '" class="quick-tab px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ' + (c.id === id ? 'bg-teal-300 text-slate-950 border-teal-200 font-bold' : 'glass-cat text-white') + '">' + c.name + '</button>';
+          return '<button type="button" data-cat="' + c.id + '" class="quick-tab px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap border transition ' + (c.id === id ? 'bg-slate-900 text-white border-slate-900 font-bold' : 'bg-white text-slate-700 border-slate-200 hover:border-sky-400') + '">' + c.name + '</button>';
         }).join('');
         tabs.querySelectorAll('.quick-tab').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
         renderCategoryProducts();
@@ -755,9 +735,9 @@
         $('emptyProducts').classList.toggle('hidden', list.length > 0);
         var grid = $('productsGrid');
         grid.innerHTML = list.map(function (p) {
-          return '<div data-pid="' + p.id + '" class="prod-card glass-cat cursor-pointer rounded-2xl overflow-hidden transition-all duration-200 flex flex-col">' +
-            '<div class="aspect-[4/3] w-full overflow-hidden bg-slate-950"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-full object-cover object-center" /></div>' +
-            '<div class="p-4 flex-1 flex flex-col justify-between"><div><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-sky-100/85 mt-1">' + (p.desc || '') + '</p></div><p class="text-base font-extrabold text-amber-300 mt-3">' + renderPriceHtml(p, true) + '</p></div>' +
+          return '<div data-pid="' + p.id + '" class="prod-card surface-card surface-card-hover cursor-pointer rounded-2xl overflow-hidden transition-all duration-200 flex flex-col">' +
+            '<div class="aspect-[4/3] w-full overflow-hidden bg-slate-100"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-full object-cover object-center" /></div>' +
+            '<div class="p-4 flex-1 flex flex-col justify-between gap-3"><div><h3 class="font-bold text-slate-900 text-sm sm:text-base">' + p.name + '</h3><p class="text-xs text-slate-500 mt-1 line-clamp-2">' + (p.desc || '') + '</p></div><p class="text-sm sm:text-base font-extrabold text-sky-800">' + renderPriceHtml(p, true) + '</p></div>' +
           '</div>';
         }).join('');
         grid.querySelectorAll('.prod-card').forEach(function (c) { c.addEventListener('click', function () { openProductDetail(c.getAttribute('data-pid')); }); });
@@ -805,7 +785,7 @@
         ['products', 'brand', 'qr'].forEach(function (t) {
           $('adminTab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
           var b = $('tabBtn' + t[0].toUpperCase() + t.slice(1));
-          b.className = 'admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 ' + (t === tab ? 'border-teal-300 text-teal-200' : 'border-transparent text-sky-100/75');
+          b.className = 'admin-tab px-3 py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap ' + (t === tab ? 'font-bold border-sky-700 text-sky-800' : 'font-semibold border-transparent text-slate-500');
         });
       }
       function resetProductForm() {
@@ -829,14 +809,14 @@
         wrap.innerHTML = list.map(function (p) {
           var vatBtnLabel = p.vatEnabled ? 'Notu Kaldır' : 'artı KDV';
           var vatBtnClass = p.vatEnabled
-            ? 'bg-teal-400/25 text-teal-200 border border-teal-300/40 hover:bg-rose-500/25 hover:text-rose-200 hover:border-rose-300/40'
-            : 'bg-amber-400/20 text-amber-200 border border-amber-300/35 hover:bg-amber-400/30';
-          return '<div class="flex items-center justify-between gap-2 bg-[#082f49] border border-white/15 rounded-xl p-2.5">' +
-            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-12 h-12 rounded-lg object-cover object-center bg-slate-950 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + renderPriceHtml(p, true) + '</p></div></div>' +
+            ? 'bg-teal-50 text-teal-800 border border-teal-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200'
+            : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100';
+          return '<div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl p-2.5">' +
+            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-12 h-12 rounded-lg object-cover object-center bg-slate-100 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-slate-900 truncate">' + p.name + '</p><p class="text-xs font-semibold text-sky-800">' + renderPriceHtml(p, true) + '</p></div></div>' +
             '<div class="flex flex-wrap gap-1 shrink-0">' +
               '<button type="button" data-vat="' + p.id + '" class="vat-btn px-2.5 py-1 text-xs font-bold rounded-lg ' + vatBtnClass + '">' + vatBtnLabel + '</button>' +
-              '<button type="button" data-edit="' + p.id + '" class="edit-btn px-2.5 py-1 text-xs bg-white/15 text-white rounded-lg">Düzenle</button>' +
-              '<button type="button" data-del="' + p.id + '" class="del-btn px-2.5 py-1 text-xs bg-rose-500/20 text-rose-200 rounded-lg">Sil</button>' +
+              '<button type="button" data-edit="' + p.id + '" class="edit-btn px-2.5 py-1 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg">Düzenle</button>' +
+              '<button type="button" data-del="' + p.id + '" class="del-btn px-2.5 py-1 text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg">Sil</button>' +
             '</div></div>';
         }).join('');
 
@@ -888,7 +868,7 @@
           cropState.ratio = parseFloat(btn.getAttribute('data-ratio'));
           document.querySelectorAll('.crop-ratio').forEach(function (b) {
             var active = b === btn;
-            b.className = 'crop-ratio px-3 py-1.5 rounded-lg text-xs ' + (active ? 'font-bold bg-teal-300 text-slate-950' : 'font-semibold bg-white/15 text-white');
+            b.className = 'crop-ratio px-3 py-1.5 rounded-lg text-xs ' + (active ? 'font-bold bg-sky-700 text-white' : 'font-semibold bg-slate-100 text-slate-700');
           });
           renderCropCanvas(false);
         });
@@ -931,6 +911,8 @@
         closeCropModal();
       });
 
+      $('topBrandBtn').addEventListener('click', goHome);
+      $('navHomeBtn').addEventListener('click', goHome);
       $('topBannerBtn').addEventListener('click', goHome);
       $('backHomeBtn').addEventListener('click', goHome);
       $('exploreCatsBtn').addEventListener('click', function () { $('categoriesSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -940,6 +922,7 @@
       $('closeDetailBtn2').addEventListener('click', closeProductDetail);
       $('productDetailModal').addEventListener('click', function (e) { if (e.target === this) closeProductDetail(); });
       $('adminOpenBtn').addEventListener('click', openAdminModal);
+      $('footerAdminBtn').addEventListener('click', openAdminModal);
       $('adminCloseBtn').addEventListener('click', closeAdminModal);
       $('adminModal').addEventListener('click', function (e) { if (e.target === this) closeAdminModal(); });
       $('adminLogoutBtn').addEventListener('click', function () { isAdminAuth = false; openAdminModal(); });

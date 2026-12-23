@@ -557,7 +557,7 @@
         $('emptyProducts').classList.toggle('hidden', list.length > 0);
         var grid = $('productsGrid');
         grid.innerHTML = list.map(function (p) {
-          return '<div data-pid="' + p.id + '" class="prod-card glass-cat cursor-pointer rounded-2xl overflow-hidden transition-all duration-200"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-44 object-cover bg-slate-900/50" /><div class="p-4"><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-sky-100/85 mt-1">' + (p.desc || '') + '</p><p class="text-base font-extrabold text-amber-300 mt-3">' + p.price + '</p></div></div>';
+          return '<div data-pid="' + p.id + '" class="prod-card glass-cat cursor-pointer rounded-2xl overflow-hidden transition-all duration-200 flex flex-col"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-48 object-contain p-2 bg-slate-950/65" /><div class="p-4 flex-1 flex flex-col justify-between"><div><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-sky-100/85 mt-1">' + (p.desc || '') + '</p></div><p class="text-base font-extrabold text-amber-300 mt-3">' + p.price + '</p></div></div>';
         }).join('');
         grid.querySelectorAll('.prod-card').forEach(function (c) { c.addEventListener('click', function () { openProductDetail(c.getAttribute('data-pid')); }); });
       }
@@ -613,7 +613,7 @@
         var wrap = $('adminProductList');
         wrap.innerHTML = list.map(function (p) {
           return '<div class="flex items-center justify-between gap-2 bg-[#082f49] border border-white/15 rounded-xl p-2.5">' +
-            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-11 h-11 rounded-lg object-cover bg-slate-900 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + p.price + '</p></div></div>' +
+            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-11 h-11 rounded-lg object-contain p-0.5 bg-slate-950/65 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + p.price + '</p></div></div>' +
             '<div class="flex gap-1 shrink-0"><button type="button" data-edit="' + p.id + '" class="edit-btn px-2.5 py-1 text-xs bg-white/15 text-white rounded-lg">Düzenle</button><button type="button" data-del="' + p.id + '" class="del-btn px-2.5 py-1 text-xs bg-rose-500/20 text-rose-200 rounded-lg">Sil</button></div></div>';
         }).join('');
         wrap.querySelectorAll('.edit-btn').forEach(function (b) {

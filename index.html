@@ -35,6 +35,9 @@
     .brand-grad {
       background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0f766e 100%);
     }
+    .ig-grad {
+      background: linear-gradient(45deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -60,9 +63,6 @@
         </button>
         <button id="manualSyncBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200/80 transition">
           <i id="syncIcon" class="fa-solid fa-rotate"></i> <span class="hidden sm:inline">Yenile</span>
-        </button>
-        <button id="adminOpenBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white transition">
-          <i class="fa-solid fa-sliders text-amber-400"></i> <span>Yönetim</span>
         </button>
       </nav>
     </div>
@@ -94,7 +94,7 @@
               <span>Kategorilere Git</span>
               <i class="fa-solid fa-arrow-down text-xs"></i>
             </button>
-            <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl transition">
+            <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 ig-grad hover:opacity-95 border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
               <i class="fa-brands fa-instagram"></i>
               <span id="belowInstagramText">Instagram</span>
             </a>
@@ -191,7 +191,7 @@
           <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold py-2.5 rounded-xl transition">
             <i class="fa-brands fa-whatsapp"></i> WhatsApp Sipariş
           </a>
-          <a id="detailInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold py-2.5 rounded-xl transition">
+          <a id="detailInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 ig-grad hover:opacity-95 text-white text-sm font-semibold py-2.5 rounded-xl transition">
             <i class="fa-brands fa-instagram"></i> Instagram
           </a>
           <button id="closeDetailBtn2" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition">Kapat</button>
@@ -359,7 +359,7 @@
           </div>
         </div>
 
-        <div id="adminTabBrand" class="hidden p-4 sm:p-5 space-y-4">
+        <div id="adminTabBrand" class="hidden p-4 sm:p-5 space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Firma Adı</label>
@@ -405,6 +405,16 @@
               <button id="clearLogoBtn" type="button" class="text-xs text-rose-600 font-semibold">Logoyu Kaldır</button>
             </div>
           </div>
+
+          <!-- 4 Ana Kategori Görselleri -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Ana 4 Kategori Görselleri</h4>
+              <p class="text-[11px] text-slate-500">Ana sayfadaki kategori kartlarının sol görsellerini URL yapıştırarak veya kırparak değiştirebilirsin.</p>
+            </div>
+            <div id="categoryImagesEditor" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
           <div class="flex justify-end">
             <button id="saveBrandBtn" type="button" class="bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold px-5 py-2.5 rounded-lg">Kaydet</button>
           </div>
@@ -446,12 +456,14 @@
         { id: 'cop-poseti', name: 'Çöp Poşeti', icon: 'fa-trash-can', desc: 'Büro, battal, jumbo ve ağır hizmet çöp torbaları', accent: 'bg-slate-800 text-white' },
         { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', accent: 'bg-amber-600 text-white' }
       ];
+      var DEFAULT_CATEGORY_IMAGES = { pecete: '', deterjan: '', 'cop-poseti': '', 'arac-gerec': '' };
       var DEFAULT_DATA = {
         settings: {
           companyName: 'Diyar Temizlik',
           companySub: 'Güvenilir Çözüm Ortağınız',
           heroDesc: 'Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.',
-          phone: '', instagram: '', address: '', locationUrl: '', logo: '', adminPass: '1234'
+          phone: '', instagram: '', address: '', locationUrl: '', logo: '', adminPass: '1234',
+          categoryImages: Object.assign({}, DEFAULT_CATEGORY_IMAGES)
         },
         products: [
           { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', vatEnabled: false, img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
@@ -469,7 +481,7 @@
       var pullInFlight = false;
 
       var cropState = {
-        mode: 'product', img: null, ratio: 1.333, zoom: 1, panX: 0, panY: 0,
+        mode: 'product', targetCat: '', img: null, ratio: 1.333, zoom: 1, panX: 0, panY: 0,
         rotation: 0, flipX: 1, brightness: 100, contrast: 100, dragging: false, lastX: 0, lastY: 0
       };
 
@@ -543,6 +555,7 @@
         var prods = Array.isArray(raw.products) ? raw.products : (raw.products && typeof raw.products === 'object' ? Object.values(raw.products) : JSON.parse(JSON.stringify(DEFAULT_DATA.products)));
         prods = prods.map(function (p) { return Object.assign({ vatEnabled: false }, p); });
         var merged = Object.assign({}, DEFAULT_DATA.settings, raw.settings || {});
+        merged.categoryImages = Object.assign({}, DEFAULT_CATEGORY_IMAGES, (raw.settings && raw.settings.categoryImages) || {});
         if (!merged.locationUrl && merged.location) merged.locationUrl = merged.location;
         return { settings: merged, products: prods };
       }
@@ -572,7 +585,10 @@
                 lastJson = j; state = next;
                 renderBrand(); renderCategories();
                 if (activeCategory) renderCategoryProducts();
-                if (isAdminAuth && !$('adminPanelView').classList.contains('hidden')) renderAdminProducts();
+                if (isAdminAuth && !$('adminPanelView').classList.contains('hidden')) {
+                  renderAdminProducts();
+                  renderCategoryImagesEditor();
+                }
               }
             } else if (initIfEmpty) {
               persist('İlk katalog oluşturuldu');
@@ -631,15 +647,16 @@
         }
         return c;
       }
-      function openCropModal(file, mode) {
+      function openCropModal(file, mode, targetCat) {
         var r = new FileReader();
         r.onload = function (ev) {
           var img = new Image();
           img.onload = function () {
-            cropState.mode = mode; cropState.img = img; cropState.ratio = mode === 'logo' ? 1 : 1.333;
+            cropState.mode = mode; cropState.targetCat = targetCat || '';
+            cropState.img = img; cropState.ratio = mode === 'logo' ? 1 : 1.333;
             cropState.zoom = 1; cropState.panX = 0; cropState.panY = 0; cropState.rotation = 0; cropState.flipX = 1;
             cropState.brightness = 100; cropState.contrast = 100;
-            $('cropModalTitle').textContent = mode === 'logo' ? 'Logoyu Kırp & Düzenle' : 'Ürün Görselini Kırp & Düzenle';
+            $('cropModalTitle').textContent = mode === 'logo' ? 'Logoyu Kırp & Düzenle' : (mode === 'category' ? 'Kategori Görselini Kırp' : 'Ürün Görselini Kırp & Düzenle');
             $('cropZoom').value = 1; $('cropBrightness').value = 100; $('cropContrast').value = 100;
             $('zoomVal').textContent = '100%'; $('brightVal').textContent = '100%'; $('contrastVal').textContent = '100%';
             document.querySelectorAll('.crop-ratio').forEach(function (btn) {
@@ -703,18 +720,77 @@
 
       function renderCategories() {
         $('totalProductsBadge').textContent = state.products.length + ' ürün';
+        var catImgs = (state.settings && state.settings.categoryImages) || {};
         var grid = $('categoryGrid');
         grid.innerHTML = CATEGORIES.map(function (cat) {
           var cnt = state.products.filter(function (p) { return p.category === cat.id; }).length;
+          var customImg = (catImgs[cat.id] || '').trim();
+          var mediaHtml = customImg
+            ? '<div class="w-14 h-14 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shrink-0"><img src="' + customImg + '" alt="' + cat.name + '" onerror="this.parentElement.outerHTML=\'<div class=\\\'w-12 h-12 rounded-xl ' + cat.accent + ' flex items-center justify-center text-lg shrink-0 shadow-xs\\\'><i class=\\\'fa-solid ' + cat.icon + '\\\'></i></div>\'" class="w-full h-full object-cover object-center" /></div>'
+            : '<div class="w-12 h-12 rounded-xl ' + cat.accent + ' flex items-center justify-center text-lg shrink-0 shadow-xs"><i class="fa-solid ' + cat.icon + '"></i></div>';
           return '<button type="button" data-cat="' + cat.id + '" class="cat-card surface-card surface-card-hover w-full text-left rounded-2xl p-4 sm:p-5 transition-all duration-200 flex items-center justify-between gap-4 group">' +
             '<div class="flex items-center gap-3.5 min-w-0">' +
-              '<div class="w-12 h-12 rounded-xl ' + cat.accent + ' flex items-center justify-center text-lg shrink-0 shadow-xs"><i class="fa-solid ' + cat.icon + '"></i></div>' +
+              mediaHtml +
               '<div class="min-w-0"><h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition-colors truncate">' + cat.name + '</h3><p class="text-xs sm:text-sm text-slate-500 line-clamp-1">' + cat.desc + '</p></div>' +
             '</div>' +
             '<div class="flex items-center gap-2.5 shrink-0"><span class="text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1 rounded-full">' + cnt + ' Ürün</span><i class="fa-solid fa-chevron-right text-slate-400 group-hover:text-sky-700 group-hover:translate-x-0.5 transition-all text-xs"></i></div>' +
           '</button>';
         }).join('');
         grid.querySelectorAll('.cat-card').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
+      }
+
+      function renderCategoryImagesEditor() {
+        var wrap = $('categoryImagesEditor');
+        if (!wrap) return;
+        var catImgs = (state.settings.categoryImages = Object.assign({}, DEFAULT_CATEGORY_IMAGES, state.settings.categoryImages || {}));
+        wrap.innerHTML = CATEGORIES.map(function (cat) {
+          var val = catImgs[cat.id] || '';
+          return '<div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">' +
+            '<div class="flex items-center gap-3">' +
+              '<div class="w-12 h-12 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 flex items-center justify-center shrink-0">' +
+                (val ? '<img src="' + val + '" alt="' + cat.name + '" class="w-full h-full object-cover" />' : '<i class="fa-solid ' + cat.icon + ' text-slate-500"></i>') +
+              '</div>' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="text-xs font-extrabold text-slate-900">' + cat.name + '</div>' +
+                '<div class="text-[11px] text-slate-500 truncate">' + (val ? 'Özel görsel aktif' : 'Varsayılan ikon') + '</div>' +
+              '</div>' +
+              '<label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold px-2.5 py-1.5 rounded-lg shrink-0" title="Kırp & Yükle">' +
+                '<i class="fa-solid fa-crop-simple mr-1"></i>Kırp' +
+                '<input type="file" accept="image/*" data-cat-file="' + cat.id + '" class="hidden" />' +
+              '</label>' +
+            '</div>' +
+            '<div class="flex gap-2">' +
+              '<input type="text" data-cat-url="' + cat.id + '" value="' + val.replace(/"/g, '&quot;') + '" placeholder="Görsel URL yapıştır..." class="flex-1 px-2.5 py-1.5 text-xs bg-slate-50 text-slate-900 border border-slate-300 rounded-lg" />' +
+              '<button type="button" data-cat-clear="' + cat.id + '" class="px-2.5 py-1.5 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg">Sıfırla</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        wrap.querySelectorAll('input[data-cat-url]').forEach(function (inp) {
+          inp.addEventListener('change', function () {
+            var cid = inp.getAttribute('data-cat-url');
+            state.settings.categoryImages[cid] = inp.value.trim();
+            renderCategories();
+            renderCategoryImagesEditor();
+          });
+        });
+        wrap.querySelectorAll('input[data-cat-file]').forEach(function (inp) {
+          inp.addEventListener('change', function (e) {
+            var f = e.target.files[0];
+            var cid = inp.getAttribute('data-cat-file');
+            if (f) openCropModal(f, 'category', cid);
+            e.target.value = '';
+          });
+        });
+        wrap.querySelectorAll('button[data-cat-clear]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var cid = btn.getAttribute('data-cat-clear');
+            state.settings.categoryImages[cid] = '';
+            renderCategories();
+            renderCategoryImagesEditor();
+            persist('Kategori görseli sıfırlandı');
+          });
+        });
       }
 
       function goHome() { activeCategory = null; $('categoryView').classList.add('hidden'); $('homeView').classList.remove('hidden'); renderCategories(); }
@@ -780,6 +856,7 @@
         $('setHeroDesc').value = s.heroDesc || ''; $('setAdminPass').value = s.adminPass || '1234';
         $('qrUrlInput').value = window.location.href;
         renderAdminProducts();
+        renderCategoryImagesEditor();
       }
       function switchAdminTab(tab) {
         ['products', 'brand', 'qr'].forEach(function (t) {
@@ -907,7 +984,12 @@
         var outCanvas = renderCropCanvas(true); if (!outCanvas) return;
         var dataUrl = outCanvas.toDataURL('image/jpeg', 0.88);
         if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kırpılıp kaydedildi'); }
-        else { $('prodImgUrl').value = dataUrl; toast('Ürün görseli kırpıldı'); }
+        else if (cropState.mode === 'category' && cropState.targetCat) {
+          state.settings.categoryImages = Object.assign({}, DEFAULT_CATEGORY_IMAGES, state.settings.categoryImages || {});
+          state.settings.categoryImages[cropState.targetCat] = dataUrl;
+          renderCategories(); renderCategoryImagesEditor();
+          persist('Kategori görseli kaydedildi');
+        } else { $('prodImgUrl').value = dataUrl; toast('Ürün görseli kırpıldı'); }
         closeCropModal();
       });
 
@@ -921,7 +1003,6 @@
       $('closeDetailBtn').addEventListener('click', closeProductDetail);
       $('closeDetailBtn2').addEventListener('click', closeProductDetail);
       $('productDetailModal').addEventListener('click', function (e) { if (e.target === this) closeProductDetail(); });
-      $('adminOpenBtn').addEventListener('click', openAdminModal);
       $('footerAdminBtn').addEventListener('click', openAdminModal);
       $('adminCloseBtn').addEventListener('click', closeAdminModal);
       $('adminModal').addEventListener('click', function (e) { if (e.target === this) closeAdminModal(); });
@@ -961,8 +1042,12 @@
         s.locationUrl = $('setLocationUrl').value.trim();
         delete s.location;
         s.heroDesc = $('setHeroDesc').value.trim();
+        s.categoryImages = Object.assign({}, DEFAULT_CATEGORY_IMAGES, s.categoryImages || {});
+        document.querySelectorAll('input[data-cat-url]').forEach(function (inp) {
+          s.categoryImages[inp.getAttribute('data-cat-url')] = inp.value.trim();
+        });
         var p = $('setAdminPass').value.trim(); if (p) s.adminPass = p;
-        renderBrand(); persist('Firma ayarları kaydedildi');
+        renderBrand(); renderCategories(); persist('Firma ayarları kaydedildi');
       });
       $('qrGenBtn').addEventListener('click', function () { var u = $('qrUrlInput').value.trim(); if (u) { $('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(u); $('qrResult').classList.remove('hidden'); } });
       $('exportJsonBtn').addEventListener('click', function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'diyar-temizlik-yedek.json'; a.click(); });

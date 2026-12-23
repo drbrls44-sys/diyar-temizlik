@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Diyar Temizlik | Dijital Katalog</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Diyar Temizlik | Dijital Ürün Kataloğu" />
+  <meta property="og:description" content="Peçete, deterjan, çöp poşeti ve temizlik araç gereçleri kataloğu." />
+  <meta property="og:url" content="https://drbrls44-sys.github.io/diyar-temizlik/" />
+  <meta name="theme-color" content="#0f1b2d" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
@@ -56,7 +61,10 @@
           <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="syncText">Senkron</span>
         </span>
-        <a id="headerPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl">
+        <a id="headerInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl shadow">
+          <i class="fa-brands fa-instagram text-base"></i> <span class="hidden sm:inline">Instagram</span>
+        </a>
+        <a id="headerPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl shadow">
           <i class="fa-brands fa-whatsapp text-base"></i> <span class="hidden sm:inline">İletişim</span>
         </a>
         <button id="adminOpenBtn" type="button" class="inline-flex items-center gap-1.5 sm:gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold px-3 sm:px-4 py-2.5 rounded-xl">
@@ -124,7 +132,11 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <a id="footerWhatsappBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl">
+        <a id="footerInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow">
+          <i class="fa-brands fa-instagram text-base"></i>
+          <span id="footerInstagramText">Instagram</span>
+        </a>
+        <a id="footerWhatsappBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow">
           <i class="fa-brands fa-whatsapp text-base"></i>
           <span id="footerWhatsappText">WhatsApp İletişim</span>
         </a>
@@ -149,9 +161,12 @@
           <span id="detailPrice" class="text-lg font-extrabold text-amber-300 whitespace-nowrap"></span>
         </div>
         <p id="detailDesc" class="text-sm text-slate-300 whitespace-pre-line mb-4"></p>
-        <div class="flex gap-2">
-          <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-600 text-white text-sm font-semibold py-2.5 rounded-xl">
-            <i class="fa-brands fa-whatsapp"></i> Sipariş / Bilgi
+        <div class="flex flex-wrap gap-2">
+          <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold py-2.5 rounded-xl">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+          <a id="detailInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white text-sm font-semibold py-2.5 rounded-xl">
+            <i class="fa-brands fa-instagram"></i> Instagram
           </a>
           <button id="closeDetailBtn2" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-200 text-sm font-semibold">Kapat</button>
         </div>
@@ -245,7 +260,11 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">WhatsApp (905xxxxxxxxx)</label>
-              <input id="setPhone" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="setPhone" type="text" placeholder="905xxxxxxxxx" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Instagram Kullanıcı Adı</label>
+              <input id="setInstagram" type="text" placeholder="diyartemizlik" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">Şifre</label>
@@ -316,7 +335,7 @@
           companyName: 'Diyar Temizlik',
           companySub: 'Endüstriyel Temizlik Ürünleri',
           heroDesc: 'Kategorilerden birini seçerek güncel ürünlerimizi ve fiyatlarımızı inceleyebilirsiniz.',
-          phone: '', address: '', logo: '', adminPass: '1234'
+          phone: '', instagram: '', address: '', logo: '', adminPass: '1234'
         },
         products: [
           { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
@@ -344,6 +363,16 @@
         var dot = $('syncDot'); var text = $('syncText');
         if (dot) dot.className = 'w-2 h-2 rounded-full ' + (ok ? 'bg-emerald-400' : 'bg-amber-400');
         if (text) text.textContent = label;
+      }
+      function extractInstagramHandle(val) {
+        var raw = (val || '').trim();
+        if (!raw) return '';
+        raw = raw.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@+/, '').split(/[/?#]/)[0];
+        return raw.trim();
+      }
+      function normalizeInstagram(val) {
+        var handle = extractInstagramHandle(val);
+        return handle ? 'https://www.instagram.com/' + handle + '/' : '';
       }
       function readLocalCache() {
         try {
@@ -443,6 +472,12 @@
           : '<i class="fa-solid fa-spray-can-sparkles text-2xl sm:text-4xl text-amber-300"></i>';
         $('headerLogoWrap').innerHTML = logoH; $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
 
+        var igHandle = extractInstagramHandle(s.instagram);
+        var igUrl = normalizeInstagram(s.instagram);
+        $('headerInstagramBtn').classList.toggle('hidden', !igUrl); $('headerInstagramBtn').classList.toggle('inline-flex', !!igUrl); $('headerInstagramBtn').href = igUrl || '#';
+        $('footerInstagramBtn').classList.toggle('hidden', !igUrl); $('footerInstagramBtn').classList.toggle('inline-flex', !!igUrl); $('footerInstagramBtn').href = igUrl || '#';
+        $('footerInstagramText').textContent = igHandle ? 'Instagram: @' + igHandle : 'Instagram';
+
         var clean = (s.phone || '').replace(/\D/g, '');
         var url = clean ? 'https://wa.me/' + clean : '#';
         $('headerPhoneBtn').classList.toggle('hidden', !clean); $('headerPhoneBtn').classList.toggle('inline-flex', !!clean); $('headerPhoneBtn').href = url;
@@ -493,9 +528,14 @@
         $('detailImg').onerror = function () { this.src = FALLBACK_IMG; };
         $('detailImg').src = p.img || FALLBACK_IMG;
         $('detailCatBadge').textContent = cat ? cat.name : ''; $('detailTitle').textContent = p.name; $('detailPrice').textContent = p.price; $('detailDesc').textContent = p.desc || '';
+        var msg = p.name + ' hakkında bilgi almak istiyorum.';
         var clean = (state.settings.phone || '').replace(/\D/g, '');
         $('detailOrderBtn').classList.toggle('hidden', !clean); $('detailOrderBtn').classList.toggle('inline-flex', !!clean);
-        if (clean) $('detailOrderBtn').href = 'https://wa.me/' + clean + '?text=' + encodeURIComponent(p.name + ' hakkında bilgi almak istiyorum.');
+        if (clean) $('detailOrderBtn').href = 'https://wa.me/' + clean + '?text=' + encodeURIComponent(msg);
+        var igHandle = extractInstagramHandle(state.settings.instagram);
+        var igUrl = normalizeInstagram(state.settings.instagram);
+        $('detailInstagramBtn').classList.toggle('hidden', !igUrl); $('detailInstagramBtn').classList.toggle('inline-flex', !!igUrl);
+        if (igUrl) $('detailInstagramBtn').href = igHandle ? 'https://ig.me/m/' + igHandle : igUrl;
         $('productDetailModal').classList.remove('hidden'); $('productDetailModal').classList.add('flex');
       }
       function closeProductDetail() { $('productDetailModal').classList.add('hidden'); $('productDetailModal').classList.remove('flex'); }
@@ -514,8 +554,9 @@
         $('adminLogoutBtn').classList.remove('hidden'); $('adminLoginView').classList.add('hidden'); $('adminPanelView').classList.remove('hidden');
         var s = state.settings;
         $('setCompanyName').value = s.companyName || ''; $('setCompanySub').value = s.companySub || '';
-        $('setPhone').value = s.phone || ''; $('setAddress').value = s.address || '';
-        $('setHeroDesc').value = s.heroDesc || ''; $('setAdminPass').value = s.adminPass || '1234';
+        $('setPhone').value = s.phone || ''; $('setInstagram').value = s.instagram || '';
+        $('setAddress').value = s.address || ''; $('setHeroDesc').value = s.heroDesc || '';
+        $('setAdminPass').value = s.adminPass || '1234';
         $('qrUrlInput').value = window.location.href;
         renderAdminProducts();
       }
@@ -586,6 +627,7 @@
         var s = state.settings;
         s.companyName = $('setCompanyName').value.trim() || 'Diyar Temizlik';
         s.companySub = $('setCompanySub').value.trim(); s.phone = $('setPhone').value.trim();
+        s.instagram = $('setInstagram').value.trim();
         s.address = $('setAddress').value.trim(); s.heroDesc = $('setHeroDesc').value.trim();
         var p = $('setAdminPass').value.trim(); if (p) s.adminPass = p;
         renderBrand(); persist('Firma ayarları kaydedildi');

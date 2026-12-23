@@ -18,7 +18,7 @@
   <header class="bg-[#0f1b2d] sticky top-0 z-30 border-b border-amber-400/30 shadow-lg">
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div id="brandHomeBtn" class="flex items-center gap-4 cursor-pointer min-w-0">
-        <div id="headerLogoWrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-400 via-teal-500 to-cyan-600 text-slate-950 flex items-center justify-center overflow-hidden shrink-0 ring-2 ring-amber-300/60">
+        <div id="headerLogoWrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-900 border border-amber-400/40 text-amber-300 flex items-center justify-center overflow-hidden shrink-0">
           <i class="fa-solid fa-spray-can-sparkles text-3xl sm:text-4xl"></i>
         </div>
         <div class="min-w-0">
@@ -45,7 +45,7 @@
     <section id="homeView">
       <div class="bg-gradient-to-r from-[#13243b] via-[#123347] to-[#0f3f4a] border border-slate-700/80 rounded-2xl p-6 sm:p-8 text-white mb-7 shadow-xl">
         <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-          <div id="heroLogoWrap" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#0b1320]/80 border border-amber-400/40 flex items-center justify-center overflow-hidden shrink-0">
+          <div id="heroLogoWrap" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-slate-900 border border-amber-400/50 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
             <i class="fa-solid fa-spray-can-sparkles text-3xl sm:text-4xl text-amber-300"></i>
           </div>
           <div>
@@ -107,7 +107,7 @@
   <div id="productDetailModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4">
     <div class="bg-[#132236] border border-slate-700 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
       <div class="relative bg-slate-900 h-56">
-        <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
+        <img id="detailImg" src="" alt="" class="w-full h-full object-contain p-2" />
         <button id="closeDetailBtn" type="button" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
@@ -230,7 +230,7 @@
               <input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
             </div>
             <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-[#0f1b2d] p-3 rounded-xl border border-slate-800">
-              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center overflow-hidden">
+              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-slate-900 border border-amber-400/40 text-amber-300 flex items-center justify-center overflow-hidden">
                 <i class="fa-solid fa-spray-can-sparkles text-2xl"></i>
               </div>
               <label class="cursor-pointer bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg">
@@ -273,6 +273,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
+      var FALLBACK_IMG = 'https://placehold.co/600x400/0f172a/fbbf24?text=Diyar+Temizlik';
       var CATEGORIES = [
         { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', color: 'from-sky-500 to-blue-700' },
         { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', color: 'from-teal-500 to-emerald-700' },
@@ -287,10 +288,10 @@
           phone: '', address: '', logo: '', adminPass: '1234'
         },
         products: [
-          { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', img: 'https://placehold.co/600x400/0f172a/38bdf8?text=Pecete', desc: '12 paket x 200 yaprak.' },
-          { id: 'p2', category: 'deterjan', name: 'Yüzey Temizleyici 20 L', price: '650 TL', img: 'https://placehold.co/600x400/0f172a/2dd4bf?text=Deterjan', desc: 'Endüstriyel kullanım.' },
-          { id: 'p3', category: 'cop-poseti', name: 'Jumbo Çöp Poşeti', price: '95 TL', img: 'https://placehold.co/600x400/0f172a/94a3b8?text=Cop+Poseti', desc: '80x110 cm dayanıklı.' },
-          { id: 'p4', category: 'arac-gerec', name: 'Mikrofiber Mop Seti', price: '310 TL', img: 'https://placehold.co/600x400/0f172a/fbbf24?text=Arac+Gerec', desc: '40 cm profesyonel mop.' }
+          { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
+          { id: 'p2', category: 'deterjan', name: 'Yüzey Temizleyici 20 L', price: '650 TL', img: FALLBACK_IMG, desc: 'Endüstriyel kullanım.' },
+          { id: 'p3', category: 'cop-poseti', name: 'Jumbo Çöp Poşeti', price: '95 TL', img: FALLBACK_IMG, desc: '80x110 cm dayanıklı.' },
+          { id: 'p4', category: 'arac-gerec', name: 'Mikrofiber Mop Seti', price: '310 TL', img: FALLBACK_IMG, desc: '40 cm profesyonel mop.' }
         ]
       };
 
@@ -365,7 +366,9 @@
         $('footerAddressWrap').classList.toggle('flex', !!addr);
         $('footerAddressText').textContent = addr;
 
-        var logoH = s.logo ? '<img src="' + s.logo + '" class="w-full h-full object-cover" />' : '<i class="fa-solid fa-spray-can-sparkles text-3xl sm:text-4xl"></i>';
+        var logoH = s.logo
+          ? '<img src="' + s.logo + '" alt="' + s.companyName + '" class="w-full h-full object-contain p-1.5" />'
+          : '<i class="fa-solid fa-spray-can-sparkles text-3xl sm:text-4xl text-amber-300"></i>';
         $('headerLogoWrap').innerHTML = logoH; $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
 
         var clean = (s.phone || '').replace(/\D/g, '');
@@ -408,14 +411,15 @@
         $('emptyProducts').classList.toggle('hidden', list.length > 0);
         var grid = $('productsGrid');
         grid.innerHTML = list.map(function (p) {
-          return '<div data-pid="' + p.id + '" class="prod-card cursor-pointer bg-[#132236] rounded-2xl border border-slate-700/80 overflow-hidden"><img src="' + (p.img || 'https://placehold.co/600x400/0f172a/94a3b8?text=Urun') + '" class="w-full h-44 object-cover bg-slate-900" /><div class="p-4"><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-slate-400 mt-1">' + (p.desc || '') + '</p><p class="text-base font-extrabold text-amber-300 mt-3">' + p.price + '</p></div></div>';
+          return '<div data-pid="' + p.id + '" class="prod-card cursor-pointer bg-[#132236] rounded-2xl border border-slate-700/80 overflow-hidden"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-44 object-cover bg-slate-900" /><div class="p-4"><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-slate-400 mt-1">' + (p.desc || '') + '</p><p class="text-base font-extrabold text-amber-300 mt-3">' + p.price + '</p></div></div>';
         }).join('');
         grid.querySelectorAll('.prod-card').forEach(function (c) { c.addEventListener('click', function () { openProductDetail(c.getAttribute('data-pid')); }); });
       }
       function openProductDetail(id) {
         var p = state.products.find(function (x) { return x.id === id; }); if (!p) return;
         var cat = CATEGORIES.find(function (c) { return c.id === p.category; });
-        $('detailImg').src = p.img || 'https://placehold.co/600x400/0f172a/94a3b8?text=Urun';
+        $('detailImg').onerror = function () { this.src = FALLBACK_IMG; };
+        $('detailImg').src = p.img || FALLBACK_IMG;
         $('detailCatBadge').textContent = cat ? cat.name : ''; $('detailTitle').textContent = p.name; $('detailPrice').textContent = p.price; $('detailDesc').textContent = p.desc || '';
         var clean = (state.settings.phone || '').replace(/\D/g, '');
         $('detailOrderBtn').classList.toggle('hidden', !clean); $('detailOrderBtn').classList.toggle('inline-flex', !!clean);
@@ -458,7 +462,7 @@
         var wrap = $('adminProductList');
         wrap.innerHTML = list.map(function (p) {
           return '<div class="flex items-center justify-between gap-2 bg-[#0f1b2d] border border-slate-800 rounded-xl p-2.5">' +
-            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || 'https://placehold.co/100x100/0f172a/94a3b8?text=Urun') + '" class="w-11 h-11 rounded-lg object-cover bg-slate-900 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + p.price + '</p></div></div>' +
+            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-11 h-11 rounded-lg object-cover bg-slate-900 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + p.price + '</p></div></div>' +
             '<div class="flex gap-1 shrink-0"><button type="button" data-edit="' + p.id + '" class="edit-btn px-2.5 py-1 text-xs bg-slate-800 text-slate-200 rounded-lg">Düzenle</button><button type="button" data-del="' + p.id + '" class="del-btn px-2.5 py-1 text-xs bg-rose-500/15 text-rose-300 rounded-lg">Sil</button></div></div>';
         }).join('');
         wrap.querySelectorAll('.edit-btn').forEach(function (b) {
@@ -496,7 +500,7 @@
       $('productForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var id = $('editProductId').value;
-        var item = { id: id || 'p_' + Date.now(), category: $('prodCategory').value, name: $('prodName').value.trim(), price: $('prodPrice').value.trim(), img: $('prodImgUrl').value.trim(), desc: $('prodDesc').value.trim() };
+        var item = { id: id || 'p_' + Date.now(), category: $('prodCategory').value, name: $('prodName').value.trim(), price: $('prodPrice').value.trim(), img: $('prodImgUrl').value.trim() || FALLBACK_IMG, desc: $('prodDesc').value.trim() };
         if (id) { var i = state.products.findIndex(function (x) { return x.id === id; }); if (i > -1) state.products[i] = item; }
         else state.products.unshift(item);
         resetProductForm(); renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts(); persist('Ürün kaydedildi');

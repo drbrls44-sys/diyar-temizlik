@@ -182,9 +182,9 @@
   <!-- Ürün Detay Modal -->
   <div id="productDetailModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-[#0c4a6e] border border-sky-200/25 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
-      <div class="relative bg-slate-950 h-52 sm:h-56 shrink-0">
-        <img id="detailImg" src="" alt="" class="w-full h-full object-contain p-2" />
-        <button id="closeDetailBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center">
+      <div class="relative bg-slate-950 aspect-[4/3] w-full shrink-0 overflow-hidden">
+        <img id="detailImg" src="" alt="" class="w-full h-full object-cover object-center" />
+        <button id="closeDetailBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/90 text-white flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
         <span id="detailCatBadge" class="absolute bottom-3 left-3 bg-teal-300 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
@@ -225,7 +225,6 @@
             <button type="button" data-ratio="1.333" class="crop-ratio px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-300 text-slate-950">4:3 Kart</button>
             <button type="button" data-ratio="1" class="crop-ratio px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white">1:1 Kare</button>
             <button type="button" data-ratio="0.75" class="crop-ratio px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white">3:4 Afiş</button>
-            <button type="button" data-ratio="0" class="crop-ratio px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/15 text-white">Serbest</button>
           </div>
           <div class="flex items-center gap-1.5">
             <button id="cropRotateBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs bg-white/15 text-white hover:bg-white/25"><i class="fa-solid fa-rotate-right mr-1"></i>90°</button>
@@ -240,21 +239,23 @@
           </div>
           <div class="bg-[#0c4a6e]/70 border border-white/15 rounded-xl p-3 space-y-2">
             <div class="text-[11px] font-bold text-teal-200 uppercase tracking-wider">Kart Önizlemesi</div>
-            <div class="rounded-xl overflow-hidden border border-white/20 bg-slate-950/70">
-              <img id="cropCardPreview" src="" alt="Kart Önizleme" class="w-full h-36 object-contain p-1.5" />
+            <div class="rounded-xl overflow-hidden border border-white/20 bg-slate-950">
+              <div class="aspect-[4/3] w-full overflow-hidden">
+                <img id="cropCardPreview" src="" alt="Kart Önizleme" class="w-full h-full object-cover object-center" />
+              </div>
               <div class="p-2.5 bg-[#082f49]">
                 <div class="h-2.5 w-2/3 bg-white/30 rounded mb-1.5"></div>
                 <div class="h-2 w-1/3 bg-amber-300/70 rounded"></div>
               </div>
             </div>
-            <p class="text-[11px] text-sky-100/75 leading-relaxed">Görseli sürükleyerek ortalayabilir, alttan yakınlaştırabilirsin.</p>
+            <p class="text-[11px] text-sky-100/75 leading-relaxed">Görsel kutuyu kenarsız doldurur; sürükleyip yakınlaştırarak kadrajı ayarla.</p>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#062236] p-3 rounded-xl border border-white/10 text-xs">
           <div>
             <div class="flex justify-between text-sky-100 mb-1"><span>Yakınlaştır</span><span id="zoomVal">100%</span></div>
-            <input id="cropZoom" type="range" min="0.5" max="3" step="0.05" value="1" class="w-full accent-teal-300" />
+            <input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1" class="w-full accent-teal-300" />
           </div>
           <div>
             <div class="flex justify-between text-sky-100 mb-1"><span>Parlaklık</span><span id="brightVal">100%</span></div>
@@ -328,7 +329,6 @@
               </div>
             </div>
 
-            <!-- Sadece artı KDV Yazısı Notu -->
             <div class="bg-[#0c4a6e]/70 border border-sky-300/25 rounded-xl p-3 flex items-center justify-between gap-3">
               <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
                 <input id="prodVatEnabled" type="checkbox" class="w-4 h-4 accent-teal-300 rounded" />
@@ -439,7 +439,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
       var CACHE_KEY = 'diyar_temizlik_cache_v1';
-      var FALLBACK_IMG = 'https://placehold.co/600x400/0c4a6e/bae6fd?text=Diyar+Temizlik';
+      var FALLBACK_IMG = 'https://placehold.co/900x675/0c4a6e/bae6fd?text=Diyar+Temizlik';
       var CATEGORIES = [
         { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', color: 'from-sky-400 to-blue-600', ring: 'ring-white/35' },
         { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', color: 'from-cyan-400 to-teal-600', ring: 'ring-white/35' },
@@ -510,9 +510,7 @@
       function normalize(raw) {
         if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_DATA));
         var prods = Array.isArray(raw.products) ? raw.products : (raw.products && typeof raw.products === 'object' ? Object.values(raw.products) : JSON.parse(JSON.stringify(DEFAULT_DATA.products)));
-        prods = prods.map(function (p) {
-          return Object.assign({ vatEnabled: false }, p);
-        });
+        prods = prods.map(function (p) { return Object.assign({ vatEnabled: false }, p); });
         return { settings: Object.assign({}, DEFAULT_DATA.settings, raw.settings || {}), products: prods };
       }
       function persist(msg) {
@@ -524,9 +522,7 @@
             if (!r.ok) throw new Error(r.status);
             toast(msg || 'Tüm cihazlara kaydedildi');
           })
-          .catch(function () {
-            toast('Bulut kaydı başarısız!');
-          });
+          .catch(function () { toast('Bulut kaydı başarısız!'); });
       }
       function pull(initIfEmpty, showSpin) {
         if (pullInFlight) return;
@@ -556,28 +552,29 @@
           });
       }
 
-      // Kırpma & Düzenleme Motoru
+      // Tam doluluk (object-cover mantığı) kırpma motoru
       function getCropDimensions() {
         var maxW = 440, maxH = 300;
-        if (!cropState.ratio) return { w: maxW, h: maxH };
-        if (cropState.ratio >= 1) {
-          var w = maxW, h = Math.round(w / cropState.ratio);
-          if (h > maxH) { h = maxH; w = Math.round(h * cropState.ratio); }
+        var ratio = cropState.ratio || 1.333;
+        if (ratio >= 1) {
+          var w = maxW, h = Math.round(w / ratio);
+          if (h > maxH) { h = maxH; w = Math.round(h * ratio); }
           return { w: w, h: h };
         }
-        var h2 = maxH, w2 = Math.round(h2 * cropState.ratio);
+        var h2 = maxH, w2 = Math.round(h2 * ratio);
         return { w: w2, h: h2 };
       }
       function renderCropCanvas(forExport) {
         var img = cropState.img; if (!img) return;
         var dims = getCropDimensions();
-        var outW = forExport ? (cropState.mode === 'logo' ? 512 : 900) : dims.w;
-        var outH = forExport ? (cropState.mode === 'logo' ? Math.round(512 / (cropState.ratio || 1)) : Math.round(900 / (cropState.ratio || 1.333))) : dims.h;
+        var ratio = cropState.ratio || 1.333;
+        var outW = forExport ? (cropState.mode === 'logo' ? 512 : 960) : dims.w;
+        var outH = forExport ? Math.round(outW / ratio) : dims.h;
         var scaleFactor = forExport ? (outW / dims.w) : 1;
         var c = forExport ? document.createElement('canvas') : $('cropCanvas');
         c.width = outW; c.height = outH;
         var ctx = c.getContext('2d');
-        ctx.fillStyle = cropState.mode === 'logo' ? '#ffffff' : '#020617';
+        ctx.fillStyle = cropState.mode === 'logo' ? '#ffffff' : '#082f49';
         ctx.fillRect(0, 0, outW, outH);
         ctx.save();
         ctx.filter = 'brightness(' + cropState.brightness + '%) contrast(' + cropState.contrast + '%)';
@@ -587,8 +584,9 @@
         var rad = (cropState.rotation * Math.PI) / 180;
         var sin = Math.abs(Math.sin(rad)), cos = Math.abs(Math.cos(rad));
         var rotW = img.width * cos + img.height * sin, rotH = img.width * sin + img.height * cos;
-        var baseFit = Math.min(outW / rotW, outH / rotH);
-        var drawW = img.width * baseFit * cropState.zoom, drawH = img.height * baseFit * cropState.zoom;
+        var coverScale = Math.max(outW / rotW, outH / rotH);
+        var drawW = img.width * coverScale * cropState.zoom;
+        var drawH = img.height * coverScale * cropState.zoom;
         ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
         ctx.restore();
         if (!forExport) {
@@ -596,7 +594,7 @@
           ctx.moveTo(outW / 3, 0); ctx.lineTo(outW / 3, outH); ctx.moveTo((outW * 2) / 3, 0); ctx.lineTo((outW * 2) / 3, outH);
           ctx.moveTo(0, outH / 3); ctx.lineTo(outW, outH / 3); ctx.moveTo(0, (outH * 2) / 3); ctx.lineTo(outW, (outH * 2) / 3);
           ctx.stroke();
-          $('cropCardPreview').src = c.toDataURL('image/jpeg', 0.85);
+          $('cropCardPreview').src = c.toDataURL('image/jpeg', 0.88);
         }
         return c;
       }
@@ -641,7 +639,7 @@
             topImg.alt = s.companyName; topImg.src = logoSrc; topHeader.classList.remove('hidden');
           } else { topImg.removeAttribute('src'); topHeader.classList.add('hidden'); }
         }
-        var logoH = logoSrc ? '<img src="' + logoSrc + '" alt="' + s.companyName + '" class="w-full h-full object-contain p-1 bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
+        var logoH = logoSrc ? '<img src="' + logoSrc + '" alt="' + s.companyName + '" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
         $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
         var igUrl = normalizeInstagramUrl(s.instagram);
         $('belowInstagramBtn').classList.toggle('hidden', !igUrl); $('belowInstagramBtn').classList.toggle('flex', !!igUrl);
@@ -686,7 +684,10 @@
         $('emptyProducts').classList.toggle('hidden', list.length > 0);
         var grid = $('productsGrid');
         grid.innerHTML = list.map(function (p) {
-          return '<div data-pid="' + p.id + '" class="prod-card glass-cat cursor-pointer rounded-2xl overflow-hidden transition-all duration-200 flex flex-col"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-48 object-contain p-2 bg-slate-950/65" /><div class="p-4 flex-1 flex flex-col justify-between"><div><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-sky-100/85 mt-1">' + (p.desc || '') + '</p></div><p class="text-base font-extrabold text-amber-300 mt-3">' + renderPriceHtml(p, true) + '</p></div></div>';
+          return '<div data-pid="' + p.id + '" class="prod-card glass-cat cursor-pointer rounded-2xl overflow-hidden transition-all duration-200 flex flex-col">' +
+            '<div class="aspect-[4/3] w-full overflow-hidden bg-slate-950"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-full object-cover object-center" /></div>' +
+            '<div class="p-4 flex-1 flex flex-col justify-between"><div><h3 class="font-bold text-white">' + p.name + '</h3><p class="text-xs text-sky-100/85 mt-1">' + (p.desc || '') + '</p></div><p class="text-base font-extrabold text-amber-300 mt-3">' + renderPriceHtml(p, true) + '</p></div>' +
+          '</div>';
         }).join('');
         grid.querySelectorAll('.prod-card').forEach(function (c) { c.addEventListener('click', function () { openProductDetail(c.getAttribute('data-pid')); }); });
       }
@@ -760,7 +761,7 @@
             ? 'bg-teal-400/25 text-teal-200 border border-teal-300/40 hover:bg-rose-500/25 hover:text-rose-200 hover:border-rose-300/40'
             : 'bg-amber-400/20 text-amber-200 border border-amber-300/35 hover:bg-amber-400/30';
           return '<div class="flex items-center justify-between gap-2 bg-[#082f49] border border-white/15 rounded-xl p-2.5">' +
-            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-11 h-11 rounded-lg object-contain p-0.5 bg-slate-950/65 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + renderPriceHtml(p, true) + '</p></div></div>' +
+            '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-12 h-12 rounded-lg object-cover object-center bg-slate-950 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + renderPriceHtml(p, true) + '</p></div></div>' +
             '<div class="flex flex-wrap gap-1 shrink-0">' +
               '<button type="button" data-vat="' + p.id + '" class="vat-btn px-2.5 py-1 text-xs font-bold rounded-lg ' + vatBtnClass + '">' + vatBtnLabel + '</button>' +
               '<button type="button" data-edit="' + p.id + '" class="edit-btn px-2.5 py-1 text-xs bg-white/15 text-white rounded-lg">Düzenle</button>' +
@@ -797,7 +798,6 @@
         });
       }
 
-      // Toplu artı KDV notu tiki (fiyat sabit kalır)
       $('bulkVatCheckbox').addEventListener('change', function (e) {
         var checked = e.target.checked;
         var f = $('adminFilterCat').value;
@@ -812,7 +812,6 @@
         persist(checked ? 'Toplu artı KDV notu eklendi' : 'Toplu artı KDV notu kaldırıldı');
       });
 
-      // Kırpma olayları
       document.querySelectorAll('.crop-ratio').forEach(function (btn) {
         btn.addEventListener('click', function () {
           cropState.ratio = parseFloat(btn.getAttribute('data-ratio'));
@@ -855,7 +854,7 @@
       $('cropModal').addEventListener('click', function (e) { if (e.target === this) closeCropModal(); });
       $('cropApplyBtn').addEventListener('click', function () {
         var outCanvas = renderCropCanvas(true); if (!outCanvas) return;
-        var dataUrl = outCanvas.toDataURL('image/jpeg', 0.85);
+        var dataUrl = outCanvas.toDataURL('image/jpeg', 0.88);
         if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kırpılıp kaydedildi'); }
         else { $('prodImgUrl').value = dataUrl; toast('Ürün görseli kırpıldı'); }
         closeCropModal();

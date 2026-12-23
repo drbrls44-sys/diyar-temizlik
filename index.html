@@ -35,7 +35,8 @@
       --footer-bg: #0f172a;
       --footer-border: #1e293b;
       --bg-photo: none;
-      --bg-veil: rgba(243, 247, 250, 0.62);
+      --bg-veil-rgb: 243, 247, 250;
+      --bg-veil-alpha: 0.45;
       background-color: var(--surface-bg);
       color: var(--text-main);
     }
@@ -57,7 +58,7 @@
       --active-pill-text: #ffffff;
       --footer-bg: #062822;
       --footer-border: #11473d;
-      --bg-veil: rgba(238, 250, 246, 0.68);
+      --bg-veil-rgb: 238, 250, 246;
     }
 
     body[data-theme="celik-mavi"] {
@@ -79,7 +80,7 @@
       --active-pill-text: #061322;
       --footer-bg: #07111f;
       --footer-border: #1e293b;
-      --bg-veil: rgba(11, 25, 44, 0.74);
+      --bg-veil-rgb: 11, 25, 44;
     }
 
     body[data-theme="kum-bej"] {
@@ -99,7 +100,7 @@
       --active-pill-text: #fffdf9;
       --footer-bg: #1c1917;
       --footer-border: #38332f;
-      --bg-veil: rgba(246, 243, 238, 0.68);
+      --bg-veil-rgb: 246, 243, 238;
     }
 
     body[data-theme="derin-okyanus"] {
@@ -121,7 +122,7 @@
       --active-pill-text: #042f2e;
       --footer-bg: #04121c;
       --footer-border: #123246;
-      --bg-veil: rgba(6, 27, 41, 0.76);
+      --bg-veil-rgb: 6, 27, 41;
     }
 
     .below-header-shell {
@@ -139,7 +140,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: var(--bg-veil);
+      background: rgba(var(--bg-veil-rgb), var(--bg-veil-alpha));
       pointer-events: none;
       z-index: 0;
     }
@@ -554,7 +555,7 @@
             <div id="themePickerGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h4 class="text-sm font-bold text-slate-900">Başlık Altı Arka Plan Görseli</h4>
@@ -569,8 +570,23 @@
                 <input id="bgImageFileInput" type="file" accept="image/*" class="hidden" />
               </label>
             </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-800">Arka Plan Perde Yoğunluğu (Saydamlık)</span>
+                <span id="bgOpacityVal" class="font-extrabold text-sky-700">45%</span>
+              </div>
+              <input id="setBgOpacity" type="range" min="0" max="95" step="5" value="45" class="w-full accent-sky-700" />
+              <div class="flex justify-between text-[10px] text-slate-400">
+                <span>0% (Görsel çok net)</span>
+                <span>50% (Dengeli)</span>
+                <span>95% (Çok koyu/açık perde)</span>
+              </div>
+            </div>
+
             <div id="bgPreviewBox" class="hidden rounded-xl overflow-hidden border border-slate-200 h-28 bg-slate-900 relative">
-              <img id="bgPreviewImg" src="" alt="Arka Plan Önizleme" class="w-full h-full object-cover opacity-75" />
+              <img id="bgPreviewImg" src="" alt="Arka Plan Önizleme" class="w-full h-full object-cover" />
+              <div id="bgPreviewVeil" class="absolute inset-0 pointer-events-none"></div>
               <span class="absolute bottom-2 left-2 bg-slate-950/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">Aktif Arka Plan Görseli</span>
             </div>
           </div>
@@ -617,11 +633,11 @@
         { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', accent: 'bg-amber-600 text-white' }
       ];
       var THEMES = [
-        { id: 'kurumsal-buz', name: 'Kurumsal Buz', desc: 'Açık buz mavisi zemin, lacivert-turkuaz vurgu', swatch: 'linear-gradient(135deg,#0c4a6e,#0284c7,#e0f2fe)' },
-        { id: 'hijyen-mint', name: 'Hijyen Mint', desc: 'Ferah nane yeşili ve temiz kurumsal kartlar', swatch: 'linear-gradient(135deg,#064e3b,#059669,#dcfce7)' },
-        { id: 'celik-mavi', name: 'Çelik Mavi', desc: 'Koyu endüstriyel lacivert ve camgöbeği', swatch: 'linear-gradient(135deg,#0b192c,#0284c7,#38bdf8)' },
-        { id: 'kum-bej', name: 'Kum & Grafit', desc: 'Sıcak taş/bej zemin, koyu antrasit kontrast', swatch: 'linear-gradient(135deg,#292524,#92400e,#f6f3ee)' },
-        { id: 'derin-okyanus', name: 'Derin Okyanus', desc: 'Yüksek kontrastlı koyu deniz mavisi & teal', swatch: 'linear-gradient(135deg,#042f2e,#0d9488,#061b29)' }
+        { id: 'kurumsal-buz', name: 'Kurumsal Buz', desc: 'Açık buz mavisi zemin, lacivert-turkuaz vurgu', swatch: 'linear-gradient(135deg,#0c4a6e,#0284c7,#e0f2fe)', veilRgb: '243, 247, 250' },
+        { id: 'hijyen-mint', name: 'Hijyen Mint', desc: 'Ferah nane yeşili ve temiz kurumsal kartlar', swatch: 'linear-gradient(135deg,#064e3b,#059669,#dcfce7)', veilRgb: '238, 250, 246' },
+        { id: 'celik-mavi', name: 'Çelik Mavi', desc: 'Koyu endüstriyel lacivert ve camgöbeği', swatch: 'linear-gradient(135deg,#0b192c,#0284c7,#38bdf8)', veilRgb: '11, 25, 44' },
+        { id: 'kum-bej', name: 'Kum & Grafit', desc: 'Sıcak taş/bej zemin, koyu antrasit kontrast', swatch: 'linear-gradient(135deg,#292524,#92400e,#f6f3ee)', veilRgb: '246, 243, 238' },
+        { id: 'derin-okyanus', name: 'Derin Okyanus', desc: 'Yüksek kontrastlı koyu deniz mavisi & teal', swatch: 'linear-gradient(135deg,#042f2e,#0d9488,#061b29)', veilRgb: '6, 27, 41' }
       ];
       var DEFAULT_CATEGORY_IMAGES = { pecete: '', deterjan: '', 'cop-poseti': '', 'arac-gerec': '' };
       var DEFAULT_DATA = {
@@ -630,7 +646,7 @@
           companySub: 'Güvenilir Çözüm Ortağınız',
           heroDesc: 'Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.',
           phone: '', instagram: '', address: '', locationUrl: '', logo: '', adminPass: '1234',
-          theme: 'kurumsal-buz', backgroundImage: '',
+          theme: 'kurumsal-buz', backgroundImage: '', bgOverlayOpacity: 45,
           categoryImages: Object.assign({}, DEFAULT_CATEGORY_IMAGES)
         },
         products: [
@@ -725,6 +741,9 @@
         var merged = Object.assign({}, DEFAULT_DATA.settings, raw.settings || {});
         merged.categoryImages = Object.assign({}, DEFAULT_CATEGORY_IMAGES, (raw.settings && raw.settings.categoryImages) || {});
         if (!THEMES.some(function (t) { return t.id === merged.theme; })) merged.theme = 'kurumsal-buz';
+        var op = parseInt(merged.bgOverlayOpacity, 10);
+        if (isNaN(op)) op = 45;
+        merged.bgOverlayOpacity = Math.max(0, Math.min(95, op));
         if (!merged.locationUrl && merged.location) merged.locationUrl = merged.location;
         return { settings: merged, products: prods };
       }
@@ -771,8 +790,12 @@
 
       function renderThemeAndBg() {
         var s = state.settings;
-        var themeId = THEMES.some(function (t) { return t.id === s.theme; }) ? s.theme : 'kurumsal-buz';
-        document.body.setAttribute('data-theme', themeId);
+        var themeObj = THEMES.find(function (t) { return t.id === s.theme; }) || THEMES[0];
+        document.body.setAttribute('data-theme', themeObj.id);
+        var opPct = Math.max(0, Math.min(95, parseInt(s.bgOverlayOpacity, 10) || 0));
+        var alpha = (opPct / 100).toFixed(2);
+        document.body.style.setProperty('--bg-veil-alpha', alpha);
+
         var bgUrl = (s.backgroundImage || '').trim();
         if (bgUrl) {
           var safeUrl = bgUrl.replace(/"/g, '%22');
@@ -780,11 +803,24 @@
         } else {
           document.body.style.setProperty('--bg-photo', 'none');
         }
-        var box = $('bgPreviewBox'), img = $('bgPreviewImg'), inp = $('setBgImageUrl');
+
+        var inp = $('setBgImageUrl');
         if (inp && document.activeElement !== inp) inp.value = bgUrl;
+        var slider = $('setBgOpacity');
+        if (slider && document.activeElement !== slider) slider.value = opPct;
+        var valEl = $('bgOpacityVal');
+        if (valEl) valEl.textContent = opPct + '%';
+
+        var box = $('bgPreviewBox'), img = $('bgPreviewImg'), veil = $('bgPreviewVeil');
         if (box && img) {
-          if (bgUrl) { img.src = bgUrl; box.classList.remove('hidden'); }
-          else { img.removeAttribute('src'); box.classList.add('hidden'); }
+          if (bgUrl) {
+            img.src = bgUrl;
+            if (veil) veil.style.background = 'rgba(' + themeObj.veilRgb + ', ' + alpha + ')';
+            box.classList.remove('hidden');
+          } else {
+            img.removeAttribute('src');
+            box.classList.add('hidden');
+          }
         }
       }
 
@@ -1047,6 +1083,7 @@
         $('setAddress').value = s.address || ''; $('setLocationUrl').value = s.locationUrl || s.location || '';
         $('setHeroDesc').value = s.heroDesc || ''; $('setAdminPass').value = s.adminPass || '1234';
         $('setBgImageUrl').value = s.backgroundImage || '';
+        $('setBgOpacity').value = typeof s.bgOverlayOpacity === 'number' ? s.bgOverlayOpacity : 45;
         $('qrUrlInput').value = window.location.href;
         renderAdminProducts(); renderCategoryImagesEditor(); renderThemePicker(); renderThemeAndBg();
       }
@@ -1206,7 +1243,16 @@
       $('clearLogoBtn').addEventListener('click', function () { state.settings.logo = ''; renderBrand(); persist('Logo kaldırıldı'); });
       $('clearBgImageBtn').addEventListener('click', function () { state.settings.backgroundImage = ''; renderThemeAndBg(); persist('Arka plan görseli kaldırıldı'); });
       $('setBgImageUrl').addEventListener('change', function (e) { state.settings.backgroundImage = e.target.value.trim(); renderThemeAndBg(); });
-      $('saveThemeBtn').addEventListener('click', function () { state.settings.backgroundImage = $('setBgImageUrl').value.trim(); renderThemeAndBg(); persist('Tema ve arka plan kaydedildi'); });
+      $('setBgOpacity').addEventListener('input', function (e) {
+        state.settings.bgOverlayOpacity = parseInt(e.target.value, 10) || 0;
+        renderThemeAndBg();
+      });
+      $('saveThemeBtn').addEventListener('click', function () {
+        state.settings.backgroundImage = $('setBgImageUrl').value.trim();
+        state.settings.bgOverlayOpacity = parseInt($('setBgOpacity').value, 10) || 0;
+        renderThemeAndBg();
+        persist('Tema ve perde ayarı kaydedildi');
+      });
 
       $('saveBrandBtn').addEventListener('click', function () {
         var s = state.settings;

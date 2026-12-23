@@ -91,22 +91,15 @@
     </div>
   </div>
 
-  <header class="bg-[#081526]/90 backdrop-blur-md sticky top-0 z-30 border-b border-sky-400/25 shadow-lg">
-    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-center">
-      <div id="brandHomeBtn" class="flex items-center justify-center gap-3 sm:gap-3.5 cursor-pointer min-w-0 max-w-full">
-        <div id="headerLogoWrap" class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl brand-emblem text-white flex items-center justify-center overflow-hidden shrink-0 border border-sky-300/40">
-          <i class="fa-solid fa-droplet text-xl"></i>
-        </div>
-        <div class="min-w-0 text-center">
-          <div class="flex items-center justify-center gap-2">
-            <h1 id="headerCompanyName" class="text-base sm:text-2xl font-extrabold text-white truncate">Diyar Temizlik</h1>
-            <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-sky-400/15 text-sky-300 border border-sky-400/30 shrink-0">
-              <i class="fa-solid fa-shield-check"></i> Hijyen
-            </span>
-          </div>
-          <p id="headerCompanySub" class="text-[11px] sm:text-xs text-sky-200/90 truncate">Güvenilir Çözüm Ortağınız</p>
-        </div>
-      </div>
+  <!-- En Üst Banner Alanı (Metinsiz, Direkt Görsel) -->
+  <header class="bg-[#081526]/95 backdrop-blur-md sticky top-0 z-30 border-b border-sky-400/25 shadow-lg">
+    <div id="topBannerBtn" class="max-w-5xl mx-auto cursor-pointer overflow-hidden">
+      <img
+        id="topBannerImg"
+        src="./banner.png"
+        alt="Diyar Temizlik Banner"
+        class="w-full h-24 sm:h-36 md:h-44 object-cover object-center block"
+      />
     </div>
   </header>
 
@@ -329,6 +322,26 @@
               <label class="block text-xs font-semibold text-slate-300 mb-1">Açıklama</label>
               <input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-[#081526] text-white border border-slate-700 rounded-lg" />
             </div>
+
+            <!-- Üst Banner Yönetimi -->
+            <div class="sm:col-span-2 space-y-2.5 bg-[#081526] p-3.5 rounded-xl border border-slate-800">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-white">En Üst Banner Görseli</span>
+                <span class="text-[11px] text-slate-400">Yatay görsel önerilir (örn. 1200×300)</span>
+              </div>
+              <div class="w-full h-24 rounded-xl bg-slate-900 border border-sky-400/30 overflow-hidden flex items-center justify-center">
+                <img id="previewBannerImg" src="./banner.png" alt="Banner Önizleme" class="w-full h-full object-cover" />
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <label class="cursor-pointer bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold px-3.5 py-2 rounded-lg">
+                  Banner Yükle / Değiştir
+                  <input id="bannerFileInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="clearBannerBtn" type="button" class="text-xs text-rose-400 hover:text-rose-300">Bannerı Kaldır</button>
+              </div>
+            </div>
+
+            <!-- Logo Yönetimi -->
             <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-[#081526] p-3 rounded-xl border border-slate-800">
               <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-slate-900 border border-sky-400/40 text-sky-300 flex items-center justify-center overflow-hidden">
                 <i class="fa-solid fa-droplet text-2xl"></i>
@@ -375,6 +388,7 @@
       var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
       var CACHE_KEY = 'diyar_temizlik_cache_v1';
       var FALLBACK_IMG = 'https://placehold.co/600x400/081526/38bdf8?text=Diyar+Temizlik';
+      var DEFAULT_BANNER = './banner.png';
       var CATEGORIES = [
         { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', color: 'from-sky-400/90 to-blue-600/90', ring: 'ring-sky-300/35' },
         { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', color: 'from-cyan-400/90 to-teal-600/90', ring: 'ring-cyan-300/35' },
@@ -386,7 +400,7 @@
           companyName: 'Diyar Temizlik',
           companySub: 'Güvenilir Çözüm Ortağınız',
           heroDesc: 'Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.',
-          phone: '', instagram: '', address: '', logo: '', adminPass: '1234'
+          phone: '', instagram: '', address: '', logo: '', banner: '', adminPass: '1234'
         },
         products: [
           { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
@@ -491,23 +505,52 @@
         });
       }
 
-      function initBgBanner() {
-        var layer = $('bgBannerLayer');
-        if (!layer) return;
-        var probe = new Image();
-        probe.onload = function () { layer.style.backgroundImage = 'url("./banner.png")'; };
-        probe.onerror = function () { layer.style.display = 'none'; };
-        probe.src = './banner.png';
+      function applyBanner(bannerSrc) {
+        var topImg = $('topBannerImg');
+        var previewImg = $('previewBannerImg');
+        var bgLayer = $('bgBannerLayer');
+
+        if (!bannerSrc) {
+          if (topImg) { topImg.removeAttribute('src'); topImg.classList.add('hidden'); }
+          if (previewImg) { previewImg.removeAttribute('src'); previewImg.classList.add('hidden'); }
+          if (bgLayer) bgLayer.style.display = 'none';
+          return;
+        }
+
+        if (topImg) {
+          topImg.classList.remove('hidden');
+          topImg.onerror = function () {
+            if (bannerSrc !== DEFAULT_BANNER) {
+              topImg.onerror = function () { topImg.classList.add('hidden'); };
+              topImg.src = DEFAULT_BANNER;
+            } else {
+              topImg.classList.add('hidden');
+            }
+          };
+          topImg.src = bannerSrc;
+        }
+
+        if (previewImg) {
+          previewImg.classList.remove('hidden');
+          previewImg.onerror = function () { previewImg.classList.add('hidden'); };
+          previewImg.src = bannerSrc;
+        }
+
+        if (bgLayer) {
+          bgLayer.style.display = '';
+          bgLayer.style.backgroundImage = 'url("' + bannerSrc + '")';
+        }
       }
 
       function renderBrand() {
         var s = state.settings;
         document.title = s.companyName + ' | Dijital Katalog';
-        $('headerCompanyName').textContent = s.companyName;
-        $('headerCompanySub').textContent = s.companySub;
         $('heroTitle').textContent = s.companyName + ' Ürün Kataloğu';
         $('heroDesc').textContent = s.heroDesc;
         $('footerCompanyName').textContent = s.companyName;
+
+        var activeBanner = (s.banner && s.banner.trim()) ? s.banner.trim() : DEFAULT_BANNER;
+        applyBanner(activeBanner);
 
         var addr = (s.address || '').trim();
         $('footerAddressWrap').classList.toggle('hidden', !addr);
@@ -517,7 +560,7 @@
         var logoH = s.logo
           ? '<img src="' + s.logo + '" alt="' + s.companyName + '" class="w-full h-full object-contain p-1.5" />'
           : '<i class="fa-solid fa-droplet text-xl"></i>';
-        $('headerLogoWrap').innerHTML = logoH; $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
+        $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
 
         var igUrl = normalizeInstagramUrl(s.instagram);
         $('belowInstagramBtn').classList.toggle('hidden', !igUrl);
@@ -643,7 +686,7 @@
         });
       }
 
-      $('brandHomeBtn').addEventListener('click', goHome);
+      $('topBannerBtn').addEventListener('click', goHome);
       $('backHomeBtn').addEventListener('click', goHome);
       $('exploreCatsBtn').addEventListener('click', function () { $('categoriesSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       $('manualSyncBtn').addEventListener('click', function () { pull(false, true); });
@@ -671,6 +714,20 @@
       });
 
       $('prodImgFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) compress(f, 800, 0.78).then(function (u) { $('prodImgUrl').value = u; toast('Fotoğraf hazır'); }); });
+      $('bannerFileInput').addEventListener('change', function (e) {
+        var f = e.target.files[0];
+        if (!f) return;
+        compress(f, 1280, 0.82).then(function (u) {
+          state.settings.banner = u;
+          renderBrand();
+          persist('Banner güncellendi');
+        });
+      });
+      $('clearBannerBtn').addEventListener('click', function () {
+        state.settings.banner = '';
+        renderBrand();
+        persist('Banner kaldırıldı');
+      });
       $('logoFileInput').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) compress(f, 360, 0.85).then(function (u) { state.settings.logo = u; renderBrand(); persist('Logo güncellendi'); }); });
       $('clearLogoBtn').addEventListener('click', function () { state.settings.logo = ''; renderBrand(); persist('Logo kaldırıldı'); });
       $('saveBrandBtn').addEventListener('click', function () {
@@ -696,7 +753,6 @@
         state = cached;
         lastJson = JSON.stringify(state);
       }
-      initBgBanner();
       renderBrand();
       renderCategories();
       pull(true, false);

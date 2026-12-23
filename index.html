@@ -328,17 +328,13 @@
               </div>
             </div>
 
-            <!-- Ekstra KDV Ayar Ekranı -->
-            <div class="bg-[#0c4a6e]/70 border border-sky-300/25 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Sadece artı KDV Yazısı Notu -->
+            <div class="bg-[#0c4a6e]/70 border border-sky-300/25 rounded-xl p-3 flex items-center justify-between gap-3">
               <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                <input id="prodVatEnabled" type="checkbox" class="w-4 h-4 accent-amber-400 rounded" />
-                <span class="text-xs sm:text-sm font-bold text-white">Artı KDV Uygula</span>
-                <span class="text-[11px] text-amber-300 font-semibold">(+KDV notu eklenir)</span>
+                <input id="prodVatEnabled" type="checkbox" class="w-4 h-4 accent-teal-300 rounded" />
+                <span class="text-xs sm:text-sm font-bold text-white">Fiyatın yanına "artı KDV" notu ekle</span>
               </label>
-              <div class="flex items-center gap-2">
-                <span class="text-xs text-sky-100 font-semibold">KDV %</span>
-                <input id="prodVatRate" type="number" min="0" max="100" step="1" value="20" class="w-20 px-2.5 py-1.5 text-sm bg-[#082f49] text-white border border-white/20 rounded-lg text-center font-bold" />
-              </div>
+              <span class="text-[11px] text-teal-200 font-semibold">Fiyat değişmez</span>
             </div>
 
             <textarea id="prodDesc" rows="2" placeholder="Ölçü, adet, kullanım alanı..." class="w-full px-3 py-2 text-sm bg-[#0c4a6e] text-white border border-white/20 rounded-lg"></textarea>
@@ -348,9 +344,15 @@
           </form>
 
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <h4 class="text-sm font-bold text-white">Ürünler (<span id="adminProdCount">0</span>)</h4>
-              <select id="adminFilterCat" class="text-xs px-2.5 py-1.5 border border-white/20 rounded-lg bg-[#082f49] text-white">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 bg-[#082f49]/80 border border-white/15 rounded-xl px-3 py-2.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <h4 class="text-sm font-bold text-white">Ürünler (<span id="adminProdCount">0</span>)</h4>
+                <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-teal-400/15 border border-teal-300/35 px-2.5 py-1 rounded-lg">
+                  <input id="bulkVatCheckbox" type="checkbox" class="w-4 h-4 accent-teal-300 rounded" />
+                  <span class="text-xs font-bold text-teal-200">Toplu artı KDV notu</span>
+                </label>
+              </div>
+              <select id="adminFilterCat" class="text-xs px-2.5 py-1.5 border border-white/20 rounded-lg bg-[#0c4a6e] text-white">
                 <option value="all">Tümü</option>
                 <option value="pecete">Peçete</option>
                 <option value="deterjan">Deterjan</option>
@@ -452,10 +454,10 @@
           phone: '', instagram: '', address: '', logo: '', adminPass: '1234'
         },
         products: [
-          { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', vatEnabled: false, vatRate: 20, img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
-          { id: 'p2', category: 'deterjan', name: 'Yüzey Temizleyici 20 L', price: '650 TL', vatEnabled: false, vatRate: 20, img: FALLBACK_IMG, desc: 'Endüstriyel kullanım.' },
-          { id: 'p3', category: 'cop-poseti', name: 'Jumbo Çöp Poşeti', price: '95 TL', vatEnabled: false, vatRate: 20, img: FALLBACK_IMG, desc: '80x110 cm dayanıklı.' },
-          { id: 'p4', category: 'arac-gerec', name: 'Mikrofiber Mop Seti', price: '310 TL', vatEnabled: false, vatRate: 20, img: FALLBACK_IMG, desc: '40 cm profesyonel mop.' }
+          { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', vatEnabled: false, img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
+          { id: 'p2', category: 'deterjan', name: 'Yüzey Temizleyici 20 L', price: '650 TL', vatEnabled: false, img: FALLBACK_IMG, desc: 'Endüstriyel kullanım.' },
+          { id: 'p3', category: 'cop-poseti', name: 'Jumbo Çöp Poşeti', price: '95 TL', vatEnabled: false, img: FALLBACK_IMG, desc: '80x110 cm dayanıklı.' },
+          { id: 'p4', category: 'arac-gerec', name: 'Mikrofiber Mop Seti', price: '310 TL', vatEnabled: false, img: FALLBACK_IMG, desc: '40 cm profesyonel mop.' }
         ]
       };
 
@@ -479,27 +481,6 @@
         toastTimer = setTimeout(function () { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
       }
 
-      // KDV hesaplama yardımcıları
-      function parsePriceValue(priceStr) {
-        var raw = String(priceStr || '').trim();
-        var match = raw.match(/(\d+(?:[.,]\d+)?)/);
-        if (!match) return null;
-        var num = parseFloat(match[1].replace(',', '.'));
-        if (isNaN(num)) return null;
-        var suffix = raw.slice(match.index + match[1].length).trim();
-        return { num: num, suffix: suffix };
-      }
-      function formatNumberTR(num) {
-        var rounded = Math.round(num * 100) / 100;
-        return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2).replace('.', ',');
-      }
-      function applyVatToPriceString(priceStr, rate) {
-        var parsed = parsePriceValue(priceStr);
-        if (!parsed) return priceStr;
-        var vatRate = (typeof rate === 'number' && !isNaN(rate)) ? rate : 20;
-        var nextNum = parsed.num * (1 + vatRate / 100);
-        return formatNumberTR(nextNum) + (parsed.suffix ? ' ' + parsed.suffix : ' TL');
-      }
       function renderPriceHtml(p, compact) {
         var base = p.price || '';
         var vatBadge = p.vatEnabled
@@ -530,7 +511,7 @@
         if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_DATA));
         var prods = Array.isArray(raw.products) ? raw.products : (raw.products && typeof raw.products === 'object' ? Object.values(raw.products) : JSON.parse(JSON.stringify(DEFAULT_DATA.products)));
         prods = prods.map(function (p) {
-          return Object.assign({ vatEnabled: false, vatRate: 20 }, p);
+          return Object.assign({ vatEnabled: false }, p);
         });
         return { settings: Object.assign({}, DEFAULT_DATA.settings, raw.settings || {}), products: prods };
       }
@@ -759,19 +740,24 @@
         $('productForm').reset();
         $('editProductId').value = '';
         $('prodVatEnabled').checked = false;
-        $('prodVatRate').value = 20;
         $('productFormTitle').textContent = 'Yeni Ürün Ekle';
         $('cancelEditBtn').classList.add('hidden');
+      }
+      function syncBulkVatCheckboxState(list) {
+        var cb = $('bulkVatCheckbox');
+        if (!cb) return;
+        cb.checked = list.length > 0 && list.every(function (p) { return !!p.vatEnabled; });
       }
       function renderAdminProducts() {
         var f = $('adminFilterCat').value;
         var list = f === 'all' ? state.products : state.products.filter(function (p) { return p.category === f; });
         $('adminProdCount').textContent = list.length;
+        syncBulkVatCheckboxState(list);
         var wrap = $('adminProductList');
         wrap.innerHTML = list.map(function (p) {
-          var vatBtnLabel = p.vatEnabled ? 'KDV Var' : '+KDV';
+          var vatBtnLabel = p.vatEnabled ? 'Notu Kaldır' : 'artı KDV';
           var vatBtnClass = p.vatEnabled
-            ? 'bg-teal-400/25 text-teal-200 border border-teal-300/40'
+            ? 'bg-teal-400/25 text-teal-200 border border-teal-300/40 hover:bg-rose-500/25 hover:text-rose-200 hover:border-rose-300/40'
             : 'bg-amber-400/20 text-amber-200 border border-amber-300/35 hover:bg-amber-400/30';
           return '<div class="flex items-center justify-between gap-2 bg-[#082f49] border border-white/15 rounded-xl p-2.5">' +
             '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-11 h-11 rounded-lg object-contain p-0.5 bg-slate-950/65 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + renderPriceHtml(p, true) + '</p></div></div>' +
@@ -787,18 +773,9 @@
             var id = b.getAttribute('data-vat');
             var p = state.products.find(function (x) { return x.id === id; });
             if (!p) return;
-            if (p.vatEnabled) {
-              toast('Bu üründe zaten artı KDV uygulanmış.');
-              return;
-            }
-            var rate = (typeof p.vatRate === 'number' && !isNaN(p.vatRate)) ? p.vatRate : 20;
-            p.price = applyVatToPriceString(p.price, rate);
-            p.vatEnabled = true;
-            p.vatRate = rate;
-            renderAdminProducts();
-            renderCategories();
-            if (activeCategory) renderCategoryProducts();
-            persist('%' + rate + ' KDV eklendi');
+            p.vatEnabled = !p.vatEnabled;
+            renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts();
+            persist(p.vatEnabled ? 'artı KDV notu eklendi' : 'artı KDV notu kaldırıldı');
           });
         });
 
@@ -808,7 +785,6 @@
             $('editProductId').value = p.id; $('prodCategory').value = p.category; $('prodName').value = p.name;
             $('prodPrice').value = p.price; $('prodImgUrl').value = p.img || ''; $('prodDesc').value = p.desc || '';
             $('prodVatEnabled').checked = !!p.vatEnabled;
-            $('prodVatRate').value = (typeof p.vatRate === 'number' && !isNaN(p.vatRate)) ? p.vatRate : 20;
             $('productFormTitle').textContent = 'Ürünü Düzenle'; $('cancelEditBtn').classList.remove('hidden'); switchAdminTab('products');
           });
         });
@@ -820,6 +796,21 @@
           });
         });
       }
+
+      // Toplu artı KDV notu tiki (fiyat sabit kalır)
+      $('bulkVatCheckbox').addEventListener('change', function (e) {
+        var checked = e.target.checked;
+        var f = $('adminFilterCat').value;
+        var targets = f === 'all' ? state.products : state.products.filter(function (p) { return p.category === f; });
+        if (!targets.length) {
+          toast('İşlem yapılacak ürün bulunamadı.');
+          e.target.checked = false;
+          return;
+        }
+        targets.forEach(function (p) { p.vatEnabled = checked; });
+        renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts();
+        persist(checked ? 'Toplu artı KDV notu eklendi' : 'Toplu artı KDV notu kaldırıldı');
+      });
 
       // Kırpma olayları
       document.querySelectorAll('.crop-ratio').forEach(function (btn) {
@@ -891,22 +882,12 @@
       $('productForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var id = $('editProductId').value;
-        var vatEnabled = $('prodVatEnabled').checked;
-        var vatRate = parseFloat($('prodVatRate').value);
-        if (isNaN(vatRate) || vatRate < 0) vatRate = 20;
-        var rawPrice = $('prodPrice').value.trim();
-        var prev = id ? state.products.find(function (x) { return x.id === id; }) : null;
-        var finalPrice = rawPrice;
-        if (vatEnabled && (!prev || !prev.vatEnabled || prev.price !== rawPrice)) {
-          finalPrice = applyVatToPriceString(rawPrice, vatRate);
-        }
         var item = {
           id: id || 'p_' + Date.now(),
           category: $('prodCategory').value,
           name: $('prodName').value.trim(),
-          price: finalPrice,
-          vatEnabled: vatEnabled,
-          vatRate: vatRate,
+          price: $('prodPrice').value.trim(),
+          vatEnabled: $('prodVatEnabled').checked,
           img: $('prodImgUrl').value.trim() || FALLBACK_IMG,
           desc: $('prodDesc').value.trim()
         };

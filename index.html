@@ -8,11 +8,7 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #0b1320;
-      color: #e2e8f0;
-    }
+    body { font-family: 'Inter', sans-serif; background-color: #0b1320; color: #e2e8f0; }
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -21,7 +17,6 @@
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b1320] text-slate-100">
 
-  <!-- Üst Menü -->
   <header class="bg-[#0f1b2d] sticky top-0 z-30 border-b border-amber-400/30 shadow-lg">
     <div class="max-w-5xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-4 cursor-pointer min-w-0" onclick="goHome()">
@@ -48,7 +43,6 @@
     </div>
   </header>
 
-  <!-- Ana İçerik -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
     <section id="homeView" class="fade-in">
       <div class="bg-gradient-to-r from-[#13243b] via-[#123347] to-[#0f3f4a] border border-slate-700/80 rounded-2xl p-6 sm:p-8 text-white mb-7 shadow-xl relative overflow-hidden">
@@ -96,7 +90,6 @@
     </section>
   </main>
 
-  <!-- Alt Bilgi -->
   <footer class="bg-[#0f1b2d] border-t border-slate-800 mt-10 py-6 px-4 text-slate-300">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1.5 min-w-0">
@@ -106,203 +99,5 @@
           <span id="footerAddressText"></span>
         </p>
       </div>
-
       <div class="flex flex-wrap items-center gap-3 shrink-0">
-        <a id="footerWhatsappBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow">
-          <i class="fa-brands fa-whatsapp text-base"></i>
-          <span id="footerWhatsappText">WhatsApp İletişim</span>
-        </a>
-        <span class="text-[11px] text-slate-500">Dijital QR Katalog</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Ürün Detay Modal -->
-  <div id="productDetailModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeProductDetail()">
-    <div class="bg-[#132236] border border-slate-700 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl fade-in">
-      <div class="relative bg-slate-900 h-56">
-        <img id="detailImg" src="" alt="" class="w-full h-full object-cover" />
-        <button type="button" onclick="closeProductDetail()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-900/90 text-white hover:bg-slate-800 flex items-center justify-center shadow">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-        <span id="detailCatBadge" class="absolute bottom-3 left-3 bg-amber-400 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded-full shadow"></span>
-      </div>
-      <div class="p-5">
-        <div class="flex items-start justify-between gap-3 mb-2">
-          <h3 id="detailTitle" class="text-lg font-bold text-white"></h3>
-          <span id="detailPrice" class="text-lg font-extrabold text-amber-300 whitespace-nowrap"></span>
-        </div>
-        <p id="detailDesc" class="text-sm text-slate-300 whitespace-pre-line mb-4"></p>
-        <div class="flex gap-2">
-          <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold py-2.5 rounded-xl transition">
-            <i class="fa-brands fa-whatsapp"></i> Sipariş / Bilgi
-          </a>
-          <button type="button" onclick="closeProductDetail()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">Kapat</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Admin Modal -->
-  <div id="adminModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeAdminModal()">
-    <div class="bg-[#132236] border border-slate-700 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden fade-in">
-      <div class="bg-[#0b1320] text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800">
-        <h3 class="font-bold text-sm sm:text-base"><i class="fa-solid fa-shield-halved text-amber-400 mr-2"></i>Admin Yönetim Paneli</h3>
-        <div class="flex items-center gap-3">
-          <button id="adminLogoutBtn" type="button" onclick="logoutAdmin()" class="hidden text-xs text-slate-300 hover:text-white">Çıkış</button>
-          <button type="button" onclick="closeAdminModal()" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
-        </div>
-      </div>
-
-      <div id="adminLoginView" class="p-6 sm:p-10 text-center max-w-sm mx-auto w-full">
-        <div class="w-14 h-14 rounded-2xl bg-amber-400/15 text-amber-300 border border-amber-400/30 flex items-center justify-center mx-auto mb-3 text-2xl">
-          <i class="fa-solid fa-lock"></i>
-        </div>
-        <h4 class="font-bold text-lg text-white mb-1">Yönetici Girişi</h4>
-        <p class="text-xs text-slate-400 mb-4">Devam etmek için yönetici şifresini girin.</p>
-        <input id="adminPassInput" type="password" onkeydown="if(event.key==='Enter') loginAdmin()" placeholder="Şifre" class="w-full px-4 py-2.5 bg-[#0b1320] text-white border border-slate-700 rounded-xl text-center text-sm mb-3 focus:outline-none focus:ring-2 focus:ring-amber-400" />
-        <p id="adminPassError" class="text-xs text-rose-400 font-medium mb-2 hidden">Hatalı şifre!</p>
-        <button type="button" onclick="loginAdmin()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-2.5 rounded-xl text-sm transition">Giriş Yap</button>
-      </div>
-
-      <div id="adminPanelView" class="hidden flex-1 overflow-y-auto">
-        <div class="flex border-b border-slate-800 bg-[#0f1b2d] px-4 gap-2 overflow-x-auto no-scrollbar">
-          <button type="button" onclick="switchAdminTab('products')" id="tabBtnProducts" class="px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-amber-400 text-amber-300 whitespace-nowrap">Ürünler</button>
-          <button type="button" onclick="switchAdminTab('brand')" id="tabBtnBrand" class="px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 whitespace-nowrap">Firma & Logo</button>
-          <button type="button" onclick="switchAdminTab('qr')" id="tabBtnQr" class="px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 whitespace-nowrap">QR & Yedek</button>
-        </div>
-
-        <div id="adminTabProducts" class="p-4 sm:p-5 space-y-5">
-          <form id="productForm" onsubmit="saveProduct(event)" class="bg-[#0f1b2d] border border-slate-800 rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 id="productFormTitle" class="text-sm font-bold text-white">Yeni Ürün Ekle</h4>
-              <button type="button" id="cancelEditBtn" onclick="resetProductForm()" class="hidden text-xs text-rose-400 font-semibold">İptal</button>
-            </div>
-            <input type="hidden" id="editProductId" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <select id="prodCategory" class="px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg">
-                <option value="pecete">Peçete</option>
-                <option value="deterjan">Deterjan</option>
-                <option value="cop-poseti">Çöp Poşeti</option>
-                <option value="arac-gerec">Araç Gereç</option>
-              </select>
-              <input id="prodName" type="text" required placeholder="Ürün Adı" class="px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-              <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450 TL / Koli)" class="px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-              <div class="flex gap-2">
-                <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL veya yükle" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-                <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg flex items-center shrink-0" title="Fotoğraf Yükle">
-                  <i class="fa-solid fa-upload"></i>
-                  <input type="file" accept="image/*" class="hidden" onchange="handleProductImgUpload(event)" />
-                </label>
-              </div>
-            </div>
-            <textarea id="prodDesc" rows="2" placeholder="Ölçü, adet, kullanım alanı..." class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg"></textarea>
-            <div class="flex justify-end">
-              <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold px-4 py-2 rounded-lg transition">Kaydet</button>
-            </div>
-          </form>
-
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <h4 class="text-sm font-bold text-white">Ürünler (<span id="adminProdCount">0</span>)</h4>
-              <select id="adminFilterCat" onchange="renderAdminProducts()" class="text-xs px-2.5 py-1.5 border border-slate-700 rounded-lg bg-[#0b1320] text-white">
-                <option value="all">Tümü</option>
-                <option value="pecete">Peçete</option>
-                <option value="deterjan">Deterjan</option>
-                <option value="cop-poseti">Çöp Poşeti</option>
-                <option value="arac-gerec">Araç Gereç</option>
-              </select>
-            </div>
-            <div id="adminProductList" class="space-y-2"></div>
-          </div>
-        </div>
-
-        <div id="adminTabBrand" class="hidden p-4 sm:p-5 space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Firma Adı</label>
-              <input id="setCompanyName" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Alt Başlık</label>
-              <input id="setCompanySub" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">WhatsApp İletişim (905xxxxxxxxx)</label>
-              <input id="setPhone" type="text" placeholder="905xxxxxxxxx" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Admin Şifresi</label>
-              <input id="setAdminPass" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Dükkan Adresi (Sayfa Altında Görünür)</label>
-              <input id="setAddress" type="text" placeholder="Örn: Mezopotamya Mah. ... Kayapınar / Diyarbakır" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Açıklama</label>
-              <input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-            </div>
-            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-[#0f1b2d] p-3 rounded-xl border border-slate-800">
-              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center overflow-hidden">
-                <i class="fa-solid fa-spray-can-sparkles text-2xl"></i>
-              </div>
-              <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition">
-                Logo Yükle
-                <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
-              </label>
-              <button type="button" onclick="clearLogo()" class="text-xs text-rose-400 font-medium">Logoyu Kaldır</button>
-            </div>
-          </div>
-          <div class="flex justify-end">
-            <button type="button" onclick="saveBrandSettings()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-sm font-bold px-5 py-2.5 rounded-lg transition">Kaydet</button>
-          </div>
-        </div>
-
-        <div id="adminTabQr" class="hidden p-4 sm:p-5 space-y-5">
-          <div class="bg-[#0f1b2d] border border-slate-800 rounded-xl p-4">
-            <h4 class="text-sm font-bold text-white mb-2">QR Kod Oluşturucu</h4>
-            <div class="flex gap-2 mb-3">
-              <input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-              <button type="button" onclick="generateQR()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold px-4 py-2 rounded-lg">Oluştur</button>
-            </div>
-            <div id="qrResult" class="hidden flex flex-col items-center p-4 bg-[#0b1320] rounded-xl border border-slate-800">
-              <img id="qrImg" src="" alt="QR Kod" class="w-48 h-48" />
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-2 justify-end">
-            <button type="button" onclick="exportData()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek İndir</button>
-            <label class="cursor-pointer bg-[#0f1b2d] border border-slate-700 hover:bg-slate-800 text-slate-200 text-xs font-semibold px-3.5 py-2 rounded-lg">
-              Yedek Yükle
-              <input type="file" accept=".json" class="hidden" onchange="importData(event)" />
-            </label>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-[60]"></div>
-
-  <script>
-    var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
-    var CATEGORIES = [
-      { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', color: 'from-sky-500 to-blue-700' },
-      { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', color: 'from-teal-500 to-emerald-700' },
-      { id: 'cop-poseti', name: 'Çöp Poşeti', icon: 'fa-trash-can', desc: 'Büro, battal, jumbo ve ağır hizmet çöp torbaları', color: 'from-slate-600 to-slate-800' },
-      { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', color: 'from-amber-500 to-orange-700' }
-    ];
-    var DEFAULT_DATA = {
-      settings: {
-        companyName: 'Diyar Temizlik',
-        companySub: 'Endüstriyel Temizlik Ürünleri',
-        heroDesc: 'Aşağıdaki kategorilerden birini seçerek güncel ürünlerimizi, fiyatlarımızı ve detaylı bilgilerini inceleyebilirsiniz.',
-        phone: '',
-        address: '',
-        logo: '',
-        adminPass: '1234'
-      },
-      products: [
-        { id: 'p1', category: 'pecete', name: 'Z Katlı Dispenser Havlu', price: '420 TL', img: 'https://placehold.co/600x400/0f172a/38bdf8?text=Pecete', desc: '12 paket x 200 yaprak.' },
-        { id: 'p2', category: 'deterjan', name: 'Yüzey Temizleyici 20 L', price:
+        <a id="footerWhatsappBtn" href="#" target="_blank" rel="noopener" class="hidden items

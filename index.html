@@ -8,32 +8,36 @@
   <meta property="og:title" content="Diyar Temizlik | Dijital Ürün Kataloğu" />
   <meta property="og:description" content="Peçete, deterjan, çöp poşeti ve temizlik araç gereçleri kataloğu." />
   <meta property="og:url" content="https://drbrls44-sys.github.io/diyar-temizlik/" />
-  <meta name="theme-color" content="#0f1b2d" />
+  <meta name="theme-color" content="#0b1d33" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    html, body { max-width: 100%; overflow-x: hidden; }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    html, body { max-width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
     body {
       font-family: 'Inter', sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(20, 184, 166, 0.14), transparent 42%),
-        radial-gradient(circle at 88% 20%, rgba(251, 191, 36, 0.11), transparent 40%),
-        #0b1320;
+        radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.18), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(20, 184, 166, 0.13), transparent 40%),
+        #071220;
       color: #e2e8f0;
     }
     .glass-cat {
-      background: linear-gradient(135deg, rgba(19, 34, 54, 0.58) 0%, rgba(15, 27, 45, 0.38) 100%);
+      background: linear-gradient(135deg, rgba(15, 34, 58, 0.72) 0%, rgba(10, 24, 42, 0.52) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.18);
+      box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .glass-cat:hover {
-      background: linear-gradient(135deg, rgba(24, 45, 72, 0.74) 0%, rgba(18, 36, 58, 0.5) 100%);
-      border-color: rgba(251, 191, 36, 0.55);
-      box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(251, 191, 36, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: linear-gradient(135deg, rgba(20, 48, 82, 0.85) 0%, rgba(14, 34, 58, 0.68) 100%);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 38px -14px rgba(2, 132, 199, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       transform: translateY(-2px);
+    }
+    .brand-emblem {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #14b8a6 100%);
+      box-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.55);
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -41,23 +45,25 @@
 </head>
 <body class="min-h-screen flex flex-col text-slate-100">
 
-  <header class="bg-[#0f1b2d]/85 backdrop-blur-md sticky top-0 z-30 border-b border-amber-400/30 shadow-lg">
+  <header class="bg-[#081526]/90 backdrop-blur-md sticky top-0 z-30 border-b border-sky-400/25 shadow-lg">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
-      <div id="brandHomeBtn" class="flex items-center gap-3 sm:gap-4 cursor-pointer min-w-0">
-        <div id="headerLogoWrap" class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-2xl bg-slate-900/90 border border-amber-400/40 text-amber-300 flex items-center justify-center overflow-hidden shrink-0">
-          <i class="fa-solid fa-spray-can-sparkles text-2xl sm:text-4xl"></i>
+      <div id="brandHomeBtn" class="flex items-center gap-3 sm:gap-3.5 cursor-pointer min-w-0">
+        <div id="headerLogoWrap" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl brand-emblem text-white flex items-center justify-center overflow-hidden shrink-0 border border-sky-300/40">
+          <i class="fa-solid fa-droplet text-xl sm:text-2xl"></i>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 id="headerCompanyName" class="text-lg sm:text-2xl md:text-3xl font-extrabold text-white truncate">Diyar Temizlik</h1>
-            <span class="hidden md:inline-block text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-md bg-amber-400/15 text-amber-300 border border-amber-400/30">Kurumsal</span>
+            <h1 id="headerCompanyName" class="text-lg sm:text-2xl font-extrabold text-white truncate">Diyar Temizlik</h1>
+            <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-sky-400/15 text-sky-300 border border-sky-400/30">
+              <i class="fa-solid fa-shield-check"></i> Hijyen
+            </span>
           </div>
-          <p id="headerCompanySub" class="text-[11px] sm:text-sm text-teal-200 truncate">Endüstriyel Temizlik Ürünleri</p>
+          <p id="headerCompanySub" class="text-[11px] sm:text-xs text-sky-200/90 truncate">Daha Temiz • Daha Sağlıklı • Daha Güvenli</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <span id="syncBadge" title="Bulut senkronizasyon durumu" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-slate-900/70 border border-slate-700/80 text-emerald-300">
+        <span id="syncBadge" title="Bulut senkronizasyon durumu" class="hidden md:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-slate-900/75 border border-slate-700/80 text-emerald-300">
           <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
           <span id="syncText">Senkron</span>
         </span>
@@ -67,7 +73,7 @@
         <a id="headerPhoneBtn" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" class="hidden items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold px-3 sm:px-3.5 py-2.5 rounded-xl shadow">
           <i class="fa-brands fa-whatsapp text-base"></i> <span class="hidden sm:inline">İletişim</span>
         </a>
-        <button id="adminOpenBtn" type="button" class="inline-flex items-center gap-1.5 sm:gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold px-3 sm:px-4 py-2.5 rounded-xl">
+        <button id="adminOpenBtn" type="button" class="inline-flex items-center gap-1.5 sm:gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold px-3 sm:px-4 py-2.5 rounded-xl shadow">
           <i class="fa-solid fa-gear"></i> <span>Yönetici</span>
         </button>
       </div>
@@ -76,22 +82,55 @@
 
   <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-4 py-5 sm:py-6">
     <section id="homeView">
-      <div class="bg-gradient-to-r from-[#13243b]/85 via-[#123347]/75 to-[#0f3f4a]/75 backdrop-blur-md border border-slate-600/50 rounded-2xl p-5 sm:p-8 text-white mb-6 sm:mb-7 shadow-xl">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
-          <div id="heroLogoWrap" class="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl bg-slate-900/90 border border-amber-400/50 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
-            <i class="fa-solid fa-spray-can-sparkles text-2xl sm:text-4xl text-amber-300"></i>
+      <!-- Afiş Vitrin (Hero Banner) -->
+      <div class="relative rounded-3xl overflow-hidden border border-sky-400/30 shadow-2xl mb-6 sm:mb-7 min-h-[230px] sm:min-h-[320px] flex items-end bg-[#0b2545]">
+        <img id="heroBannerImg" src="./banner.png" alt="Diyar Temizlik Güvenilir Hijyen Çözümleri" class="absolute inset-0 w-full h-full object-cover object-center" />
+        <div class="absolute inset-0 bg-gradient-to-t from-[#061220] via-[#071930]/55 to-transparent"></div>
+
+        <div class="relative z-10 w-full p-4 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="heroLogoWrap" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#081526]/90 border border-sky-300/40 text-sky-300 flex items-center justify-center overflow-hidden shrink-0 shadow-lg">
+              <i class="fa-solid fa-droplet text-2xl"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="inline-flex items-center gap-1.5 bg-sky-400/20 backdrop-blur-md text-sky-200 border border-sky-300/35 text-[11px] font-semibold px-3 py-0.5 rounded-full mb-1.5">
+                <i class="fa-solid fa-sparkles text-amber-300"></i> QR Dijital Katalog
+              </span>
+              <h2 id="heroTitle" class="text-xl sm:text-3xl font-black text-white drop-shadow truncate">Diyar Temizlik Ürün Kataloğu</h2>
+              <p id="heroDesc" class="text-slate-200 text-xs sm:text-sm max-w-2xl line-clamp-2">Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.</p>
+            </div>
           </div>
-          <div class="min-w-0">
-            <span class="inline-block bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[11px] font-semibold px-3 py-1 rounded-full mb-2">QR Dijital Katalog</span>
-            <h2 id="heroTitle" class="text-xl sm:text-3xl font-extrabold mb-1">Diyar Temizlik Ürün Kataloğu</h2>
-            <p id="heroDesc" class="text-slate-200 text-xs sm:text-base">Kategorilerden birini seçerek güncel ürünlerimizi ve fiyatlarımızı inceleyebilirsiniz.</p>
-          </div>
+
+          <button id="exploreCatsBtn" type="button" class="inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-2xl shadow-lg shrink-0 transition">
+            <span>Ürünleri Keşfet</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center justify-between mb-3 px-1">
-        <h3 class="text-xs font-bold text-amber-300/90 uppercase tracking-widest">Kategoriler</h3>
-        <button id="manualSyncBtn" type="button" class="text-[11px] text-slate-400 hover:text-amber-300 inline-flex items-center gap-1.5 py-1 px-2 rounded-lg">
+      <!-- 4 Temel Hijyen Rozeti -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-6">
+        <div class="glass-cat rounded-2xl px-3.5 py-3 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved"></i></div>
+          <span class="text-xs font-bold text-slate-100">Üstün Hijyen</span>
+        </div>
+        <div class="glass-cat rounded-2xl px-3.5 py-3 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-leaf"></i></div>
+          <span class="text-xs font-bold text-slate-100">Çevre Dostu</span>
+        </div>
+        <div class="glass-cat rounded-2xl px-3.5 py-3 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-gears"></i></div>
+          <span class="text-xs font-bold text-slate-100">Profesyonel</span>
+        </div>
+        <div class="glass-cat rounded-2xl px-3.5 py-3 flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0"><i class="fa-solid fa-handshake"></i></div>
+          <span class="text-xs font-bold text-slate-100">Güvenilir Ortak</span>
+        </div>
+      </div>
+
+      <div id="categoriesSection" class="flex items-center justify-between mb-3 px-1">
+        <h3 class="text-xs font-bold text-sky-300 uppercase tracking-widest">Kategoriler</h3>
+        <button id="manualSyncBtn" type="button" class="text-[11px] text-slate-400 hover:text-sky-300 inline-flex items-center gap-1.5 py-1 px-2 rounded-lg">
           <i id="syncIcon" class="fa-solid fa-rotate"></i> <span>Yenile</span>
         </button>
       </div>
@@ -111,7 +150,7 @@
         </div>
         <div class="relative w-full sm:w-64 md:w-72">
           <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-          <input id="searchInput" type="text" placeholder="Ürün ara..." class="w-full pl-8 pr-3 py-2.5 text-sm bg-[#132236]/80 backdrop-blur-md text-white border border-slate-700/80 rounded-xl" />
+          <input id="searchInput" type="text" placeholder="Ürün ara..." class="w-full pl-8 pr-3 py-2.5 text-sm bg-[#0f223a]/85 backdrop-blur-md text-white border border-sky-400/25 rounded-xl" />
         </div>
       </div>
       <div id="quickCatTabs" class="flex gap-2 overflow-x-auto pb-2 mb-4 no-scrollbar"></div>
@@ -122,12 +161,12 @@
     </section>
   </main>
 
-  <footer class="bg-[#0f1b2d]/85 backdrop-blur-md border-t border-slate-800 mt-10 py-6 px-4 text-slate-300">
+  <footer class="bg-[#081526]/90 backdrop-blur-md border-t border-sky-400/20 mt-10 py-6 px-4 text-slate-300">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div class="space-y-1.5 min-w-0">
         <p id="footerCompanyName" class="text-sm font-extrabold text-white">Diyar Temizlik</p>
         <p id="footerAddressWrap" class="hidden items-start gap-2 text-xs text-slate-400">
-          <i class="fa-solid fa-location-dot text-amber-400 mt-0.5 shrink-0"></i>
+          <i class="fa-solid fa-location-dot text-sky-400 mt-0.5 shrink-0"></i>
           <span id="footerAddressText"></span>
         </p>
       </div>
@@ -140,20 +179,20 @@
           <i class="fa-brands fa-whatsapp text-base"></i>
           <span id="footerWhatsappText">WhatsApp İletişim</span>
         </a>
-        <span class="text-[11px] text-slate-500">Dijital QR Katalog</span>
+        <span class="text-[11px] text-slate-500">Temiz Bir Gelecek İçin</span>
       </div>
     </div>
   </footer>
 
   <!-- Ürün Detay Modal -->
   <div id="productDetailModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-3 sm:p-4">
-    <div class="bg-[#132236] border border-slate-700 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
-      <div class="relative bg-slate-900 h-52 sm:h-56 shrink-0">
+    <div class="bg-[#0f223a] border border-sky-400/25 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="relative bg-slate-950 h-52 sm:h-56 shrink-0">
         <img id="detailImg" src="" alt="" class="w-full h-full object-contain p-2" />
         <button id="closeDetailBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900 text-white flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
-        <span id="detailCatBadge" class="absolute bottom-3 left-3 bg-amber-400 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
+        <span id="detailCatBadge" class="absolute bottom-3 left-3 bg-sky-400 text-slate-950 text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
       </div>
       <div class="p-5 overflow-y-auto">
         <div class="flex items-start justify-between gap-3 mb-2">
@@ -176,9 +215,9 @@
 
   <!-- Yönetici Modal -->
   <div id="adminModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-2 sm:p-4">
-    <div class="bg-[#132236] border border-slate-700 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="bg-[#0b1320] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between border-b border-slate-800 shrink-0">
-        <h3 class="font-bold text-sm sm:text-base"><i class="fa-solid fa-shield-halved text-amber-400 mr-2"></i>Yönetim Paneli</h3>
+    <div class="bg-[#0f223a] border border-sky-400/25 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="bg-[#081526] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between border-b border-slate-800 shrink-0">
+        <h3 class="font-bold text-sm sm:text-base"><i class="fa-solid fa-shield-halved text-sky-400 mr-2"></i>Yönetim Paneli</h3>
         <div class="flex items-center gap-3">
           <button id="adminLogoutBtn" type="button" class="hidden text-xs text-slate-300 hover:text-white">Çıkış</button>
           <button id="adminCloseBtn" type="button" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -186,48 +225,48 @@
       </div>
 
       <div id="adminLoginView" class="p-6 sm:p-10 text-center max-w-sm mx-auto w-full">
-        <div class="w-14 h-14 rounded-2xl bg-amber-400/15 text-amber-300 border border-amber-400/30 flex items-center justify-center mx-auto mb-3 text-2xl">
+        <div class="w-14 h-14 rounded-2xl bg-sky-400/15 text-sky-300 border border-sky-400/30 flex items-center justify-center mx-auto mb-3 text-2xl">
           <i class="fa-solid fa-lock"></i>
         </div>
         <h4 class="font-bold text-lg text-white mb-1">Yönetici Girişi</h4>
         <p class="text-xs text-slate-400 mb-4">Devam etmek için şifreyi girin.</p>
-        <input id="adminPassInput" type="password" placeholder="Şifre" class="w-full px-4 py-2.5 bg-[#0b1320] text-white border border-slate-700 rounded-xl text-center text-sm mb-3" />
+        <input id="adminPassInput" type="password" placeholder="Şifre" class="w-full px-4 py-2.5 bg-[#081526] text-white border border-slate-700 rounded-xl text-center text-sm mb-3" />
         <p id="adminPassError" class="text-xs text-rose-400 mb-2 hidden">Hatalı şifre!</p>
         <button id="adminLoginBtn" type="button" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold py-2.5 rounded-xl text-sm">Giriş Yap</button>
       </div>
 
       <div id="adminPanelView" class="hidden flex-1 overflow-y-auto">
-        <div class="flex border-b border-slate-800 bg-[#0f1b2d] px-3 sm:px-4 gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
-          <button id="tabBtnProducts" type="button" data-tab="products" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-amber-400 text-amber-300 whitespace-nowrap">Ürünler</button>
+        <div class="flex border-b border-slate-800 bg-[#081526] px-3 sm:px-4 gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
+          <button id="tabBtnProducts" type="button" data-tab="products" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-sky-400 text-sky-300 whitespace-nowrap">Ürünler</button>
           <button id="tabBtnBrand" type="button" data-tab="brand" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 whitespace-nowrap">Firma & Logo</button>
           <button id="tabBtnQr" type="button" data-tab="qr" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 whitespace-nowrap">QR & Yedek</button>
         </div>
 
         <div id="adminTabProducts" class="p-4 sm:p-5 space-y-5">
-          <form id="productForm" class="bg-[#0f1b2d] border border-slate-800 rounded-xl p-4 space-y-3">
+          <form id="productForm" class="bg-[#081526] border border-slate-800 rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h4 id="productFormTitle" class="text-sm font-bold text-white">Yeni Ürün Ekle</h4>
               <button id="cancelEditBtn" type="button" class="hidden text-xs text-rose-400 font-semibold">İptal</button>
             </div>
             <input type="hidden" id="editProductId" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <select id="prodCategory" class="px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg">
+              <select id="prodCategory" class="px-3 py-2 text-sm bg-[#0f223a] text-white border border-slate-700 rounded-lg">
                 <option value="pecete">Peçete</option>
                 <option value="deterjan">Deterjan</option>
                 <option value="cop-poseti">Çöp Poşeti</option>
                 <option value="arac-gerec">Araç Gereç</option>
               </select>
-              <input id="prodName" type="text" required placeholder="Ürün Adı" class="px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
-              <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450 TL / Koli)" class="px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="prodName" type="text" required placeholder="Ürün Adı" class="px-3 py-2 text-sm bg-[#0f223a] text-white border border-slate-700 rounded-lg" />
+              <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450 TL / Koli)" class="px-3 py-2 text-sm bg-[#0f223a] text-white border border-slate-700 rounded-lg" />
               <div class="flex gap-2">
-                <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL veya yükle" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+                <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL veya yükle" class="w-full px-3 py-2 text-sm bg-[#0f223a] text-white border border-slate-700 rounded-lg" />
                 <label class="cursor-pointer bg-slate-800 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg flex items-center shrink-0">
                   <i class="fa-solid fa-upload"></i>
                   <input id="prodImgFile" type="file" accept="image/*" class="hidden" />
                 </label>
               </div>
             </div>
-            <textarea id="prodDesc" rows="2" placeholder="Ölçü, adet, kullanım alanı..." class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg"></textarea>
+            <textarea id="prodDesc" rows="2" placeholder="Ölçü, adet, kullanım alanı..." class="w-full px-3 py-2 text-sm bg-[#0f223a] text-white border border-slate-700 rounded-lg"></textarea>
             <div class="flex justify-end">
               <button type="submit" class="bg-amber-400 text-slate-950 text-sm font-bold px-4 py-2 rounded-lg">Kaydet</button>
             </div>
@@ -236,7 +275,7 @@
           <div>
             <div class="flex items-center justify-between mb-2">
               <h4 class="text-sm font-bold text-white">Ürünler (<span id="adminProdCount">0</span>)</h4>
-              <select id="adminFilterCat" class="text-xs px-2.5 py-1.5 border border-slate-700 rounded-lg bg-[#0b1320] text-white">
+              <select id="adminFilterCat" class="text-xs px-2.5 py-1.5 border border-slate-700 rounded-lg bg-[#081526] text-white">
                 <option value="all">Tümü</option>
                 <option value="pecete">Peçete</option>
                 <option value="deterjan">Deterjan</option>
@@ -252,35 +291,35 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">Firma Adı</label>
-              <input id="setCompanyName" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="setCompanyName" type="text" class="w-full px-3 py-2 text-sm bg-[#081526] text-white border border-slate-700 rounded-lg" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">Alt Başlık</label>
-              <input id="setCompanySub" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="setCompanySub" type="text" class="w-full px-3 py-2 text-sm bg-[#081526] text-white border border-slate-700 rounded-lg" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">WhatsApp (905xxxxxxxxx)</label>
-              <input id="setPhone" type="text" placeholder="905xxxxxxxxx" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="setPhone" type="text" placeholder="905xxxxxxxxx" class="w-full px-3 py-2 text-sm bg-[#081526] text-white border border-slate-700 rounded-lg" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">Instagram URL</label>
-              <input id="setInstagram" type="url" placeholder="https://www.instagram.com/sayfa_adi/" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="setInstagram" type="url" placeholder="https://www.instagram.com/sayfa_adi/" class="w-full px-3 py-2 text-sm bg-[#081526] text-white border border-slate-700 rounded-lg" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">Şifre</label>
-              <input id="setAdminPass" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="setAdminPass" type="text" class="w-full px-3 py-2 text-sm bg-[#081526] text-white border border-slate-700 rounded-lg" />
             </div>
             <div class="sm:col-span-2">
               <label class="block text-xs font-semibold text-slate-300 mb-1">Dükkan Adresi</label>
-              <input id="setAddress" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="setAddress" type="text" class="w-full px-3 py-2 text-sm bg-[#081526] text-white border border-slate-700 rounded-lg" />
             </div>
             <div class="sm:col-span-2">
               <label class="block text-xs font-semibold text-slate-300 mb-1">Açıklama</label>
-              <input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-[#081526] text-white border border-slate-700 rounded-lg" />
             </div>
-            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-[#0f1b2d] p-3 rounded-xl border border-slate-800">
-              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-slate-900 border border-amber-400/40 text-amber-300 flex items-center justify-center overflow-hidden">
-                <i class="fa-solid fa-spray-can-sparkles text-2xl"></i>
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-3 bg-[#081526] p-3 rounded-xl border border-slate-800">
+              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-slate-900 border border-sky-400/40 text-sky-300 flex items-center justify-center overflow-hidden">
+                <i class="fa-solid fa-droplet text-2xl"></i>
               </div>
               <label class="cursor-pointer bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg">
                 Logo Yükle
@@ -295,19 +334,19 @@
         </div>
 
         <div id="adminTabQr" class="hidden p-4 sm:p-5 space-y-5">
-          <div class="bg-[#0f1b2d] border border-slate-800 rounded-xl p-4">
+          <div class="bg-[#081526] border border-slate-800 rounded-xl p-4">
             <h4 class="text-sm font-bold text-white mb-2">QR Kod Oluşturucu</h4>
             <div class="flex flex-col sm:flex-row gap-2 mb-3">
-              <input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 text-sm bg-[#0b1320] text-white border border-slate-700 rounded-lg" />
+              <input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 text-sm bg-[#0f223a] text-white border border-slate-700 rounded-lg" />
               <button id="qrGenBtn" type="button" class="bg-amber-400 text-slate-950 text-xs font-bold px-4 py-2 rounded-lg">Oluştur</button>
             </div>
-            <div id="qrResult" class="hidden flex flex-col items-center p-4 bg-[#0b1320] rounded-xl">
+            <div id="qrResult" class="hidden flex flex-col items-center p-4 bg-[#0f223a] rounded-xl">
               <img id="qrImg" src="" alt="QR Kod" class="w-48 h-48" />
             </div>
           </div>
           <div class="flex flex-wrap gap-2 justify-end">
             <button id="exportJsonBtn" type="button" class="bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek İndir</button>
-            <label class="cursor-pointer bg-[#0f1b2d] border border-slate-700 text-slate-200 text-xs font-semibold px-3.5 py-2 rounded-lg">
+            <label class="cursor-pointer bg-[#081526] border border-slate-700 text-slate-200 text-xs font-semibold px-3.5 py-2 rounded-lg">
               Yedek Yükle
               <input id="importJsonFile" type="file" accept=".json" class="hidden" />
             </label>
@@ -317,24 +356,24 @@
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-amber-400 text-slate-950 text-xs font-bold px-4 py-2.5 rounded-full opacity-0 pointer-events-none transition-opacity z-[60]"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-sky-400 text-slate-950 text-xs font-bold px-4 py-2.5 rounded-full opacity-0 pointer-events-none transition-opacity z-[60]"></div>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
       var CACHE_KEY = 'diyar_temizlik_cache_v1';
-      var FALLBACK_IMG = 'https://placehold.co/600x400/0f172a/fbbf24?text=Diyar+Temizlik';
+      var FALLBACK_IMG = 'https://placehold.co/600x400/081526/38bdf8?text=Diyar+Temizlik';
       var CATEGORIES = [
-        { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', color: 'from-sky-400/80 to-blue-600/80', ring: 'ring-sky-300/30' },
-        { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', color: 'from-teal-400/80 to-emerald-600/80', ring: 'ring-teal-300/30' },
-        { id: 'cop-poseti', name: 'Çöp Poşeti', icon: 'fa-trash-can', desc: 'Büro, battal, jumbo ve ağır hizmet çöp torbaları', color: 'from-slate-400/70 to-slate-700/80', ring: 'ring-slate-300/25' },
-        { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', color: 'from-amber-400/85 to-orange-600/80', ring: 'ring-amber-300/30' }
+        { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', color: 'from-sky-400/90 to-blue-600/90', ring: 'ring-sky-300/35' },
+        { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', color: 'from-cyan-400/90 to-teal-600/90', ring: 'ring-cyan-300/35' },
+        { id: 'cop-poseti', name: 'Çöp Poşeti', icon: 'fa-trash-can', desc: 'Büro, battal, jumbo ve ağır hizmet çöp torbaları', color: 'from-slate-400/80 to-blue-900/90', ring: 'ring-slate-300/30' },
+        { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', color: 'from-amber-400/90 to-sky-600/90', ring: 'ring-amber-300/35' }
       ];
       var DEFAULT_DATA = {
         settings: {
           companyName: 'Diyar Temizlik',
-          companySub: 'Endüstriyel Temizlik Ürünleri',
-          heroDesc: 'Kategorilerden birini seçerek güncel ürünlerimizi ve fiyatlarımızı inceleyebilirsiniz.',
+          companySub: 'Daha Temiz • Daha Sağlıklı • Daha Güvenli',
+          heroDesc: 'Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.',
           phone: '', instagram: '', address: '', logo: '', adminPass: '1234'
         },
         products: [
@@ -460,6 +499,14 @@
         $('heroDesc').textContent = s.heroDesc;
         $('footerCompanyName').textContent = s.companyName;
 
+        var banner = $('heroBannerImg');
+        if (banner) {
+          banner.onerror = function () {
+            if (s.logo) { this.src = s.logo; this.className = 'w-full h-full object-contain p-8 opacity-40'; }
+            else { this.style.display = 'none'; }
+          };
+        }
+
         var addr = (s.address || '').trim();
         $('footerAddressWrap').classList.toggle('hidden', !addr);
         $('footerAddressWrap').classList.toggle('flex', !!addr);
@@ -467,7 +514,7 @@
 
         var logoH = s.logo
           ? '<img src="' + s.logo + '" alt="' + s.companyName + '" class="w-full h-full object-contain p-1.5" />'
-          : '<i class="fa-solid fa-spray-can-sparkles text-2xl sm:text-4xl text-amber-300"></i>';
+          : '<i class="fa-solid fa-droplet text-xl sm:text-2xl"></i>';
         $('headerLogoWrap').innerHTML = logoH; $('heroLogoWrap').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
 
         var igUrl = normalizeInstagramUrl(s.instagram);
@@ -489,9 +536,9 @@
           return '<button type="button" data-cat="' + cat.id + '" class="cat-card glass-cat w-full text-left rounded-2xl p-4 sm:p-6 transition-all duration-200 flex items-center justify-between gap-3 sm:gap-4 group">' +
             '<div class="flex items-center gap-3 sm:gap-4 min-w-0">' +
               '<div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br ' + cat.color + ' backdrop-blur-sm ring-1 ' + cat.ring + ' text-white flex items-center justify-center text-xl sm:text-2xl shrink-0 shadow-inner"><i class="fa-solid ' + cat.icon + '"></i></div>' +
-              '<div class="min-w-0"><h4 class="text-base sm:text-xl font-extrabold text-white group-hover:text-amber-300 transition-colors truncate">' + cat.name + '</h4><p class="text-xs sm:text-sm text-slate-300/80 truncate">' + cat.desc + '</p></div>' +
+              '<div class="min-w-0"><h4 class="text-base sm:text-xl font-extrabold text-white group-hover:text-sky-300 transition-colors truncate">' + cat.name + '</h4><p class="text-xs sm:text-sm text-slate-300/80 truncate">' + cat.desc + '</p></div>' +
             '</div>' +
-            '<div class="flex items-center gap-2 sm:gap-3 shrink-0"><span class="text-[11px] sm:text-xs font-bold text-amber-300 bg-amber-400/10 backdrop-blur-sm border border-amber-400/30 px-2.5 sm:px-3 py-1 rounded-full">' + cnt + ' Ürün</span><i class="fa-solid fa-chevron-right text-slate-300/70 group-hover:text-amber-300 group-hover:translate-x-0.5 transition-all"></i></div>' +
+            '<div class="flex items-center gap-2 sm:gap-3 shrink-0"><span class="text-[11px] sm:text-xs font-bold text-sky-200 bg-sky-400/15 backdrop-blur-sm border border-sky-400/30 px-2.5 sm:px-3 py-1 rounded-full">' + cnt + ' Ürün</span><i class="fa-solid fa-chevron-right text-slate-300/70 group-hover:text-sky-300 group-hover:translate-x-0.5 transition-all"></i></div>' +
           '</button>';
         }).join('');
         grid.querySelectorAll('.cat-card').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
@@ -502,7 +549,7 @@
         activeCategory = id; $('searchInput').value = ''; $('homeView').classList.add('hidden'); $('categoryView').classList.remove('hidden');
         var tabs = $('quickCatTabs');
         tabs.innerHTML = CATEGORIES.map(function (c) {
-          return '<button type="button" data-cat="' + c.id + '" class="quick-tab px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ' + (c.id === id ? 'bg-amber-400 text-slate-950 border-amber-400 font-bold' : 'glass-cat text-slate-200') + '">' + c.name + '</button>';
+          return '<button type="button" data-cat="' + c.id + '" class="quick-tab px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ' + (c.id === id ? 'bg-sky-400 text-slate-950 border-sky-400 font-bold' : 'glass-cat text-slate-200') + '">' + c.name + '</button>';
         }).join('');
         tabs.querySelectorAll('.quick-tab').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
         renderCategoryProducts();
@@ -560,7 +607,7 @@
         ['products', 'brand', 'qr'].forEach(function (t) {
           $('adminTab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
           var b = $('tabBtn' + t[0].toUpperCase() + t.slice(1));
-          b.className = 'admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 ' + (t === tab ? 'border-amber-400 text-amber-300' : 'border-transparent text-slate-400');
+          b.className = 'admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 ' + (t === tab ? 'border-sky-400 text-sky-300' : 'border-transparent text-slate-400');
         });
       }
       function resetProductForm() { $('productForm').reset(); $('editProductId').value = ''; $('productFormTitle').textContent = 'Yeni Ürün Ekle'; $('cancelEditBtn').classList.add('hidden'); }
@@ -570,7 +617,7 @@
         $('adminProdCount').textContent = list.length;
         var wrap = $('adminProductList');
         wrap.innerHTML = list.map(function (p) {
-          return '<div class="flex items-center justify-between gap-2 bg-[#0f1b2d] border border-slate-800 rounded-xl p-2.5">' +
+          return '<div class="flex items-center justify-between gap-2 bg-[#081526] border border-slate-800 rounded-xl p-2.5">' +
             '<div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-11 h-11 rounded-lg object-cover bg-slate-900 shrink-0" /><div class="min-w-0"><p class="text-sm font-bold text-white truncate">' + p.name + '</p><p class="text-xs text-amber-300">' + p.price + '</p></div></div>' +
             '<div class="flex gap-1 shrink-0"><button type="button" data-edit="' + p.id + '" class="edit-btn px-2.5 py-1 text-xs bg-slate-800 text-slate-200 rounded-lg">Düzenle</button><button type="button" data-del="' + p.id + '" class="del-btn px-2.5 py-1 text-xs bg-rose-500/15 text-rose-300 rounded-lg">Sil</button></div></div>';
         }).join('');
@@ -592,6 +639,7 @@
 
       $('brandHomeBtn').addEventListener('click', goHome);
       $('backHomeBtn').addEventListener('click', goHome);
+      $('exploreCatsBtn').addEventListener('click', function () { $('categoriesSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       $('manualSyncBtn').addEventListener('click', function () { pull(false, true); });
       $('searchInput').addEventListener('input', renderCategoryProducts);
       $('closeDetailBtn').addEventListener('click', closeProductDetail);

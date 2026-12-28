@@ -39,9 +39,11 @@
       --bg-photo: none;
       --bg-veil-rgb: 243, 247, 250;
       --bg-veil-alpha: 0.45;
-      --nav-logo-size: 52px;
+      --nav-logo-w: 64px;
+      --nav-logo-h: 52px;
       --nav-logo-radius: 14px;
-      --banner-height: 88px;
+      --banner-height: 96px;
+      --banner-logo-scale: 1;
       background-color: var(--surface-bg);
       color: var(--text-main);
     }
@@ -100,9 +102,13 @@
     .below-header-shell > * { position: relative; z-index: 1; }
 
     #topLogoBox {
-      width: var(--nav-logo-size);
-      height: var(--nav-logo-size);
+      width: var(--nav-logo-w);
+      height: var(--nav-logo-h);
       border-radius: var(--nav-logo-radius);
+    }
+    #topBannerImg {
+      transform: scale(var(--banner-logo-scale));
+      transform-origin: center;
     }
 
     .surface-card {
@@ -151,7 +157,7 @@
   <div class="below-header-shell flex-1 flex flex-col">
     <div id="topBannerWrap" class="hidden border-b shrink-0" style="background: var(--card-bg); border-color: var(--card-border);">
       <div id="topBannerBtn" class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-center cursor-pointer overflow-hidden" style="height: var(--banner-height);">
-        <img id="topBannerImg" src="" alt="Diyar Temizlik" class="max-h-full w-auto max-w-full object-contain transition-all" />
+        <img id="topBannerImg" src="" alt="Diyar Temizlik" class="max-h-full w-auto max-w-full object-contain transition-transform" />
       </div>
     </div>
 
@@ -354,7 +360,7 @@
               <input id="prodBrand" type="text" list="brandSuggestions" placeholder="Marka (Örn: Selpak, Domestos)" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
               <datalist id="brandSuggestions"></datalist>
               <input id="prodName" type="text" required placeholder="Ürün Adı" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
-              <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450 TL / Koli)" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
+              <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450 veya 450 / Koli)" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
               <div class="flex gap-2">
                 <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL veya kırp" class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
                 <label class="cursor-pointer bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3 py-2 rounded-lg flex items-center shrink-0"><i class="fa-solid fa-crop-simple"></i><input id="prodImgFile" type="file" accept="image/*" class="hidden" /></label>
@@ -366,8 +372,9 @@
           </form>
 
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
               <h4 class="text-sm font-bold text-slate-900">Ürünler (<span id="adminProdCount">0</span>)</h4>
+              <button id="toggleAllPricesBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border transition"></button>
               <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg"><input id="bulkVatCheckbox" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" /><span class="text-xs font-bold text-teal-800">Toplu artı KDV</span></label>
             </div>
             <select id="adminFilterCat" class="text-xs px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800"></select>
@@ -380,7 +387,7 @@
           <form id="newCatForm" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <h4 class="text-sm font-bold text-slate-900">Yeni Ana Kategori Ekle</h4>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <input id="newCatName" type="text" required placeholder="Kategori Adı (Örn: Kağıt Ürünleri)" class="px-3 py-2 text-sm bg-white border rounded-lg" />
+              <input id="newCatName" type="text" required placeholder="Kategori Adı" class="px-3 py-2 text-sm bg-white border rounded-lg" />
               <input id="newCatDesc" type="text" placeholder="Kısa açıklama" class="px-3 py-2 text-sm bg-white border rounded-lg" />
               <select id="newCatIcon" class="px-3 py-2 text-sm bg-white border rounded-lg">
                 <option value="fa-box-open">Kutu / Genel</option>
@@ -394,11 +401,11 @@
           </form>
 
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-            <h4 class="text-sm font-bold text-slate-900">Kategoriye Alt Kategori Aç</h4>
+            <h4 class="text-sm font-bold text-slate-900">Sadece Seçilen Ana Kategoriye Alt Kategori Aç</h4>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <select id="subCatParentSelect" class="px-3 py-2 text-sm bg-white border rounded-lg"></select>
-              <input id="newSubCatName" type="text" placeholder="Alt Kategori Adı (Örn: 2 Katlı, 5L Bidon)" class="px-3 py-2 text-sm bg-white border rounded-lg" />
-              <button id="addSubCatBtn" type="button" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2 rounded-lg">Alt Kategori Ekle</button>
+              <input id="newSubCatName" type="text" placeholder="Alt Kategori Adı (Örn: 2 Katlı)" class="px-3 py-2 text-sm bg-white border rounded-lg" />
+              <button id="addSubCatBtn" type="button" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2 rounded-lg">Seçili Kategoriye Ekle</button>
             </div>
           </div>
 
@@ -418,10 +425,10 @@
             <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Açıklama</label><input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg" /></div>
           </div>
 
-          <!-- Menü Logosu Kontrolleri -->
+          <!-- Menü Logosu En / Boy Kontrolleri -->
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-bold text-slate-900">Ana Menü Logosu Ayarları</h4>
+              <h4 class="text-sm font-bold text-slate-900">Ana Menü Logosu (En & Boy)</h4>
               <label class="inline-flex items-center gap-2 text-xs font-bold"><input id="setNavLogoVisible" type="checkbox" class="accent-sky-700" />Logoyu Göster</label>
             </div>
             <div class="flex flex-wrap items-center gap-3">
@@ -429,17 +436,21 @@
               <label class="cursor-pointer bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-semibold px-3.5 py-2 rounded-lg">Logo Kırp & Yükle<input id="logoFileInput" type="file" accept="image/*" class="hidden" /></label>
               <button id="clearLogoBtn" type="button" class="text-xs text-rose-600 font-semibold">Logoyu Kaldır</button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
               <div>
-                <div class="flex justify-between font-bold mb-1"><span>Boyut</span><span id="navLogoSizeVal">52px</span></div>
-                <input id="setNavLogoSize" type="range" min="32" max="110" step="2" value="52" class="w-full accent-sky-700" />
+                <div class="flex justify-between font-bold mb-1"><span>En (Genişlik)</span><span id="navLogoWVal">64px</span></div>
+                <input id="setNavLogoW" type="range" min="32" max="180" step="2" value="64" class="w-full accent-sky-700" />
               </div>
               <div>
-                <div class="flex justify-between font-bold mb-1"><span>Köşe Yuvarlaklığı</span><span id="navLogoRadiusVal">14px</span></div>
-                <input id="setNavLogoRadius" type="range" min="0" max="55" step="2" value="14" class="w-full accent-sky-700" />
+                <div class="flex justify-between font-bold mb-1"><span>Boy (Yükseklik)</span><span id="navLogoHVal">52px</span></div>
+                <input id="setNavLogoH" type="range" min="32" max="130" step="2" value="52" class="w-full accent-sky-700" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold mb-1"><span>Köşe</span><span id="navLogoRadiusVal">14px</span></div>
+                <input id="setNavLogoRadius" type="range" min="0" max="60" step="2" value="14" class="w-full accent-sky-700" />
               </div>
               <div class="flex items-end">
-                <label class="inline-flex items-center gap-2 font-bold"><input id="setNavTextVisible" type="checkbox" class="accent-sky-700" />Firma Yazısını Göster</label>
+                <label class="inline-flex items-center gap-2 font-bold"><input id="setNavTextVisible" type="checkbox" class="accent-sky-700" />Yazıyı Göster</label>
               </div>
             </div>
           </div>
@@ -447,13 +458,17 @@
           <!-- Üst Banner Kontrolleri -->
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-bold text-slate-900">Üst Banner Ayarları</h4>
+              <h4 class="text-sm font-bold text-slate-900">Üst Banner & Logo Büyütme</h4>
               <label class="inline-flex items-center gap-2 text-xs font-bold"><input id="setBannerVisible" type="checkbox" class="accent-sky-700" />Banner'ı Göster</label>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
               <div>
-                <div class="flex justify-between font-bold mb-1"><span>Yükseklik</span><span id="bannerHeightVal">88px</span></div>
-                <input id="setBannerHeight" type="range" min="48" max="220" step="4" value="88" class="w-full accent-sky-700" />
+                <div class="flex justify-between font-bold mb-1"><span>Kutu Yüksekliği</span><span id="bannerHeightVal">96px</span></div>
+                <input id="setBannerHeight" type="range" min="52" max="240" step="4" value="96" class="w-full accent-sky-700" />
+              </div>
+              <div>
+                <div class="flex justify-between font-bold mb-1"><span>Logo Büyütme</span><span id="bannerScaleVal">100%</span></div>
+                <input id="setBannerScale" type="range" min="50" max="220" step="5" value="100" class="w-full accent-sky-700" />
               </div>
               <div>
                 <label class="block font-bold mb-1">Hizalama</label>
@@ -536,16 +551,17 @@
           heroDesc: 'Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.',
           phone: '', instagram: '', address: '', locationUrl: '', logo: '', adminPass: '1234',
           theme: 'kurumsal-buz', backgroundImage: '', bgOverlayOpacity: 45,
-          navLogoVisible: true, navTextVisible: true, navLogoSize: 52, navLogoRadius: 14,
-          bannerVisible: true, bannerHeight: 88, bannerAlign: 'center', bannerFit: 'contain',
+          showPrices: true,
+          navLogoVisible: true, navTextVisible: true, navLogoW: 64, navLogoH: 52, navLogoRadius: 14,
+          bannerVisible: true, bannerHeight: 96, bannerScale: 100, bannerAlign: 'center', bannerFit: 'contain',
           categoryImages: {}, subcategories: {}
         },
         categories: DEFAULT_CATEGORIES.slice(),
         products: [
-          { id: 'p1', category: 'pecete', subcategory: '', brand: 'Genel', name: 'Z Katlı Dispenser Havlu', price: '420 TL', vatEnabled: false, img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
-          { id: 'p2', category: 'deterjan', subcategory: '', brand: 'Genel', name: 'Yüzey Temizleyici 20 L', price: '650 TL', vatEnabled: false, img: FALLBACK_IMG, desc: 'Endüstriyel kullanım.' },
-          { id: 'p3', category: 'cop-poseti', subcategory: '', brand: 'Genel', name: 'Jumbo Çöp Poşeti', price: '95 TL', vatEnabled: false, img: FALLBACK_IMG, desc: '80x110 cm dayanıklı.' },
-          { id: 'p4', category: 'arac-gerec', subcategory: '', brand: 'Genel', name: 'Mikrofiber Mop Seti', price: '310 TL', vatEnabled: false, img: FALLBACK_IMG, desc: '40 cm profesyonel mop.' }
+          { id: 'p1', category: 'pecete', subcategory: '', brand: 'Genel', name: 'Z Katlı Dispenser Havlu', price: '420 ₺', vatEnabled: false, img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
+          { id: 'p2', category: 'deterjan', subcategory: '', brand: 'Genel', name: 'Yüzey Temizleyici 20 L', price: '650 ₺', vatEnabled: false, img: FALLBACK_IMG, desc: 'Endüstriyel kullanım.' },
+          { id: 'p3', category: 'cop-poseti', subcategory: '', brand: 'Genel', name: 'Jumbo Çöp Poşeti', price: '95 ₺', vatEnabled: false, img: FALLBACK_IMG, desc: '80x110 cm dayanıklı.' },
+          { id: 'p4', category: 'arac-gerec', subcategory: '', brand: 'Genel', name: 'Mikrofiber Mop Seti', price: '310 ₺', vatEnabled: false, img: FALLBACK_IMG, desc: '40 cm profesyonel mop.' }
         ]
       };
 
@@ -560,14 +576,23 @@
         el.textContent = msg; el.classList.remove('opacity-0'); el.classList.add('opacity-100');
         clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
       }
+      function formatPriceText(raw) {
+        var val = String(raw || '').trim();
+        if (!val) return '';
+        if (/₺|tl\b/i.test(val)) return val;
+        if (/^\d+([.,]\d+)?$/.test(val)) return val + ' ₺';
+        return val.replace(/^(\d+([.,]\d+)?)/, '$1 ₺');
+      }
       function sortAZ(list) {
         return list.slice().sort(function (a, b) {
           return String(a.name || '').localeCompare(String(b.name || ''), 'tr', { sensitivity: 'base' });
         });
       }
       function renderPriceHtml(p, compact) {
+        if (state.settings.showPrices === false) return '<span class="text-xs font-semibold theme-muted">Fiyat için sorunuz</span>';
+        var txt = formatPriceText(p.price);
         var vatBadge = p.vatEnabled ? ' <span class="' + (compact ? 'text-[10px]' : 'text-xs') + ' font-bold text-teal-800 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded align-middle">artı KDV</span>' : '';
-        return '<span>' + (p.price || '') + '</span>' + vatBadge;
+        return '<span>' + txt + '</span>' + vatBadge;
       }
       function normalizeInstagramUrl(val) {
         var raw = (val || '').trim(); if (!raw) return '';
@@ -651,21 +676,25 @@
         $('heroTitle').textContent = s.companyName + ' Ürün Kataloğu'; $('heroDesc').textContent = s.heroDesc;
         $('footerCompanyName').textContent = s.companyName;
 
-        // Menü logosu ayarları
-        var logoSize = Math.max(32, Math.min(110, parseInt(s.navLogoSize, 10) || 52));
-        var logoRadius = Math.max(0, Math.min(55, parseInt(s.navLogoRadius, 10) || 14));
-        document.body.style.setProperty('--nav-logo-size', logoSize + 'px');
+        // Menü logosu en & boy ayarları
+        var logoW = Math.max(32, Math.min(180, parseInt(s.navLogoW, 10) || 64));
+        var logoH = Math.max(32, Math.min(130, parseInt(s.navLogoH, 10) || 52));
+        var logoRadius = Math.max(0, Math.min(60, parseInt(s.navLogoRadius, 10) || 14));
+        document.body.style.setProperty('--nav-logo-w', logoW + 'px');
+        document.body.style.setProperty('--nav-logo-h', logoH + 'px');
         document.body.style.setProperty('--nav-logo-radius', logoRadius + 'px');
         $('topLogoBox').classList.toggle('hidden', s.navLogoVisible === false);
         $('topBrandTextWrap').classList.toggle('hidden', s.navTextVisible === false);
 
         var logoSrc = (s.logo || '').trim();
-        var logoH = logoSrc ? '<img src="' + logoSrc + '" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
-        $('topLogoBox').innerHTML = logoH; $('previewLogoWrap').innerHTML = logoH;
+        var logoHtml = logoSrc ? '<img src="' + logoSrc + '" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
+        $('topLogoBox').innerHTML = logoHtml; $('previewLogoWrap').innerHTML = logoHtml;
 
-        // Üst banner ayarları
-        var bHeight = Math.max(48, Math.min(220, parseInt(s.bannerHeight, 10) || 88));
+        // Üst banner ayarları + logo büyütme
+        var bHeight = Math.max(52, Math.min(240, parseInt(s.bannerHeight, 10) || 96));
+        var bScale = Math.max(50, Math.min(220, parseInt(s.bannerScale, 10) || 100));
         document.body.style.setProperty('--banner-height', bHeight + 'px');
+        document.body.style.setProperty('--banner-logo-scale', (bScale / 100).toFixed(2));
         var bBtn = $('topBannerBtn');
         bBtn.classList.remove('justify-start', 'justify-center', 'justify-end');
         bBtn.classList.add(s.bannerAlign === 'left' ? 'justify-start' : (s.bannerAlign === 'right' ? 'justify-end' : 'justify-center'));
@@ -687,6 +716,13 @@
         $('belowInstagramBtn').classList.toggle('hidden', !igUrl); $('belowInstagramBtn').classList.toggle('inline-flex', !!igUrl); $('belowInstagramBtn').href = igUrl || '#';
         var clean = (s.phone || '').replace(/\D/g, '');
         $('belowPhoneBtn').classList.toggle('hidden', !clean); $('belowPhoneBtn').classList.toggle('inline-flex', !!clean); $('belowPhoneBtn').href = clean ? 'https://wa.me/' + clean : '#';
+      }
+
+      function renderPriceToggleBtn() {
+        var btn = $('toggleAllPricesBtn'); if (!btn) return;
+        var visible = state.settings.showPrices !== false;
+        btn.textContent = visible ? 'Fiyatları Gizle' : 'Fiyatları Göster';
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ' + (visible ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100');
       }
 
       function renderCategories() {
@@ -824,9 +860,10 @@
         var f = $('adminFilterCat').value || 'all';
         var list = sortAZ(f === 'all' ? state.products : state.products.filter(function (p) { return p.category === f; }));
         $('adminProdCount').textContent = list.length;
+        renderPriceToggleBtn();
         $('adminProductList').innerHTML = list.map(function (p) {
           var meta = [p.brand, p.subcategory].filter(Boolean).join(' • ');
-          return '<div class="flex items-center justify-between gap-2 bg-white border rounded-xl p-2.5"><div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" class="w-11 h-11 rounded-lg object-cover shrink-0" /><div class="min-w-0"><p class="text-sm font-bold truncate">' + p.name + '</p><p class="text-xs text-sky-800">' + renderPriceHtml(p, true) + (meta ? ' <span class="text-slate-500">• ' + meta + '</span>' : '') + '</p></div></div><div class="flex gap-1 shrink-0"><button data-vat="' + p.id + '" class="vat-btn px-2 py-1 text-xs font-bold rounded bg-amber-50 text-amber-800 border border-amber-200">' + (p.vatEnabled ? 'KDV Sil' : '+KDV') + '</button><button data-edit="' + p.id + '" class="edit-btn px-2 py-1 text-xs font-semibold rounded bg-slate-100">Düzenle</button><button data-del="' + p.id + '" class="del-btn px-2 py-1 text-xs font-semibold rounded bg-rose-50 text-rose-700">Sil</button></div></div>';
+          return '<div class="flex items-center justify-between gap-2 bg-white border rounded-xl p-2.5"><div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" class="w-11 h-11 rounded-lg object-cover shrink-0" /><div class="min-w-0"><p class="text-sm font-bold truncate">' + p.name + '</p><p class="text-xs text-sky-800">' + formatPriceText(p.price) + (p.vatEnabled ? ' <span class="text-teal-700 font-bold">+KDV</span>' : '') + (meta ? ' <span class="text-slate-500">• ' + meta + '</span>' : '') + '</p></div></div><div class="flex gap-1 shrink-0"><button data-vat="' + p.id + '" class="vat-btn px-2 py-1 text-xs font-bold rounded bg-amber-50 text-amber-800 border border-amber-200">' + (p.vatEnabled ? 'KDV Sil' : '+KDV') + '</button><button data-edit="' + p.id + '" class="edit-btn px-2 py-1 text-xs font-semibold rounded bg-slate-100">Düzenle</button><button data-del="' + p.id + '" class="del-btn px-2 py-1 text-xs font-semibold rounded bg-rose-50 text-rose-700">Sil</button></div></div>';
         }).join('');
         document.querySelectorAll('.vat-btn').forEach(function (b) { b.addEventListener('click', function () { var p = state.products.find(function (x) { return x.id === b.getAttribute('data-vat'); }); if (p) { p.vatEnabled = !p.vatEnabled; renderAdminProducts(); persist('KDV güncellendi'); } }); });
         document.querySelectorAll('.edit-btn').forEach(function (b) {
@@ -864,9 +901,12 @@
         $('setInstagram').value = s.instagram || ''; $('setAddress').value = s.address || ''; $('setLocationUrl').value = s.locationUrl || '';
         $('setHeroDesc').value = s.heroDesc || ''; $('setAdminPass').value = s.adminPass || '1234';
         $('setNavLogoVisible').checked = s.navLogoVisible !== false; $('setNavTextVisible').checked = s.navTextVisible !== false;
-        $('setNavLogoSize').value = s.navLogoSize || 52; $('navLogoSizeVal').textContent = (s.navLogoSize || 52) + 'px';
+        $('setNavLogoW').value = s.navLogoW || 64; $('navLogoWVal').textContent = (s.navLogoW || 64) + 'px';
+        $('setNavLogoH').value = s.navLogoH || 52; $('navLogoHVal').textContent = (s.navLogoH || 52) + 'px';
         $('setNavLogoRadius').value = s.navLogoRadius || 14; $('navLogoRadiusVal').textContent = (s.navLogoRadius || 14) + 'px';
-        $('setBannerVisible').checked = s.bannerVisible !== false; $('setBannerHeight').value = s.bannerHeight || 88; $('bannerHeightVal').textContent = (s.bannerHeight || 88) + 'px';
+        $('setBannerVisible').checked = s.bannerVisible !== false;
+        $('setBannerHeight').value = s.bannerHeight || 96; $('bannerHeightVal').textContent = (s.bannerHeight || 96) + 'px';
+        $('setBannerScale').value = s.bannerScale || 100; $('bannerScaleVal').textContent = (s.bannerScale || 100) + '%';
         $('setBannerAlign').value = s.bannerAlign || 'center'; $('setBannerFit').value = s.bannerFit || 'contain';
         $('qrUrlInput').value = window.location.href;
         populateCategorySelects(); renderAdminProducts(); renderAdminCategoryTree(); renderCategoryImagesEditor(); renderThemePicker(); renderThemeAndBg();
@@ -888,14 +928,14 @@
       function openCropModal(file, mode, targetCat) {
         var r = new FileReader(); r.onload = function (ev) { var img = new Image(); img.onload = function () {
           cropState.mode = mode; cropState.targetCat = targetCat || ''; cropState.img = img;
-          cropState.ratio = mode === 'logo' ? 1 : (mode === 'bg' ? 1.777 : 1.333);
+          cropState.ratio = mode === 'logo' ? 1.25 : (mode === 'bg' ? 1.777 : 1.333);
           cropState.zoom = 1; cropState.panX = 0; cropState.panY = 0; cropState.rotation = 0; cropState.flipX = 1; cropState.brightness = 100; cropState.contrast = 100;
           $('cropModal').classList.remove('hidden'); $('cropModal').classList.add('flex'); renderCropCanvas(false);
         }; img.src = ev.target.result; }; r.readAsDataURL(file);
       }
       function renderCropCanvas(forExport) {
         var img = cropState.img; if (!img) return;
-        var ratio = cropState.ratio || 1.333, w = 420, h = Math.round(w / ratio);
+        var ratio = cropState.ratio || 1.333, w = 420;
         var outW = forExport ? (cropState.mode === 'logo' ? 512 : (cropState.mode === 'bg' ? 1280 : 960)) : w;
         var outH = Math.round(outW / ratio), sf = forExport ? (outW / w) : 1;
         var c = forExport ? document.createElement('canvas') : $('cropCanvas'); c.width = outW; c.height = outH;
@@ -929,6 +969,13 @@
       $('prodCategory').addEventListener('change', function () { populateSubcatSelect(); });
       $('adminFilterCat').addEventListener('change', renderAdminProducts);
 
+      $('toggleAllPricesBtn').addEventListener('click', function () {
+        state.settings.showPrices = state.settings.showPrices === false ? true : false;
+        renderPriceToggleBtn();
+        if (activeCategory) renderCategoryProducts();
+        persist(state.settings.showPrices ? 'Tüm fiyatlar görünür yapıldı' : 'Tüm fiyatlar gizlendi');
+      });
+
       $('newCatForm').addEventListener('submit', function (e) {
         e.preventDefault();
         var name = $('newCatName').value.trim(); if (!name) return;
@@ -941,14 +988,14 @@
         state.settings.subcategories = state.settings.subcategories || {};
         state.settings.subcategories[cid] = state.settings.subcategories[cid] || [];
         if (state.settings.subcategories[cid].indexOf(sub) === -1) state.settings.subcategories[cid].push(sub);
-        $('newSubCatName').value = ''; renderAll(); renderAdminCategoryTree(); persist('Alt kategori eklendi');
+        $('newSubCatName').value = ''; renderAll(); renderAdminCategoryTree(); populateSubcatSelect(); persist('Seçili kategoriye alt kategori eklendi');
       });
 
       $('productForm').addEventListener('submit', function (e) {
         e.preventDefault(); var id = $('editProductId').value;
         var item = {
           id: id || 'p_' + Date.now(), category: $('prodCategory').value, subcategory: $('prodSubcategory').value,
-          brand: $('prodBrand').value.trim(), name: $('prodName').value.trim(), price: $('prodPrice').value.trim(),
+          brand: $('prodBrand').value.trim(), name: $('prodName').value.trim(), price: formatPriceText($('prodPrice').value.trim()),
           vatEnabled: $('prodVatEnabled').checked, img: $('prodImgUrl').value.trim() || FALLBACK_IMG, desc: $('prodDesc').value.trim()
         };
         if (id) { var i = state.products.findIndex(function (x) { return x.id === id; }); if (i > -1) state.products[i] = item; } else state.products.unshift(item);
@@ -962,9 +1009,11 @@
         renderAdminProducts(); persist('Toplu KDV güncellendi');
       });
 
-      $('setNavLogoSize').addEventListener('input', function (e) { state.settings.navLogoSize = +e.target.value; $('navLogoSizeVal').textContent = e.target.value + 'px'; renderBrand(); });
+      $('setNavLogoW').addEventListener('input', function (e) { state.settings.navLogoW = +e.target.value; $('navLogoWVal').textContent = e.target.value + 'px'; renderBrand(); });
+      $('setNavLogoH').addEventListener('input', function (e) { state.settings.navLogoH = +e.target.value; $('navLogoHVal').textContent = e.target.value + 'px'; renderBrand(); });
       $('setNavLogoRadius').addEventListener('input', function (e) { state.settings.navLogoRadius = +e.target.value; $('navLogoRadiusVal').textContent = e.target.value + 'px'; renderBrand(); });
       $('setBannerHeight').addEventListener('input', function (e) { state.settings.bannerHeight = +e.target.value; $('bannerHeightVal').textContent = e.target.value + 'px'; renderBrand(); });
+      $('setBannerScale').addEventListener('input', function (e) { state.settings.bannerScale = +e.target.value; $('bannerScaleVal').textContent = e.target.value + '%'; renderBrand(); });
       $('setBannerAlign').addEventListener('change', function (e) { state.settings.bannerAlign = e.target.value; renderBrand(); });
       $('setBannerFit').addEventListener('change', function (e) { state.settings.bannerFit = e.target.value; renderBrand(); });
       $('setNavLogoVisible').addEventListener('change', function (e) { state.settings.navLogoVisible = e.target.checked; renderBrand(); });
@@ -977,8 +1026,8 @@
         s.phone = $('setPhone').value.trim(); s.instagram = normalizeInstagramUrl($('setInstagram').value);
         s.address = $('setAddress').value.trim(); s.locationUrl = $('setLocationUrl').value.trim(); s.heroDesc = $('setHeroDesc').value.trim();
         s.navLogoVisible = $('setNavLogoVisible').checked; s.navTextVisible = $('setNavTextVisible').checked;
-        s.navLogoSize = +$('setNavLogoSize').value; s.navLogoRadius = +$('setNavLogoRadius').value;
-        s.bannerVisible = $('setBannerVisible').checked; s.bannerHeight = +$('setBannerHeight').value;
+        s.navLogoW = +$('setNavLogoW').value; s.navLogoH = +$('setNavLogoH').value; s.navLogoRadius = +$('setNavLogoRadius').value;
+        s.bannerVisible = $('setBannerVisible').checked; s.bannerHeight = +$('setBannerHeight').value; s.bannerScale = +$('setBannerScale').value;
         s.bannerAlign = $('setBannerAlign').value; s.bannerFit = $('setBannerFit').value;
         document.querySelectorAll('[data-cat-url]').forEach(function (inp) { s.categoryImages[inp.getAttribute('data-cat-url')] = inp.value.trim(); });
         if ($('setAdminPass').value.trim()) s.adminPass = $('setAdminPass').value.trim();

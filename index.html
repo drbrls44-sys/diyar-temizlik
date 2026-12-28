@@ -9,6 +9,25 @@
   <meta property="og:description" content="Peçete, deterjan, çöp poşeti ve temizlik araç gereçleri kataloğu." />
   <meta property="og:url" content="https://drbrls44-sys.github.io/diyar-temizlik/" />
   <meta name="theme-color" content="#0369a1" />
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('diyar_temizlik_cache_v1');
+        if (!raw) return;
+        var d = JSON.parse(raw);
+        var s = d && d.settings;
+        if (!s) return;
+        var root = document.documentElement;
+        if (s.colorTheme) root.setAttribute('data-pre-color', s.colorTheme);
+        if (s.layoutTheme) root.setAttribute('data-pre-layout', s.layoutTheme);
+        if (typeof s.bgOverlayOpacity !== 'undefined') {
+          var op = Math.max(0, Math.min(95, parseInt(s.bgOverlayOpacity, 10) || 0));
+          root.style.setProperty('--pre-veil-alpha', (op / 100).toFixed(2));
+        }
+        if (s.companyName) root.setAttribute('data-pre-title', s.companyName + ' | Dijital Katalog');
+      } catch (_) {}
+    })();
+  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -22,7 +41,8 @@
       --accent-solid: #0369a1; --brand-grad: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0f766e 100%);
       --header-bg: rgba(255, 255, 255, 0.96); --header-border: rgba(226, 232, 240, 0.92);
       --pill-bg: #f1f5f9; --pill-text: #334155; --active-pill-bg: #0f172a; --active-pill-text: #ffffff;
-      --footer-bg: #0f172a; --footer-border: #1e293b; --bg-photo: none; --bg-veil-rgb: 243, 247, 250; --bg-veil-alpha: 0.45;
+      --footer-bg: #0f172a; --footer-border: #1e293b; --bg-photo: none; --bg-veil-rgb: 243, 247, 250;
+      --bg-veil-alpha: var(--pre-veil-alpha, 0.45);
       --header-min-h: 68px; --nav-logo-w: 64px; --nav-logo-h: 52px; --nav-logo-radius: 14px; --banner-height: 96px; --banner-logo-scale: 1;
       background-color: var(--surface-bg); color: var(--text-main);
     }
@@ -30,15 +50,15 @@
     button, input, select, textarea { font-family: inherit; }
     button { border: 0; background: transparent; cursor: pointer; color: inherit; }
 
-    body[data-color="hijyen-mint"] { --surface-bg: #eefaf6; --text-main: #062822; --text-muted: #476861; --card-border: #ccebe1; --accent-solid: #047857; --brand-grad: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0e7490 100%); --pill-bg: #dcfce7; --pill-text: #065f46; --active-pill-bg: #064e3b; --footer-bg: #062822; --bg-veil-rgb: 238, 250, 246; }
-    body[data-color="celik-mavi"] { --surface-bg: #0b192c; --text-main: #f1f5f9; --text-muted: #94a3b8; --card-bg: #13253d; --card-border: #253d5c; --accent-solid: #0284c7; --header-bg: rgba(11, 25, 44, 0.95); --pill-bg: #1e3554; --pill-text: #cbd5e1; --active-pill-bg: #38bdf8; --active-pill-text: #061322; --footer-bg: #07111f; --bg-veil-rgb: 11, 25, 44; }
-    body[data-color="kum-bej"] { --surface-bg: #f6f3ee; --text-main: #1c1917; --text-muted: #57534e; --card-bg: #fffdf9; --card-border: #e7e0d5; --accent-solid: #92400e; --brand-grad: linear-gradient(135deg, #292524 0%, #44403c 58%, #0f766e 100%); --pill-bg: #ede7dc; --pill-text: #292524; --active-pill-bg: #292524; --footer-bg: #1c1917; --bg-veil-rgb: 246, 243, 238; }
-    body[data-color="derin-okyanus"] { --surface-bg: #061b29; --text-main: #ecfeff; --text-muted: #8fb3c4; --card-bg: #0c2b3f; --card-border: #19455e; --accent-solid: #0d9488; --header-bg: rgba(6, 27, 41, 0.95); --pill-bg: #133c54; --pill-text: #bae6fd; --active-pill-bg: #2dd4bf; --active-pill-text: #042f2e; --footer-bg: #04121c; --bg-veil-rgb: 6, 27, 41; }
-    body[data-color="saf-beyaz"] { --surface-bg: #ffffff; --text-main: #0f172a; --text-muted: #475569; --card-bg: #f8fafc; --card-border: #cbd5e1; --accent-solid: #0f172a; --pill-bg: #e2e8f0; --active-pill-bg: #0284c7; --bg-veil-rgb: 255, 255, 255; }
-    body[data-color="endustriyel-grafit"] { --surface-bg: #18181b; --text-main: #fafafa; --text-muted: #a1a1aa; --card-bg: #27272a; --card-border: #3f3f46; --accent-solid: #d97706; --header-bg: rgba(24, 24, 27, 0.96); --pill-bg: #3f3f46; --pill-text: #f4f4f5; --active-pill-bg: #f59e0b; --active-pill-text: #18181b; --footer-bg: #09090b; --bg-veil-rgb: 24, 24, 27; }
-    body[data-color="turkuaz-lab"] { --surface-bg: #ecfeff; --text-main: #083344; --text-muted: #477688; --card-border: #bae6fd; --accent-solid: #0e7490; --pill-bg: #cffafe; --pill-text: #155e75; --active-pill-bg: #164e63; --footer-bg: #083344; --bg-veil-rgb: 236, 254, 255; }
-    body[data-color="zumrut-klinik"] { --surface-bg: #f0fdf4; --text-main: #052e16; --text-muted: #4d6b58; --card-border: #bbf7d0; --accent-solid: #15803d; --pill-bg: #dcfce7; --pill-text: #14532d; --active-pill-bg: #14532d; --footer-bg: #052e16; --bg-veil-rgb: 240, 253, 244; }
-    body[data-color="gece-lacivert"] { --surface-bg: #090d16; --text-main: #eef2ff; --text-muted: #94a3b8; --card-bg: #111827; --card-border: #1f2937; --accent-solid: #4f46e5; --header-bg: rgba(9, 13, 22, 0.96); --pill-bg: #1f2937; --pill-text: #e0e7ff; --active-pill-bg: #6366f1; --footer-bg: #030712; --bg-veil-rgb: 9, 13, 22; }
+    body[data-color="hijyen-mint"], html[data-pre-color="hijyen-mint"] body { --surface-bg: #eefaf6; --text-main: #062822; --text-muted: #476861; --card-border: #ccebe1; --accent-solid: #047857; --brand-grad: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0e7490 100%); --pill-bg: #dcfce7; --pill-text: #065f46; --active-pill-bg: #064e3b; --footer-bg: #062822; --bg-veil-rgb: 238, 250, 246; }
+    body[data-color="celik-mavi"], html[data-pre-color="celik-mavi"] body { --surface-bg: #0b192c; --text-main: #f1f5f9; --text-muted: #94a3b8; --card-bg: #13253d; --card-border: #253d5c; --accent-solid: #0284c7; --header-bg: rgba(11, 25, 44, 0.95); --pill-bg: #1e3554; --pill-text: #cbd5e1; --active-pill-bg: #38bdf8; --active-pill-text: #061322; --footer-bg: #07111f; --bg-veil-rgb: 11, 25, 44; }
+    body[data-color="kum-bej"], html[data-pre-color="kum-bej"] body { --surface-bg: #f6f3ee; --text-main: #1c1917; --text-muted: #57534e; --card-bg: #fffdf9; --card-border: #e7e0d5; --accent-solid: #92400e; --brand-grad: linear-gradient(135deg, #292524 0%, #44403c 58%, #0f766e 100%); --pill-bg: #ede7dc; --pill-text: #292524; --active-pill-bg: #292524; --footer-bg: #1c1917; --bg-veil-rgb: 246, 243, 238; }
+    body[data-color="derin-okyanus"], html[data-pre-color="derin-okyanus"] body { --surface-bg: #061b29; --text-main: #ecfeff; --text-muted: #8fb3c4; --card-bg: #0c2b3f; --card-border: #19455e; --accent-solid: #0d9488; --header-bg: rgba(6, 27, 41, 0.95); --pill-bg: #133c54; --pill-text: #bae6fd; --active-pill-bg: #2dd4bf; --active-pill-text: #042f2e; --footer-bg: #04121c; --bg-veil-rgb: 6, 27, 41; }
+    body[data-color="saf-beyaz"], html[data-pre-color="saf-beyaz"] body { --surface-bg: #ffffff; --text-main: #0f172a; --text-muted: #475569; --card-bg: #f8fafc; --card-border: #cbd5e1; --accent-solid: #0f172a; --pill-bg: #e2e8f0; --active-pill-bg: #0284c7; --bg-veil-rgb: 255, 255, 255; }
+    body[data-color="endustriyel-grafit"], html[data-pre-color="endustriyel-grafit"] body { --surface-bg: #18181b; --text-main: #fafafa; --text-muted: #a1a1aa; --card-bg: #27272a; --card-border: #3f3f46; --accent-solid: #d97706; --header-bg: rgba(24, 24, 27, 0.96); --pill-bg: #3f3f46; --pill-text: #f4f4f5; --active-pill-bg: #f59e0b; --active-pill-text: #18181b; --footer-bg: #09090b; --bg-veil-rgb: 24, 24, 27; }
+    body[data-color="turkuaz-lab"], html[data-pre-color="turkuaz-lab"] body { --surface-bg: #ecfeff; --text-main: #083344; --text-muted: #477688; --card-border: #bae6fd; --accent-solid: #0e7490; --pill-bg: #cffafe; --pill-text: #155e75; --active-pill-bg: #164e63; --footer-bg: #083344; --bg-veil-rgb: 236, 254, 255; }
+    body[data-color="zumrut-klinik"], html[data-pre-color="zumrut-klinik"] body { --surface-bg: #f0fdf4; --text-main: #052e16; --text-muted: #4d6b58; --card-border: #bbf7d0; --accent-solid: #15803d; --pill-bg: #dcfce7; --pill-text: #14532d; --active-pill-bg: #14532d; --footer-bg: #052e16; --bg-veil-rgb: 240, 253, 244; }
+    body[data-color="gece-lacivert"], html[data-pre-color="gece-lacivert"] body { --surface-bg: #090d16; --text-main: #eef2ff; --text-muted: #94a3b8; --card-bg: #111827; --card-border: #1f2937; --accent-solid: #4f46e5; --header-bg: rgba(9, 13, 22, 0.96); --pill-bg: #1f2937; --pill-text: #e0e7ff; --active-pill-bg: #6366f1; --footer-bg: #030712; --bg-veil-rgb: 9, 13, 22; }
 
     .hidden { display: none !important; }
     .min-h-screen { min-height: 100vh; }
@@ -93,15 +113,26 @@
     #homeFlex { display: flex; flex-direction: column; gap: 1.5rem; }
     #categoryGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.875rem; }
     @media (min-width: 768px) { #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    body[data-layout="cats-first"] #heroBlock { order: 2; } body[data-layout="cats-first"] #categoriesSection { order: 1; }
-    body[data-layout="banner-bottom"] #pageShell > main { order: 1; } body[data-layout="banner-bottom"] #topBannerWrap { order: 2; border-top: 1px solid var(--card-border); border-bottom: 0; } body[data-layout="banner-bottom"] #pageShell > footer { order: 3; }
-    body[data-layout="compact-2col"] #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; } body[data-layout="compact-2col"] .cat-card { padding: 0.75rem; }
-    body[data-layout="single-row"] #categoryGrid { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
-    body[data-layout="three-col"] #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (min-width: 1024px) { body[data-layout="three-col"] #categoryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    body[data-layout="hero-split"] #heroBlock { padding: 2.25rem; border-radius: 1.75rem; }
-    body[data-layout="banner-focus"] #topBannerWrap { border-bottom-width: 2px; } body[data-layout="banner-focus"] #heroBlock { padding: 1.15rem 1.5rem; }
-    body[data-layout="reverse-stack"] #homeFlex { flex-direction: column-reverse; } body[data-layout="reverse-stack"] #pageShell > main { order: 1; } body[data-layout="reverse-stack"] #topBannerWrap { order: 2; } body[data-layout="reverse-stack"] #pageShell > footer { order: 3; }
-    body[data-layout="minimal-flow"] #topBannerWrap { display: none !important; } body[data-layout="minimal-flow"] #heroBlock { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); box-shadow: none; } body[data-layout="minimal-flow"] #heroBlock p { color: var(--text-muted); }
+    body[data-layout="cats-first"] #heroBlock, html[data-pre-layout="cats-first"] body #heroBlock { order: 2; }
+    body[data-layout="cats-first"] #categoriesSection, html[data-pre-layout="cats-first"] body #categoriesSection { order: 1; }
+    body[data-layout="banner-bottom"] #pageShell > main, html[data-pre-layout="banner-bottom"] body #pageShell > main { order: 1; }
+    body[data-layout="banner-bottom"] #topBannerWrap, html[data-pre-layout="banner-bottom"] body #topBannerWrap { order: 2; border-top: 1px solid var(--card-border); border-bottom: 0; }
+    body[data-layout="banner-bottom"] #pageShell > footer, html[data-pre-layout="banner-bottom"] body #pageShell > footer { order: 3; }
+    body[data-layout="compact-2col"] #categoryGrid, html[data-pre-layout="compact-2col"] body #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    body[data-layout="compact-2col"] .cat-card, html[data-pre-layout="compact-2col"] body .cat-card { padding: 0.75rem; }
+    body[data-layout="single-row"] #categoryGrid, html[data-pre-layout="single-row"] body #categoryGrid { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
+    body[data-layout="three-col"] #categoryGrid, html[data-pre-layout="three-col"] body #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 1024px) { body[data-layout="three-col"] #categoryGrid, html[data-pre-layout="three-col"] body #categoryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    body[data-layout="hero-split"] #heroBlock, html[data-pre-layout="hero-split"] body #heroBlock { padding: 2.25rem; border-radius: 1.75rem; }
+    body[data-layout="banner-focus"] #topBannerWrap, html[data-pre-layout="banner-focus"] body #topBannerWrap { border-bottom-width: 2px; }
+    body[data-layout="banner-focus"] #heroBlock, html[data-pre-layout="banner-focus"] body #heroBlock { padding: 1.15rem 1.5rem; }
+    body[data-layout="reverse-stack"] #homeFlex, html[data-pre-layout="reverse-stack"] body #homeFlex { flex-direction: column-reverse; }
+    body[data-layout="reverse-stack"] #pageShell > main, html[data-pre-layout="reverse-stack"] body #pageShell > main { order: 1; }
+    body[data-layout="reverse-stack"] #topBannerWrap, html[data-pre-layout="reverse-stack"] body #topBannerWrap { order: 2; }
+    body[data-layout="reverse-stack"] #pageShell > footer, html[data-pre-layout="reverse-stack"] body #pageShell > footer { order: 3; }
+    body[data-layout="minimal-flow"] #topBannerWrap, html[data-pre-layout="minimal-flow"] body #topBannerWrap { display: none !important; }
+    body[data-layout="minimal-flow"] #heroBlock, html[data-pre-layout="minimal-flow"] body #heroBlock { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); box-shadow: none; }
+    body[data-layout="minimal-flow"] #heroBlock p, html[data-pre-layout="minimal-flow"] body #heroBlock p { color: var(--text-muted); }
 
     .surface-card { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.22); }
     .surface-card-hover:hover { border-color: var(--card-hover); box-shadow: 0 14px 28px -18px rgba(3, 105, 161, 0.32); transform: translateY(-1px); }
@@ -110,7 +141,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased" data-color="kurumsal-buz" data-layout="classic">
+<body class="min-h-screen flex flex-col antialiased">
   <header class="sticky top-0 z-30 backdrop-blur-md transition-colors" style="background: var(--header-bg); border-bottom: 1px solid var(--header-border);">
     <div id="headerInner" class="max-w-6xl mx-auto px-4 flex items-center justify-between gap-3">
       <button id="topBrandBtn" type="button" class="flex-1 flex items-center gap-3.5 min-w-0 text-left self-stretch">
@@ -204,7 +235,6 @@
     </footer>
   </div>
 
-  <!-- Modallar (öncekiyle aynı yapı, alt çizgi ve decode korumalı) -->
   <div id="productDetailModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
       <div class="relative bg-slate-100 aspect-[4/3] w-full shrink-0 overflow-hidden">
@@ -390,11 +420,11 @@
         { id: 'gece-lacivert', name: 'Gece İndigo', swatch: 'linear-gradient(135deg,#090d16,#4f46e5,#1e1b4b)' }
       ];
       var LAYOUT_THEMES = [
-        { id: 'classic', name: 'Klasik Vitrin', blocks: ['h', 'b', '2x2'] }, { id: 'cats-first', name: 'Kategori Önce', blocks: ['b', '2x2', 'h'] },
-        { id: 'banner-bottom', name: 'Banner Altta', blocks: ['h', '2x2', 'b'] }, { id: 'compact-2col', name: 'Sıkı 2 Sütun', blocks: ['h', '2x2-sm'] },
-        { id: 'single-row', name: 'Tek Sütun', blocks: ['h', '1x4'] }, { id: 'three-col', name: '3 Sütun', blocks: ['h', '3x2'] },
-        { id: 'hero-split', name: 'Geniş Hero', blocks: ['h-lg', '2x2'] }, { id: 'banner-focus', name: 'Banner Odak', blocks: ['b-lg', '2x2'] },
-        { id: 'reverse-stack', name: 'Ters Akış', blocks: ['2x2', 'h', 'b'] }, { id: 'minimal-flow', name: 'Minimal Akış', blocks: ['h-flat', '2x2'] }
+        { id: 'classic', name: 'Klasik Vitrin' }, { id: 'cats-first', name: 'Kategori Önce' },
+        { id: 'banner-bottom', name: 'Banner Altta' }, { id: 'compact-2col', name: 'Sıkı 2 Sütun' },
+        { id: 'single-row', name: 'Tek Sütun' }, { id: 'three-col', name: '3 Sütun' },
+        { id: 'hero-split', name: 'Geniş Hero' }, { id: 'banner-focus', name: 'Banner Odak' },
+        { id: 'reverse-stack', name: 'Ters Akış' }, { id: 'minimal-flow', name: 'Minimal Akış' }
       ];
       var DEFAULT_DATA = {
         settings: {
@@ -419,12 +449,20 @@
       function renderPriceHtml(p, compact) { if (state.settings.showPrices === false) return '<span class="text-xs font-bold theme-muted">İletişime geçiniz</span>'; var txt = formatPriceText(p.price); var vatBadge = p.vatEnabled ? ' <span class="' + (compact ? 'text-[10px]' : 'text-xs') + ' font-bold text-teal-800 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded align-middle">artı KDV</span>' : ''; return '<span>' + txt + '</span>' + vatBadge; }
       function normalizeInstagramUrl(val) { var raw = (val || '').trim(); if (!raw) return ''; if (/^https?:\/\//i.test(raw)) return raw; if (/^(www\.)?instagram\.com\//i.test(raw)) return 'https://' + raw; var clean = raw.replace(/^@+/, '').split(/[/?#]/)[0].trim(); return clean ? 'https://www.instagram.com/' + clean + '/' : ''; }
       function buildDirectionsUrl(locationInput, addressText) { var rawLoc = (locationInput || '').trim(), addr = (addressText || '').trim(); if (rawLoc) { var m = rawLoc.match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/); if (m) return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(m[1] + ',' + m[2]); return /^https?:\/\//i.test(rawLoc) ? rawLoc : 'https://' + rawLoc; } return addr ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) : ''; }
+      function isValidImageSrc(val) {
+        var s = String(val || '').trim();
+        if (!s) return false;
+        return /^https?:\/\//i.test(s) || /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(s);
+      }
       function readLocalCache() { try { var r = localStorage.getItem(CACHE_KEY); return r ? normalize(JSON.parse(r)) : null; } catch (_) { return null; } }
       function writeLocalCache(j) { try { localStorage.setItem(CACHE_KEY, j); } catch (_) {} }
       function normalize(raw) {
         if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_DATA));
         var merged = Object.assign({}, DEFAULT_DATA.settings, raw.settings || {});
-        merged.categoryImages = Object.assign({}, (raw.settings && raw.settings.categoryImages) || {});
+        var cleanCatImgs = {};
+        var rawCatImgs = (raw.settings && raw.settings.categoryImages) || {};
+        Object.keys(rawCatImgs).forEach(function (k) { if (isValidImageSrc(rawCatImgs[k])) cleanCatImgs[k] = rawCatImgs[k].trim(); });
+        merged.categoryImages = cleanCatImgs;
         merged.subcategories = Object.assign({}, (raw.settings && raw.settings.subcategories) || {});
         var cats = Array.isArray(raw.categories) && raw.categories.length ? raw.categories : DEFAULT_CATEGORIES.slice();
         var prods = Array.isArray(raw.products) ? raw.products : (raw.products && typeof raw.products === 'object' ? Object.values(raw.products) : []);
@@ -459,12 +497,18 @@
 
       function renderThemeAndBg() {
         var s = state.settings;
-        document.body.setAttribute('data-color', s.colorTheme || 'kurumsal-buz');
-        document.body.setAttribute('data-layout', s.layoutTheme || 'classic');
+        var color = s.colorTheme || 'kurumsal-buz';
+        var layout = s.layoutTheme || 'classic';
+        document.body.setAttribute('data-color', color);
+        document.body.setAttribute('data-layout', layout);
+        var root = document.documentElement;
+        root.removeAttribute('data-pre-color');
+        root.removeAttribute('data-pre-layout');
+        root.style.removeProperty('--pre-veil-alpha');
         var op = Math.max(0, Math.min(95, parseInt(s.bgOverlayOpacity, 10) || 0));
         document.body.style.setProperty('--bg-veil-alpha', (op / 100).toFixed(2));
         var bgUrl = (s.backgroundImage || '').trim();
-        document.body.style.setProperty('--bg-photo', bgUrl ? 'url("' + bgUrl.replace(/"/g, '%22') + '")' : 'none');
+        document.body.style.setProperty('--bg-photo', isValidImageSrc(bgUrl) ? 'url("' + bgUrl.replace(/"/g, '%22') + '")' : 'none');
         if ($('setBgImageUrl') && document.activeElement !== $('setBgImageUrl')) $('setBgImageUrl').value = bgUrl;
         if ($('setBgOpacity') && document.activeElement !== $('setBgOpacity')) $('setBgOpacity').value = op;
         if ($('bgOpacityVal')) $('bgOpacityVal').textContent = op + '%';
@@ -482,13 +526,13 @@
         $('topLogoBox').classList.toggle('hidden', s.navLogoVisible === false);
         $('topBrandTextWrap').classList.toggle('hidden', s.navTextVisible === false || !!s.navLogoCenter);
         var logoSrc = (s.logo || '').trim();
-        var logoHtml = logoSrc ? '<img src="' + logoSrc + '" decoding="async" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
+        var logoHtml = isValidImageSrc(logoSrc) ? '<img src="' + logoSrc + '" decoding="async" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
         $('topLogoBox').innerHTML = logoHtml; $('previewLogoWrap').innerHTML = logoHtml;
         document.body.style.setProperty('--banner-height', Math.max(52, Math.min(240, parseInt(s.bannerHeight, 10) || 96)) + 'px');
         document.body.style.setProperty('--banner-logo-scale', ((Math.max(50, Math.min(220, parseInt(s.bannerScale, 10) || 100))) / 100).toFixed(2));
         var bBtn = $('topBannerBtn'); bBtn.classList.remove('justify-start', 'justify-center', 'justify-end'); bBtn.classList.add(s.bannerAlign === 'left' ? 'justify-start' : (s.bannerAlign === 'right' ? 'justify-end' : 'justify-center'));
         var bImg = $('topBannerImg'); bImg.classList.toggle('w-full', s.bannerFit === 'cover'); bImg.classList.toggle('h-full', s.bannerFit === 'cover'); bImg.classList.toggle('object-cover', s.bannerFit === 'cover'); bImg.classList.toggle('object-contain', s.bannerFit !== 'cover');
-        var showBanner = (s.bannerVisible !== false) && !!logoSrc; $('topBannerWrap').classList.toggle('hidden', !showBanner); if (logoSrc) bImg.src = logoSrc;
+        var showBanner = (s.bannerVisible !== false) && isValidImageSrc(logoSrc); $('topBannerWrap').classList.toggle('hidden', !showBanner); if (showBanner) bImg.src = logoSrc;
         var addr = (s.address || '').trim(), mapUrl = buildDirectionsUrl(s.locationUrl, addr), hasLoc = !!(addr || mapUrl);
         $('footerAddressWrap').classList.toggle('hidden', !hasLoc); $('footerAddressWrap').classList.toggle('flex', hasLoc); $('footerAddressText').textContent = addr || (mapUrl ? 'Haritada Yol Tarifi Al' : ''); if (mapUrl) $('footerMapPinBtn').href = mapUrl;
         var igUrl = normalizeInstagramUrl(s.instagram); $('belowInstagramBtn').classList.toggle('hidden', !igUrl); $('belowInstagramBtn').classList.toggle('inline-flex', !!igUrl); $('belowInstagramBtn').href = igUrl || '#';
@@ -502,7 +546,7 @@
           var subCnt = ((state.settings.subcategories || {})[cat.id] || []).length;
           var img = (catImgs[cat.id] || '').trim();
           var fallbackIcon = '<div class="w-11 h-11 rounded-xl ' + (cat.accent || 'bg-sky-700 text-white') + ' flex items-center justify-center text-base shrink-0"><i class="fa-solid ' + (cat.icon || 'fa-box') + '"></i></div>';
-          var media = img ? '<div class="w-12 h-12 rounded-xl overflow-hidden border shrink-0 bg-white flex items-center justify-center"><img src="' + img + '" decoding="async" onerror="this.parentElement.outerHTML=' + JSON.stringify(fallbackIcon).replace(/"/g, '&quot;') + '" class="w-full h-full object-cover" /></div>' : fallbackIcon;
+          var media = isValidImageSrc(img) ? '<div class="w-12 h-12 rounded-xl overflow-hidden border shrink-0 bg-white flex items-center justify-center"><img src="' + img + '" decoding="async" onerror="this.parentElement.outerHTML=' + JSON.stringify(fallbackIcon).replace(/"/g, '&quot;') + '" class="w-full h-full object-cover" /></div>' : fallbackIcon;
           return '<button type="button" data-cat="' + cat.id + '" class="cat-card surface-card surface-card-hover w-full text-left rounded-2xl p-4 transition flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">' + media + '<div class="min-w-0"><h3 class="text-sm sm:text-base font-extrabold truncate">' + cat.name + '</h3><p class="text-xs theme-muted line-clamp-1">' + (cat.desc || '') + (subCnt ? ' • ' + subCnt + ' alt' : '') + '</p></div></div><span class="text-[11px] font-bold theme-pill px-2.5 py-1 rounded-full shrink-0">' + cnt + '</span></button>';
         }).join('');
         document.querySelectorAll('.cat-card').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
@@ -596,7 +640,7 @@
       $('addSubCatBtn').addEventListener('click', function () { var cid = $('subCatParentSelect').value, sub = $('newSubCatName').value.trim(); if (!cid || !sub) return; state.settings.subcategories = state.settings.subcategories || {}; state.settings.subcategories[cid] = state.settings.subcategories[cid] || []; if (state.settings.subcategories[cid].indexOf(sub) === -1) state.settings.subcategories[cid].push(sub); $('newSubCatName').value = ''; renderAll(); renderAdminCategoryTree(); populateSubcatSelect(); persist('Alt kategori eklendi'); });
       $('productForm').addEventListener('submit', function (e) { e.preventDefault(); var id = $('editProductId').value; var item = { id: id || 'p_' + Date.now(), category: $('prodCategory').value, subcategory: $('prodSubcategory').value, brand: $('prodBrand').value.trim(), name: $('prodName').value.trim(), price: formatPriceText($('prodPrice').value.trim()), vatEnabled: $('prodVatEnabled').checked, img: $('prodImgUrl').value.trim() || FALLBACK_IMG, desc: $('prodDesc').value.trim() }; if (id) { var i = state.products.findIndex(function (x) { return x.id === id; }); if (i > -1) state.products[i] = item; } else state.products.unshift(item); $('productForm').reset(); $('editProductId').value = ''; $('cancelEditBtn').classList.add('hidden'); lastRenderKey = ''; renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts(); persist('Ürün kaydedildi'); });
       $('cancelEditBtn').addEventListener('click', function () { $('productForm').reset(); $('editProductId').value = ''; $('cancelEditBtn').classList.add('hidden'); });
-      $('saveBrandBtn').addEventListener('click', function () { var s = state.settings; s.headerHeight = +$('setHeaderHeight').value; s.navLogoCenter = $('setNavLogoCenter').checked; s.navLogoVisible = $('setNavLogoVisible').checked; s.navTextVisible = $('setNavTextVisible').checked; s.navLogoW = +$('setNavLogoW').value; s.navLogoH = +$('setNavLogoH').value; s.navLogoRadius = +$('setNavLogoRadius').value; s.bannerVisible = $('setBannerVisible').checked; s.bannerHeight = +$('setBannerHeight').value; s.bannerScale = +$('setBannerScale').value; s.bannerAlign = $('setBannerAlign').value; s.bannerFit = $('setBannerFit').value; document.querySelectorAll('[data-cat-url]').forEach(function (inp) { s.categoryImages[inp.getAttribute('data-cat-url')] = inp.value.trim(); }); renderAll(); persist('Logo & banner kaydedildi'); });
+      $('saveBrandBtn').addEventListener('click', function () { var s = state.settings; s.headerHeight = +$('setHeaderHeight').value; s.navLogoCenter = $('setNavLogoCenter').checked; s.navLogoVisible = $('setNavLogoVisible').checked; s.navTextVisible = $('setNavTextVisible').checked; s.navLogoW = +$('setNavLogoW').value; s.navLogoH = +$('setNavLogoH').value; s.navLogoRadius = +$('setNavLogoRadius').value; s.bannerVisible = $('setBannerVisible').checked; s.bannerHeight = +$('setBannerHeight').value; s.bannerScale = +$('setBannerScale').value; s.bannerAlign = $('setBannerAlign').value; s.bannerFit = $('setBannerFit').value; var nextCatImgs = {}; document.querySelectorAll('[data-cat-url]').forEach(function (inp) { var val = inp.value.trim(); if (isValidImageSrc(val)) nextCatImgs[inp.getAttribute('data-cat-url')] = val; }); s.categoryImages = nextCatImgs; renderAll(); persist('Logo & banner kaydedildi'); });
       $('saveCompanyBtn').addEventListener('click', function () { var s = state.settings; s.companyName = $('setCompanyName').value.trim() || 'Diyar Temizlik'; s.companySub = $('setCompanySub').value.trim(); s.phone = $('setPhone').value.trim(); s.instagram = normalizeInstagramUrl($('setInstagram').value); s.address = $('setAddress').value.trim(); s.locationUrl = $('setLocationUrl').value.trim(); s.heroDesc = $('setHeroDesc').value.trim(); if ($('setAdminPass').value.trim()) s.adminPass = $('setAdminPass').value.trim(); renderAll(); persist('Firma bilgileri kaydedildi'); });
       $('prodImgFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'product'); e.target.value = ''; }); $('logoFileInput').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'logo'); e.target.value = ''; }); $('bgImageFileInput').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'bg'); e.target.value = ''; });
       document.querySelectorAll('.crop-ratio').forEach(function (btn) { btn.addEventListener('click', function () { cropState.ratio = parseFloat(btn.getAttribute('data-ratio')); renderCropCanvas(false); }); });

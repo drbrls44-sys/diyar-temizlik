@@ -39,6 +39,7 @@
       --bg-photo: none;
       --bg-veil-rgb: 243, 247, 250;
       --bg-veil-alpha: 0.45;
+      --header-min-h: 68px;
       --nav-logo-w: 64px;
       --nav-logo-h: 52px;
       --nav-logo-radius: 14px;
@@ -101,6 +102,7 @@
     }
     .below-header-shell > * { position: relative; z-index: 1; }
 
+    #headerInner { min-height: var(--header-min-h); align-items: stretch; }
     #topLogoBox {
       width: var(--nav-logo-w);
       height: var(--nav-logo-h);
@@ -110,6 +112,16 @@
       transform: scale(var(--banner-logo-scale));
       transform-origin: center;
     }
+
+    /* Yerleşim varyasyonları */
+    body[data-layout="banner-bottom"] #homeFlex { display: flex; flex-direction: column; }
+    body[data-layout="banner-bottom"] #categoriesSection { order: -1; }
+    body[data-layout="compact-grid"] #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+    body[data-layout="single-column"] #categoryGrid { grid-template-columns: minmax(0, 1fr); }
+    body[data-layout="hero-below"] #homeFlex { display: flex; flex-direction: column; }
+    body[data-layout="hero-below"] #heroBlock { order: 2; }
+    body[data-layout="hero-below"] #categoriesSection { order: 1; }
+    body[data-layout="banner-hide"] #topBannerWrap { display: none !important; }
 
     .surface-card {
       background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border);
@@ -129,11 +141,11 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased" data-theme="kurumsal-buz">
+<body class="min-h-screen flex flex-col antialiased" data-theme="kurumsal-buz" data-layout="classic">
 
   <header class="sticky top-0 z-30 backdrop-blur-md transition-colors" style="background: var(--header-bg); border-bottom: 1px solid var(--header-border);">
-    <div id="headerInner" class="max-w-6xl mx-auto px-4 min-h-16 py-2 flex items-center justify-between gap-3">
-      <button id="topBrandBtn" type="button" class="flex items-center gap-3.5 min-w-0 text-left group">
+    <div id="headerInner" class="max-w-6xl mx-auto px-4 flex items-center justify-between gap-3">
+      <button id="topBrandBtn" type="button" class="flex-1 flex items-center gap-3.5 min-w-0 text-left group self-stretch">
         <div id="topLogoBox" class="brand-grad text-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm transition-all">
           <i class="fa-solid fa-droplet text-xl"></i>
         </div>
@@ -162,37 +174,39 @@
     </div>
 
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
-      <section id="homeView" class="space-y-6">
-        <div class="brand-grad rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
-          <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="space-y-2.5 max-w-2xl min-w-0">
-              <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-sky-50 text-[11px] font-semibold px-3 py-1 rounded-full">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
-                <span>Kurumsal Hijyen & Tedarik Kataloğu</span>
+      <section id="homeView">
+        <div id="homeFlex" class="space-y-6">
+          <div id="heroBlock" class="brand-grad rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div class="space-y-2.5 max-w-2xl min-w-0">
+                <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-sky-50 text-[11px] font-semibold px-3 py-1 rounded-full">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                  <span>Kurumsal Hijyen & Tedarik Kataloğu</span>
+                </div>
+                <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Diyar Temizlik Ürün Kataloğu</h1>
+                <p id="heroDesc" class="text-sky-100 text-sm sm:text-base leading-relaxed">Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.</p>
               </div>
-              <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Diyar Temizlik Ürün Kataloğu</h1>
-              <p id="heroDesc" class="text-sky-100 text-sm sm:text-base leading-relaxed">Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button id="exploreCatsBtn" type="button" class="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-sky-50 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
-                <span>Kategorilere Git</span> <i class="fa-solid fa-arrow-down text-xs"></i>
-              </button>
-              <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 ig-grad hover:opacity-95 border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
-                <i class="fa-brands fa-instagram"></i> <span>Instagram</span>
-              </a>
-              <a id="belowPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
-                <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
-              </a>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button id="exploreCatsBtn" type="button" class="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-sky-50 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+                  <span>Kategorilere Git</span> <i class="fa-solid fa-arrow-down text-xs"></i>
+                </button>
+                <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 ig-grad hover:opacity-95 border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+                  <i class="fa-brands fa-instagram"></i> <span>Instagram</span>
+                </a>
+                <a id="belowPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+                  <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
+                </a>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div id="categoriesSection" class="space-y-3">
-          <div class="flex items-center justify-between px-0.5">
-            <h2 class="text-sm font-extrabold tracking-wide uppercase">Ürün Kategorileri</h2>
-            <span id="totalProductsBadge" class="text-xs font-semibold theme-muted">0 ürün</span>
+          <div id="categoriesSection" class="space-y-3">
+            <div class="flex items-center justify-between px-0.5">
+              <h2 class="text-sm font-extrabold tracking-wide uppercase">Ürün Kategorileri</h2>
+              <span id="totalProductsBadge" class="text-xs font-semibold theme-muted">0 ürün</span>
+            </div>
+            <div id="categoryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
           </div>
-          <div id="categoryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
         </div>
       </section>
 
@@ -317,7 +331,7 @@
     </div>
   </div>
 
-  <!-- Yönetim Modal -->
+  <!-- Yönetim Modal (Sade 5 Sekme) -->
   <div id="adminModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="bg-slate-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between shrink-0">
@@ -337,14 +351,14 @@
 
       <div id="adminPanelView" class="hidden flex-1 overflow-y-auto">
         <div class="flex border-b border-slate-200 bg-slate-50 px-3 gap-1 overflow-x-auto no-scrollbar">
-          <button id="tabBtnProducts" type="button" data-tab="products" class="admin-tab px-3 py-3 text-xs sm:text-sm font-bold border-b-2 border-sky-700 text-sky-800 whitespace-nowrap">Ürünler</button>
-          <button id="tabBtnCategories" type="button" data-tab="categories" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Kategoriler & Alt</button>
-          <button id="tabBtnBrand" type="button" data-tab="brand" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Logo & Banner</button>
-          <button id="tabBtnThemes" type="button" data-tab="themes" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Temalar</button>
-          <button id="tabBtnQr" type="button" data-tab="qr" class="admin-tab px-3 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">QR & Yedek</button>
+          <button id="tabBtnProducts" type="button" data-tab="products" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-bold border-b-2 border-sky-700 text-sky-800 whitespace-nowrap">Ürünler</button>
+          <button id="tabBtnCategories" type="button" data-tab="categories" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Kategoriler</button>
+          <button id="tabBtnBrand" type="button" data-tab="brand" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Logo & Banner</button>
+          <button id="tabBtnCompany" type="button" data-tab="company" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Firma</button>
+          <button id="tabBtnThemes" type="button" data-tab="themes" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Tema & Yedek</button>
         </div>
 
-        <!-- Ürünler -->
+        <!-- 1. Ürünler -->
         <div id="adminTabProducts" class="p-4 sm:p-5 space-y-5">
           <form id="productForm" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
@@ -354,171 +368,129 @@
             <input type="hidden" id="editProductId" />
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <select id="prodCategory" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg"></select>
-              <select id="prodSubcategory" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg">
-                <option value="">Alt Kategori (Opsiyonel)</option>
-              </select>
-              <input id="prodBrand" type="text" list="brandSuggestions" placeholder="Marka (Örn: Selpak, Domestos)" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
+              <select id="prodSubcategory" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg"><option value="">Alt Kategori</option></select>
+              <input id="prodBrand" type="text" list="brandSuggestions" placeholder="Marka (Örn: Selpak)" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
               <datalist id="brandSuggestions"></datalist>
               <input id="prodName" type="text" required placeholder="Ürün Adı" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
-              <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450 veya 450 / Koli)" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
+              <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450)" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
               <div class="flex gap-2">
-                <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL veya kırp" class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
+                <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL" class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
                 <label class="cursor-pointer bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3 py-2 rounded-lg flex items-center shrink-0"><i class="fa-solid fa-crop-simple"></i><input id="prodImgFile" type="file" accept="image/*" class="hidden" /></label>
               </div>
             </div>
-            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none"><input id="prodVatEnabled" type="checkbox" class="w-4 h-4 accent-sky-700 rounded" /><span class="text-xs sm:text-sm font-bold text-slate-800">Fiyatın yanına "artı KDV" notu ekle</span></label>
-            <textarea id="prodDesc" rows="2" placeholder="Ölçü, adet, kullanım alanı..." class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg"></textarea>
-            <div class="flex justify-end"><button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold px-4 py-2 rounded-lg transition">Kaydet</button></div>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none"><input id="prodVatEnabled" type="checkbox" class="w-4 h-4 accent-sky-700 rounded" /><span class="text-xs sm:text-sm font-bold text-slate-800">artı KDV</span></label>
+            <textarea id="prodDesc" rows="2" placeholder="Açıklama..." class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg"></textarea>
+            <div class="flex justify-end"><button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold px-4 py-2 rounded-lg">Kaydet</button></div>
           </form>
 
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
               <h4 class="text-sm font-bold text-slate-900">Ürünler (<span id="adminProdCount">0</span>)</h4>
               <button id="toggleAllPricesBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border transition"></button>
-              <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-lg"><input id="bulkVatCheckbox" type="checkbox" class="w-4 h-4 accent-teal-700 rounded" /><span class="text-xs font-bold text-teal-800">Toplu artı KDV</span></label>
             </div>
             <select id="adminFilterCat" class="text-xs px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800"></select>
           </div>
           <div id="adminProductList" class="space-y-2"></div>
         </div>
 
-        <!-- Kategoriler & Alt Kategoriler -->
+        <!-- 2. Kategoriler -->
         <div id="adminTabCategories" class="hidden p-4 sm:p-5 space-y-5">
           <form id="newCatForm" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-            <h4 class="text-sm font-bold text-slate-900">Yeni Ana Kategori Ekle</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <h4 class="text-sm font-bold text-slate-900">Ana Kategori Ekle</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <input id="newCatName" type="text" required placeholder="Kategori Adı" class="px-3 py-2 text-sm bg-white border rounded-lg" />
-              <input id="newCatDesc" type="text" placeholder="Kısa açıklama" class="px-3 py-2 text-sm bg-white border rounded-lg" />
-              <select id="newCatIcon" class="px-3 py-2 text-sm bg-white border rounded-lg">
-                <option value="fa-box-open">Kutu / Genel</option>
-                <option value="fa-spray-can-sparkles">Sprey / Hijyen</option>
-                <option value="fa-hands-bubbles">Köpük / El Temizliği</option>
-                <option value="fa-shield-virus">Dezenfektan</option>
-                <option value="fa-layer-group">Çoklu Grup</option>
-              </select>
+              <input id="newCatDesc" type="text" placeholder="Açıklama" class="px-3 py-2 text-sm bg-white border rounded-lg" />
+              <button type="submit" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Ekle</button>
             </div>
-            <div class="flex justify-end"><button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-4 py-2 rounded-lg">Ana Kategori Ekle</button></div>
           </form>
 
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-            <h4 class="text-sm font-bold text-slate-900">Sadece Seçilen Ana Kategoriye Alt Kategori Aç</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <h4 class="text-sm font-bold text-slate-900">Seçili Ana Kategoriye Alt Kategori Aç</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <select id="subCatParentSelect" class="px-3 py-2 text-sm bg-white border rounded-lg"></select>
-              <input id="newSubCatName" type="text" placeholder="Alt Kategori Adı (Örn: 2 Katlı)" class="px-3 py-2 text-sm bg-white border rounded-lg" />
-              <button id="addSubCatBtn" type="button" class="bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold px-4 py-2 rounded-lg">Seçili Kategoriye Ekle</button>
+              <input id="newSubCatName" type="text" placeholder="Alt Kategori Adı" class="px-3 py-2 text-sm bg-white border rounded-lg" />
+              <button id="addSubCatBtn" type="button" class="bg-teal-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Alt Kategori Ekle</button>
             </div>
           </div>
 
           <div id="adminCategoryTree" class="space-y-3"></div>
         </div>
 
-        <!-- Firma, Menü Logosu & Üst Banner Ayarları -->
+        <!-- 3. Logo & Banner -->
         <div id="adminTabBrand" class="hidden p-4 sm:p-5 space-y-5">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Firma Adı</label><input id="setCompanyName" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Alt Başlık</label><input id="setCompanySub" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp</label><input id="setPhone" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Instagram URL</label><input id="setInstagram" type="url" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Şifre</label><input id="setAdminPass" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg" /></div>
-            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Açık Adres</label><input id="setAddress" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg" /></div>
-            <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Konum Linki / Koordinat</label><input id="setLocationUrl" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg" /></div>
-            <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Açıklama</label><input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg" /></div>
-          </div>
-
-          <!-- Menü Logosu En / Boy Kontrolleri -->
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-bold text-slate-900">Ana Menü Logosu (En & Boy)</h4>
-              <label class="inline-flex items-center gap-2 text-xs font-bold"><input id="setNavLogoVisible" type="checkbox" class="accent-sky-700" />Logoyu Göster</label>
+              <h4 class="text-sm font-bold text-slate-900">Ana Menü Logosu</h4>
+              <div class="flex items-center gap-3 text-xs font-bold">
+                <label class="inline-flex items-center gap-1.5"><input id="setNavLogoCenter" type="checkbox" class="accent-sky-700" />Ortala</label>
+                <label class="inline-flex items-center gap-1.5"><input id="setNavLogoVisible" type="checkbox" class="accent-sky-700" />Göster</label>
+                <label class="inline-flex items-center gap-1.5"><input id="setNavTextVisible" type="checkbox" class="accent-sky-700" />Yazı</label>
+              </div>
             </div>
             <div class="flex flex-wrap items-center gap-3">
-              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-white border flex items-center justify-center overflow-hidden"><i class="fa-solid fa-droplet text-sky-700 text-2xl"></i></div>
-              <label class="cursor-pointer bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-semibold px-3.5 py-2 rounded-lg">Logo Kırp & Yükle<input id="logoFileInput" type="file" accept="image/*" class="hidden" /></label>
-              <button id="clearLogoBtn" type="button" class="text-xs text-rose-600 font-semibold">Logoyu Kaldır</button>
+              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-white border flex items-center justify-center overflow-hidden"></div>
+              <label class="cursor-pointer bg-white border border-slate-300 text-xs font-semibold px-3.5 py-2 rounded-lg">Kırp & Yükle<input id="logoFileInput" type="file" accept="image/*" class="hidden" /></label>
+              <button id="clearLogoBtn" type="button" class="text-xs text-rose-600 font-semibold">Kaldır</button>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-              <div>
-                <div class="flex justify-between font-bold mb-1"><span>En (Genişlik)</span><span id="navLogoWVal">64px</span></div>
-                <input id="setNavLogoW" type="range" min="32" max="180" step="2" value="64" class="w-full accent-sky-700" />
-              </div>
-              <div>
-                <div class="flex justify-between font-bold mb-1"><span>Boy (Yükseklik)</span><span id="navLogoHVal">52px</span></div>
-                <input id="setNavLogoH" type="range" min="32" max="130" step="2" value="52" class="w-full accent-sky-700" />
-              </div>
-              <div>
-                <div class="flex justify-between font-bold mb-1"><span>Köşe</span><span id="navLogoRadiusVal">14px</span></div>
-                <input id="setNavLogoRadius" type="range" min="0" max="60" step="2" value="14" class="w-full accent-sky-700" />
-              </div>
-              <div class="flex items-end">
-                <label class="inline-flex items-center gap-2 font-bold"><input id="setNavTextVisible" type="checkbox" class="accent-sky-700" />Yazıyı Göster</label>
-              </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div><div class="flex justify-between font-bold mb-1"><span>En</span><span id="navLogoWVal">64px</span></div><input id="setNavLogoW" type="range" min="32" max="180" step="2" value="64" class="w-full accent-sky-700" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Boy</span><span id="navLogoHVal">52px</span></div><input id="setNavLogoH" type="range" min="32" max="130" step="2" value="52" class="w-full accent-sky-700" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Banner'a Uzatma</span><span id="headerHeightVal">68px</span></div><input id="setHeaderHeight" type="range" min="60" max="156" step="4" value="68" class="w-full accent-sky-700" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Köşe</span><span id="navLogoRadiusVal">14px</span></div><input id="setNavLogoRadius" type="range" min="0" max="60" step="2" value="14" class="w-full accent-sky-700" /></div>
             </div>
           </div>
 
-          <!-- Üst Banner Kontrolleri -->
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h4 class="text-sm font-bold text-slate-900">Üst Banner & Logo Büyütme</h4>
-              <label class="inline-flex items-center gap-2 text-xs font-bold"><input id="setBannerVisible" type="checkbox" class="accent-sky-700" />Banner'ı Göster</label>
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-900">Üst Banner</h4>
+              <label class="inline-flex items-center gap-1.5 text-xs font-bold"><input id="setBannerVisible" type="checkbox" class="accent-sky-700" />Göster</label>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-              <div>
-                <div class="flex justify-between font-bold mb-1"><span>Kutu Yüksekliği</span><span id="bannerHeightVal">96px</span></div>
-                <input id="setBannerHeight" type="range" min="52" max="240" step="4" value="96" class="w-full accent-sky-700" />
-              </div>
-              <div>
-                <div class="flex justify-between font-bold mb-1"><span>Logo Büyütme</span><span id="bannerScaleVal">100%</span></div>
-                <input id="setBannerScale" type="range" min="50" max="220" step="5" value="100" class="w-full accent-sky-700" />
-              </div>
-              <div>
-                <label class="block font-bold mb-1">Hizalama</label>
-                <select id="setBannerAlign" class="w-full px-2.5 py-2 bg-white border rounded-lg">
-                  <option value="left">Sol</option>
-                  <option value="center">Orta</option>
-                  <option value="right">Sağ</option>
-                </select>
-              </div>
-              <div>
-                <label class="block font-bold mb-1">Sığdırma</label>
-                <select id="setBannerFit" class="w-full px-2.5 py-2 bg-white border rounded-lg">
-                  <option value="contain">Orantılı (Contain)</option>
-                  <option value="cover">Kutu Doldur (Cover)</option>
-                </select>
-              </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div><div class="flex justify-between font-bold mb-1"><span>Yükseklik</span><span id="bannerHeightVal">96px</span></div><input id="setBannerHeight" type="range" min="52" max="240" step="4" value="96" class="w-full accent-sky-700" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Logo Büyüt</span><span id="bannerScaleVal">100%</span></div><input id="setBannerScale" type="range" min="50" max="220" step="5" value="100" class="w-full accent-sky-700" /></div>
+              <div><label class="block font-bold mb-1">Hizalama</label><select id="setBannerAlign" class="w-full px-2.5 py-2 bg-white border rounded-lg"><option value="left">Sol</option><option value="center">Orta</option><option value="right">Sağ</option></select></div>
+              <div><label class="block font-bold mb-1">Sığdırma</label><select id="setBannerFit" class="w-full px-2.5 py-2 bg-white border rounded-lg"><option value="contain">Contain</option><option value="cover">Cover</option></select></div>
             </div>
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3"><h4 class="text-sm font-bold text-slate-900">Kategori Görselleri</h4><div id="categoryImagesEditor" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div></div>
-          <div class="flex justify-end"><button id="saveBrandBtn" type="button" class="bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold px-5 py-2.5 rounded-lg">Kaydet</button></div>
+          <div class="flex justify-end"><button id="saveBrandBtn" type="button" class="bg-sky-700 text-white text-sm font-bold px-5 py-2.5 rounded-lg">Kaydet</button></div>
         </div>
 
-        <!-- Temalar -->
+        <!-- 4. Firma -->
+        <div id="adminTabCompany" class="hidden p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Firma Adı</label><input id="setCompanyName" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border rounded-lg" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Alt Başlık</label><input id="setCompanySub" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border rounded-lg" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp</label><input id="setPhone" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border rounded-lg" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Instagram URL</label><input id="setInstagram" type="url" class="w-full px-3 py-2 text-sm bg-slate-50 border rounded-lg" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Admin Şifresi</label><input id="setAdminPass" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border rounded-lg" /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Açık Adres</label><input id="setAddress" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border rounded-lg" /></div>
+            <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Konum Linki</label><input id="setLocationUrl" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border rounded-lg" /></div>
+            <div class="sm:col-span-2"><label class="block text-xs font-semibold text-slate-700 mb-1">Hero Açıklaması</label><input id="setHeroDesc" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border rounded-lg" /></div>
+          </div>
+          <div class="flex justify-end"><button id="saveCompanyBtn" type="button" class="bg-sky-700 text-white text-sm font-bold px-5 py-2.5 rounded-lg">Firma Bilgilerini Kaydet</button></div>
+        </div>
+
+        <!-- 5. Tema & Yedek -->
         <div id="adminTabThemes" class="hidden p-4 sm:p-5 space-y-5">
-          <div class="space-y-2"><h4 class="text-sm font-bold text-slate-900">Hazır Konsept Temaları (5 Tema)</h4><div id="themePickerGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1"></div></div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3.5">
-            <div class="flex items-center justify-between gap-2"><h4 class="text-sm font-bold text-slate-900">Başlık Altı Arka Plan Görseli</h4><button id="clearBgImageBtn" type="button" class="text-xs font-semibold text-rose-600 hover:underline">Kaldır</button></div>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="setBgImageUrl" type="text" placeholder="Arka plan görseli URL..." class="flex-1 px-3 py-2 text-xs sm:text-sm bg-white border rounded-lg" />
-              <label class="cursor-pointer bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold px-3.5 py-2 rounded-lg inline-flex items-center justify-center gap-1.5 shrink-0"><i class="fa-solid fa-crop-simple"></i> Kırp<input id="bgImageFileInput" type="file" accept="image/*" class="hidden" /></label>
+          <div class="space-y-2"><h4 class="text-sm font-bold text-slate-900">Yerleşim & Renk Temaları (5 Stil)</h4><div id="themePickerGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div></div>
+          <div class="bg-slate-50 border rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between"><h4 class="text-sm font-bold text-slate-900">Arka Plan & Perde</h4><button id="clearBgImageBtn" type="button" class="text-xs text-rose-600 font-semibold">Kaldır</button></div>
+            <div class="flex gap-2">
+              <input id="setBgImageUrl" type="text" placeholder="Arka plan URL..." class="flex-1 px-3 py-2 text-xs sm:text-sm bg-white border rounded-lg" />
+              <label class="cursor-pointer bg-slate-200 text-xs font-bold px-3.5 py-2 rounded-lg shrink-0">Kırp<input id="bgImageFileInput" type="file" accept="image/*" class="hidden" /></label>
             </div>
-            <div class="bg-white border rounded-xl p-3 space-y-2">
-              <div class="flex items-center justify-between text-xs"><span class="font-bold">Perde Yoğunluğu</span><span id="bgOpacityVal" class="font-extrabold text-sky-700">45%</span></div>
-              <input id="setBgOpacity" type="range" min="0" max="95" step="5" value="45" class="w-full accent-sky-700" />
+            <div class="flex items-center gap-3 text-xs"><span class="font-bold">Perde</span><input id="setBgOpacity" type="range" min="0" max="95" step="5" value="45" class="flex-1 accent-sky-700" /><span id="bgOpacityVal" class="font-extrabold">45%</span></div>
+            <div class="flex justify-end"><button id="saveThemeBtn" type="button" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Temayı Kaydet</button></div>
+          </div>
+          <div class="bg-slate-50 border rounded-xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2"><input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 text-sm bg-white border rounded-lg" /><button id="qrGenBtn" type="button" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">QR</button></div>
+            <div id="qrResult" class="hidden flex justify-center p-3 bg-white border rounded-xl"><img id="qrImg" src="" alt="QR" class="w-44 h-44" /></div>
+            <div class="flex flex-wrap gap-2 justify-end">
+              <button id="exportJsonBtn" type="button" class="bg-white border text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek İndir</button>
+              <label class="cursor-pointer bg-white border text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek Yükle<input id="importJsonFile" type="file" accept=".json" class="hidden" /></label>
             </div>
-            <div id="bgPreviewBox" class="hidden rounded-xl overflow-hidden border h-28 bg-slate-900 relative"><img id="bgPreviewImg" src="" alt="" class="w-full h-full object-cover" /><div id="bgPreviewVeil" class="absolute inset-0 pointer-events-none"></div></div>
-          </div>
-          <div class="flex justify-end"><button id="saveThemeBtn" type="button" class="bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold px-5 py-2.5 rounded-lg">Temayı & Perdeyi Kaydet</button></div>
-        </div>
-
-        <!-- QR & Yedek -->
-        <div id="adminTabQr" class="hidden p-4 sm:p-5 space-y-5">
-          <div class="bg-slate-50 border rounded-xl p-4">
-            <div class="flex flex-col sm:flex-row gap-2 mb-3"><input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 text-sm bg-white border rounded-lg" /><button id="qrGenBtn" type="button" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Oluştur</button></div>
-            <div id="qrResult" class="hidden flex justify-center p-4 bg-white border rounded-xl"><img id="qrImg" src="" alt="QR Kod" class="w-48 h-48" /></div>
-          </div>
-          <div class="flex flex-wrap gap-2 justify-end">
-            <button id="exportJsonBtn" type="button" class="bg-slate-100 text-slate-800 text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek İndir</button>
-            <label class="cursor-pointer bg-white border text-slate-800 text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek Yükle<input id="importJsonFile" type="file" accept=".json" class="hidden" /></label>
           </div>
         </div>
       </div>
@@ -539,11 +511,11 @@
         { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', accent: 'bg-amber-600 text-white' }
       ];
       var THEMES = [
-        { id: 'kurumsal-buz', name: 'Kurumsal Buz', desc: 'Açık buz mavisi zemin, lacivert-turkuaz vurgu', swatch: 'linear-gradient(135deg,#0c4a6e,#0284c7,#e0f2fe)', veilRgb: '243, 247, 250' },
-        { id: 'hijyen-mint', name: 'Hijyen Mint', desc: 'Ferah nane yeşili ve temiz kurumsal kartlar', swatch: 'linear-gradient(135deg,#064e3b,#059669,#dcfce7)', veilRgb: '238, 250, 246' },
-        { id: 'celik-mavi', name: 'Çelik Mavi', desc: 'Koyu endüstriyel lacivert ve camgöbeği', swatch: 'linear-gradient(135deg,#0b192c,#0284c7,#38bdf8)', veilRgb: '11, 25, 44' },
-        { id: 'kum-bej', name: 'Kum & Grafit', desc: 'Sıcak taş/bej zemin, koyu antrasit kontrast', swatch: 'linear-gradient(135deg,#292524,#92400e,#f6f3ee)', veilRgb: '246, 243, 238' },
-        { id: 'derin-okyanus', name: 'Derin Okyanus', desc: 'Yüksek kontrastlı koyu deniz mavisi & teal', swatch: 'linear-gradient(135deg,#042f2e,#0d9488,#061b29)', veilRgb: '6, 27, 41' }
+        { id: 'kurumsal-buz', layout: 'classic', name: 'Kurumsal Klasik', desc: 'B2B vitrin • Banner üstte, 2 sütun kategori', swatch: 'linear-gradient(135deg,#0c4a6e,#0284c7,#e0f2fe)', veilRgb: '243, 247, 250' },
+        { id: 'hijyen-mint', layout: 'compact-grid', name: 'Kompakt Hijyen', desc: 'Toptan liste • Sıkı 2 sütun kart, mint vurgu', swatch: 'linear-gradient(135deg,#064e3b,#059669,#dcfce7)', veilRgb: '238, 250, 246' },
+        { id: 'celik-mavi', layout: 'banner-bottom', name: 'Katalog Önce', desc: 'Koyu çelik • Kategoriler üstte, hero altta', swatch: 'linear-gradient(135deg,#0b192c,#0284c7,#38bdf8)', veilRgb: '11, 25, 44' },
+        { id: 'kum-bej', layout: 'hero-below', name: 'Vitrin Odaklı', desc: 'Sıcak taş • Kategori ızgarası önce, banner altta', swatch: 'linear-gradient(135deg,#292524,#92400e,#f6f3ee)', veilRgb: '246, 243, 238' },
+        { id: 'derin-okyanus', layout: 'single-column', name: 'Tek Sütun Akış', desc: 'Derin okyanus • Geniş yatay kategori kartları', swatch: 'linear-gradient(135deg,#042f2e,#0d9488,#061b29)', veilRgb: '6, 27, 41' }
       ];
       var DEFAULT_DATA = {
         settings: {
@@ -552,7 +524,7 @@
           phone: '', instagram: '', address: '', locationUrl: '', logo: '', adminPass: '1234',
           theme: 'kurumsal-buz', backgroundImage: '', bgOverlayOpacity: 45,
           showPrices: true,
-          navLogoVisible: true, navTextVisible: true, navLogoW: 64, navLogoH: 52, navLogoRadius: 14,
+          headerHeight: 68, navLogoCenter: false, navLogoVisible: true, navTextVisible: true, navLogoW: 64, navLogoH: 52, navLogoRadius: 14,
           bannerVisible: true, bannerHeight: 96, bannerScale: 100, bannerAlign: 'center', bannerFit: 'contain',
           categoryImages: {}, subcategories: {}
         },
@@ -584,12 +556,10 @@
         return val.replace(/^(\d+([.,]\d+)?)/, '$1 ₺');
       }
       function sortAZ(list) {
-        return list.slice().sort(function (a, b) {
-          return String(a.name || '').localeCompare(String(b.name || ''), 'tr', { sensitivity: 'base' });
-        });
+        return list.slice().sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'tr', { sensitivity: 'base' }); });
       }
       function renderPriceHtml(p, compact) {
-        if (state.settings.showPrices === false) return '<span class="text-xs font-semibold theme-muted">Fiyat için sorunuz</span>';
+        if (state.settings.showPrices === false) return '<span class="text-xs font-bold theme-muted">İletişime geçiniz</span>';
         var txt = formatPriceText(p.price);
         var vatBadge = p.vatEnabled ? ' <span class="' + (compact ? 'text-[10px]' : 'text-xs') + ' font-bold text-teal-800 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded align-middle">artı KDV</span>' : '';
         return '<span>' + txt + '</span>' + vatBadge;
@@ -628,7 +598,7 @@
         var json = JSON.stringify(state); lastJson = json; writeLocalCache(json);
         persistQueue = persistQueue.then(function () {
           return fetch(DB_URL, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: json })
-            .then(function (r) { if (!r.ok) throw new Error(r.status); toast(msg || 'Tüm cihazlara kaydedildi'); })
+            .then(function (r) { if (!r.ok) throw new Error(r.status); toast(msg || 'Kaydedildi'); })
             .catch(function () { toast('Bulut kaydı başarısız!'); });
         });
       }
@@ -641,8 +611,7 @@
             if (d && typeof d === 'object') {
               var next = normalize(d); var j = JSON.stringify(next); writeLocalCache(j);
               if (j !== lastJson) {
-                lastJson = j; state = next;
-                renderAll();
+                lastJson = j; state = next; renderAll();
                 if (isAdminAuth && !$('adminPanelView').classList.contains('hidden')) renderAdminAll();
               }
             } else if (initIfEmpty) persist('İlk katalog oluşturuldu');
@@ -655,6 +624,7 @@
         var s = state.settings;
         var tObj = THEMES.find(function (t) { return t.id === s.theme; }) || THEMES[0];
         document.body.setAttribute('data-theme', tObj.id);
+        document.body.setAttribute('data-layout', tObj.layout || 'classic');
         var op = Math.max(0, Math.min(95, parseInt(s.bgOverlayOpacity, 10) || 0));
         var alpha = (op / 100).toFixed(2);
         document.body.style.setProperty('--bg-veil-alpha', alpha);
@@ -663,10 +633,6 @@
         if ($('setBgImageUrl') && document.activeElement !== $('setBgImageUrl')) $('setBgImageUrl').value = bgUrl;
         if ($('setBgOpacity') && document.activeElement !== $('setBgOpacity')) $('setBgOpacity').value = op;
         if ($('bgOpacityVal')) $('bgOpacityVal').textContent = op + '%';
-        if ($('bgPreviewBox') && $('bgPreviewImg')) {
-          if (bgUrl) { $('bgPreviewImg').src = bgUrl; if ($('bgPreviewVeil')) $('bgPreviewVeil').style.background = 'rgba(' + tObj.veilRgb + ',' + alpha + ')'; $('bgPreviewBox').classList.remove('hidden'); }
-          else $('bgPreviewBox').classList.add('hidden');
-        }
       }
 
       function renderBrand() {
@@ -676,21 +642,24 @@
         $('heroTitle').textContent = s.companyName + ' Ürün Kataloğu'; $('heroDesc').textContent = s.heroDesc;
         $('footerCompanyName').textContent = s.companyName;
 
-        // Menü logosu en & boy ayarları
+        var hHeight = Math.max(60, Math.min(156, parseInt(s.headerHeight, 10) || 68));
         var logoW = Math.max(32, Math.min(180, parseInt(s.navLogoW, 10) || 64));
         var logoH = Math.max(32, Math.min(130, parseInt(s.navLogoH, 10) || 52));
         var logoRadius = Math.max(0, Math.min(60, parseInt(s.navLogoRadius, 10) || 14));
+        document.body.style.setProperty('--header-min-h', hHeight + 'px');
         document.body.style.setProperty('--nav-logo-w', logoW + 'px');
         document.body.style.setProperty('--nav-logo-h', logoH + 'px');
         document.body.style.setProperty('--nav-logo-radius', logoRadius + 'px');
+
+        var brandBtn = $('topBrandBtn');
+        brandBtn.classList.toggle('justify-center', !!s.navLogoCenter);
         $('topLogoBox').classList.toggle('hidden', s.navLogoVisible === false);
-        $('topBrandTextWrap').classList.toggle('hidden', s.navTextVisible === false);
+        $('topBrandTextWrap').classList.toggle('hidden', s.navTextVisible === false || !!s.navLogoCenter);
 
         var logoSrc = (s.logo || '').trim();
         var logoHtml = logoSrc ? '<img src="' + logoSrc + '" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
         $('topLogoBox').innerHTML = logoHtml; $('previewLogoWrap').innerHTML = logoHtml;
 
-        // Üst banner ayarları + logo büyütme
         var bHeight = Math.max(52, Math.min(240, parseInt(s.bannerHeight, 10) || 96));
         var bScale = Math.max(50, Math.min(220, parseInt(s.bannerScale, 10) || 100));
         document.body.style.setProperty('--banner-height', bHeight + 'px');
@@ -722,7 +691,7 @@
         var btn = $('toggleAllPricesBtn'); if (!btn) return;
         var visible = state.settings.showPrices !== false;
         btn.textContent = visible ? 'Fiyatları Gizle' : 'Fiyatları Göster';
-        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ' + (visible ? 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100');
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ' + (visible ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200');
       }
 
       function renderCategories() {
@@ -734,7 +703,7 @@
           var img = (catImgs[cat.id] || '').trim();
           var media = img ? '<div class="w-14 h-14 rounded-xl overflow-hidden border shrink-0"><img src="' + img + '" class="w-full h-full object-cover" /></div>'
             : '<div class="w-12 h-12 rounded-xl ' + (cat.accent || 'bg-sky-700 text-white') + ' flex items-center justify-center text-lg shrink-0"><i class="fa-solid ' + (cat.icon || 'fa-box-open') + '"></i></div>';
-          return '<button type="button" data-cat="' + cat.id + '" class="cat-card surface-card surface-card-hover w-full text-left rounded-2xl p-4 sm:p-5 transition flex items-center justify-between gap-4 group"><div class="flex items-center gap-3.5 min-w-0">' + media + '<div class="min-w-0"><h3 class="text-base sm:text-lg font-extrabold truncate">' + cat.name + '</h3><p class="text-xs sm:text-sm theme-muted line-clamp-1">' + (cat.desc || '') + (subCnt ? ' • ' + subCnt + ' alt kategori' : '') + '</p></div></div><div class="flex items-center gap-2 shrink-0"><span class="text-xs font-bold theme-pill px-3 py-1 rounded-full">' + cnt + ' Ürün</span><i class="fa-solid fa-chevron-right theme-muted text-xs"></i></div></button>';
+          return '<button type="button" data-cat="' + cat.id + '" class="cat-card surface-card surface-card-hover w-full text-left rounded-2xl p-4 sm:p-5 transition flex items-center justify-between gap-4 group"><div class="flex items-center gap-3.5 min-w-0">' + media + '<div class="min-w-0"><h3 class="text-base sm:text-lg font-extrabold truncate">' + cat.name + '</h3><p class="text-xs sm:text-sm theme-muted line-clamp-1">' + (cat.desc || '') + (subCnt ? ' • ' + subCnt + ' alt' : '') + '</p></div></div><div class="flex items-center gap-2 shrink-0"><span class="text-xs font-bold theme-pill px-3 py-1 rounded-full">' + cnt + ' Ürün</span><i class="fa-solid fa-chevron-right theme-muted text-xs"></i></div></button>';
         }).join('');
         document.querySelectorAll('.cat-card').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
       }
@@ -755,41 +724,34 @@
         var subs = ((state.settings.subcategories || {})[activeCategory] || []);
         if (subs.length) {
           $('subCatTabs').classList.remove('hidden');
-          $('subCatTabs').innerHTML = ['<button type="button" data-sub="all" class="sub-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ' + (activeSubcategory === 'all' ? 'theme-pill-active' : 'theme-pill') + '">Tüm Alt Kategoriler</button>']
+          $('subCatTabs').innerHTML = ['<button type="button" data-sub="all" class="sub-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ' + (activeSubcategory === 'all' ? 'theme-pill-active' : 'theme-pill') + '">Tümü</button>']
             .concat(subs.map(function (s) { return '<button type="button" data-sub="' + s + '" class="sub-tab px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ' + (activeSubcategory === s ? 'theme-pill-active font-bold' : 'theme-pill') + '">' + s + '</button>'; })).join('');
           document.querySelectorAll('.sub-tab').forEach(function (b) { b.addEventListener('click', function () { activeSubcategory = b.getAttribute('data-sub'); renderCategoryProducts(); }); });
-        } else {
-          $('subCatTabs').classList.add('hidden');
-        }
+        } else { $('subCatTabs').classList.add('hidden'); }
 
         var catProds = state.products.filter(function (p) { return p.category === activeCategory; });
         var brands = [];
         catProds.forEach(function (p) { var br = (p.brand || '').trim(); if (br && brands.indexOf(br) === -1) brands.push(br); });
         brands.sort(function (a, b) { return a.localeCompare(b, 'tr', { sensitivity: 'base' }); });
 
-        var sel = $('brandFilterSelect');
-        var prevBrand = activeBrand;
+        var sel = $('brandFilterSelect'); var prevBrand = activeBrand;
         sel.innerHTML = '<option value="all">Tüm Markalar (' + brands.length + ')</option>' + brands.map(function (br) { return '<option value="' + br + '">' + br + '</option>'; }).join('');
-        sel.value = brands.indexOf(prevBrand) > -1 ? prevBrand : 'all';
-        activeBrand = sel.value;
+        sel.value = brands.indexOf(prevBrand) > -1 ? prevBrand : 'all'; activeBrand = sel.value;
 
         if (brands.length) {
           $('brandFilterPills').classList.remove('hidden');
           $('brandFilterPills').innerHTML = ['<button type="button" data-br="all" class="br-pill px-3 py-1 rounded-lg text-[11px] font-bold ' + (activeBrand === 'all' ? 'theme-pill-active' : 'theme-pill') + '">Tümü</button>']
             .concat(brands.map(function (br) { return '<button type="button" data-br="' + br + '" class="br-pill px-3 py-1 rounded-lg text-[11px] font-semibold ' + (activeBrand === br ? 'theme-pill-active font-bold' : 'theme-pill') + '">' + br + '</button>'; })).join('');
           document.querySelectorAll('.br-pill').forEach(function (b) { b.addEventListener('click', function () { activeBrand = b.getAttribute('data-br'); renderCategoryProducts(); }); });
-        } else {
-          $('brandFilterPills').classList.add('hidden');
-        }
+        } else { $('brandFilterPills').classList.add('hidden'); }
 
         var q = ($('searchInput').value || '').trim().toLowerCase();
-        var filtered = catProds.filter(function (p) {
+        var filtered = sortAZ(catProds.filter(function (p) {
           if (activeSubcategory !== 'all' && (p.subcategory || '') !== activeSubcategory) return false;
           if (activeBrand !== 'all' && (p.brand || '').trim() !== activeBrand) return false;
           if (q && ((p.name || '').toLowerCase().indexOf(q) === -1 && (p.brand || '').toLowerCase().indexOf(q) === -1 && (p.desc || '').toLowerCase().indexOf(q) === -1)) return false;
           return true;
-        });
-        filtered = sortAZ(filtered);
+        }));
 
         $('activeCategoryTitle').textContent = cat.name;
         $('activeCategoryCount').textContent = filtered.length + ' ürün • A–Z sıralı';
@@ -815,18 +777,15 @@
 
       function populateCategorySelects() {
         var opts = state.categories.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join('');
-        $('prodCategory').innerHTML = opts;
-        $('subCatParentSelect').innerHTML = opts;
-        $('adminFilterCat').innerHTML = '<option value="all">Tümü</option>' + opts;
+        $('prodCategory').innerHTML = opts; $('subCatParentSelect').innerHTML = opts; $('adminFilterCat').innerHTML = '<option value="all">Tümü</option>' + opts;
         populateSubcatSelect();
         var brands = [];
         state.products.forEach(function (p) { var b = (p.brand || '').trim(); if (b && brands.indexOf(b) === -1) brands.push(b); });
         $('brandSuggestions').innerHTML = brands.map(function (b) { return '<option value="' + b + '">'; }).join('');
       }
       function populateSubcatSelect(selectedSub) {
-        var catId = $('prodCategory').value;
-        var subs = ((state.settings.subcategories || {})[catId] || []);
-        $('prodSubcategory').innerHTML = '<option value="">Alt Kategori (Opsiyonel)</option>' + subs.map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join('');
+        var subs = ((state.settings.subcategories || {})[$('prodCategory').value] || []);
+        $('prodSubcategory').innerHTML = '<option value="">Alt Kategori</option>' + subs.map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join('');
         if (selectedSub) $('prodSubcategory').value = selectedSub;
       }
 
@@ -835,46 +794,22 @@
         $('adminCategoryTree').innerHTML = state.categories.map(function (cat) {
           var subs = subsMap[cat.id] || [];
           var isDefault = DEFAULT_CATEGORIES.some(function (d) { return d.id === cat.id; });
-          return '<div class="bg-white border rounded-xl p-3.5 space-y-2.5">' +
-            '<div class="flex items-center justify-between gap-2"><div><span class="text-sm font-extrabold text-slate-900">' + cat.name + '</span><span class="text-[11px] text-slate-500 ml-2">' + (cat.desc || '') + '</span></div>' +
-            (isDefault ? '<span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Ana Kalem</span>' : '<button type="button" data-del-cat="' + cat.id + '" class="text-xs font-bold text-rose-600">Kategoriyi Sil</button>') + '</div>' +
-            '<div class="flex flex-wrap gap-1.5">' + (subs.length ? subs.map(function (s) { return '<span class="inline-flex items-center gap-1.5 text-xs bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-1 rounded-full">' + s + '<button type="button" data-del-sub-cat="' + cat.id + '" data-del-sub="' + s + '" class="text-rose-600 font-extrabold">×</button></span>'; }).join('') : '<span class="text-[11px] text-slate-400">Alt kategori yok</span>') + '</div></div>';
+          return '<div class="bg-white border rounded-xl p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div><span class="text-sm font-extrabold text-slate-900">' + cat.name + '</span><span class="text-[11px] text-slate-500 ml-2">' + (cat.desc || '') + '</span></div>' + (isDefault ? '<span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Ana</span>' : '<button type="button" data-del-cat="' + cat.id + '" class="text-xs font-bold text-rose-600">Sil</button>') + '</div><div class="flex flex-wrap gap-1.5">' + (subs.length ? subs.map(function (s) { return '<span class="inline-flex items-center gap-1 text-xs bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-0.5 rounded-full">' + s + '<button type="button" data-del-sub-cat="' + cat.id + '" data-del-sub="' + s + '" class="text-rose-600 font-extrabold">×</button></span>'; }).join('') : '<span class="text-[11px] text-slate-400">Alt kategori yok</span>') + '</div></div>';
         }).join('');
-        document.querySelectorAll('[data-del-cat]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            var id = b.getAttribute('data-del-cat');
-            state.categories = state.categories.filter(function (c) { return c.id !== id; });
-            renderAll(); renderAdminAll(); persist('Kategori silindi');
-          });
-        });
-        document.querySelectorAll('[data-del-sub]').forEach(function (b) {
-          b.addEventListener('click', function () {
-            var cid = b.getAttribute('data-del-sub-cat'), sub = b.getAttribute('data-del-sub');
-            state.settings.subcategories[cid] = (state.settings.subcategories[cid] || []).filter(function (x) { return x !== sub; });
-            renderAll(); renderAdminAll(); persist('Alt kategori silindi');
-          });
-        });
+        document.querySelectorAll('[data-del-cat]').forEach(function (b) { b.addEventListener('click', function () { state.categories = state.categories.filter(function (c) { return c.id !== b.getAttribute('data-del-cat'); }); renderAll(); renderAdminAll(); persist('Kategori silindi'); }); });
+        document.querySelectorAll('[data-del-sub]').forEach(function (b) { b.addEventListener('click', function () { var cid = b.getAttribute('data-del-sub-cat'), sub = b.getAttribute('data-del-sub'); state.settings.subcategories[cid] = (state.settings.subcategories[cid] || []).filter(function (x) { return x !== sub; }); renderAll(); renderAdminCategoryTree(); persist('Alt kategori silindi'); }); });
       }
 
       function renderAdminProducts() {
         var f = $('adminFilterCat').value || 'all';
         var list = sortAZ(f === 'all' ? state.products : state.products.filter(function (p) { return p.category === f; }));
-        $('adminProdCount').textContent = list.length;
-        renderPriceToggleBtn();
+        $('adminProdCount').textContent = list.length; renderPriceToggleBtn();
         $('adminProductList').innerHTML = list.map(function (p) {
           var meta = [p.brand, p.subcategory].filter(Boolean).join(' • ');
           return '<div class="flex items-center justify-between gap-2 bg-white border rounded-xl p-2.5"><div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" class="w-11 h-11 rounded-lg object-cover shrink-0" /><div class="min-w-0"><p class="text-sm font-bold truncate">' + p.name + '</p><p class="text-xs text-sky-800">' + formatPriceText(p.price) + (p.vatEnabled ? ' <span class="text-teal-700 font-bold">+KDV</span>' : '') + (meta ? ' <span class="text-slate-500">• ' + meta + '</span>' : '') + '</p></div></div><div class="flex gap-1 shrink-0"><button data-vat="' + p.id + '" class="vat-btn px-2 py-1 text-xs font-bold rounded bg-amber-50 text-amber-800 border border-amber-200">' + (p.vatEnabled ? 'KDV Sil' : '+KDV') + '</button><button data-edit="' + p.id + '" class="edit-btn px-2 py-1 text-xs font-semibold rounded bg-slate-100">Düzenle</button><button data-del="' + p.id + '" class="del-btn px-2 py-1 text-xs font-semibold rounded bg-rose-50 text-rose-700">Sil</button></div></div>';
         }).join('');
         document.querySelectorAll('.vat-btn').forEach(function (b) { b.addEventListener('click', function () { var p = state.products.find(function (x) { return x.id === b.getAttribute('data-vat'); }); if (p) { p.vatEnabled = !p.vatEnabled; renderAdminProducts(); persist('KDV güncellendi'); } }); });
-        document.querySelectorAll('.edit-btn').forEach(function (b) {
-          b.addEventListener('click', function () {
-            var p = state.products.find(function (x) { return x.id === b.getAttribute('data-edit'); }); if (!p) return;
-            $('editProductId').value = p.id; $('prodCategory').value = p.category; populateSubcatSelect(p.subcategory || '');
-            $('prodBrand').value = p.brand || ''; $('prodName').value = p.name; $('prodPrice').value = p.price;
-            $('prodImgUrl').value = p.img || ''; $('prodDesc').value = p.desc || ''; $('prodVatEnabled').checked = !!p.vatEnabled;
-            $('productFormTitle').textContent = 'Ürünü Düzenle'; $('cancelEditBtn').classList.remove('hidden'); switchAdminTab('products');
-          });
-        });
+        document.querySelectorAll('.edit-btn').forEach(function (b) { b.addEventListener('click', function () { var p = state.products.find(function (x) { return x.id === b.getAttribute('data-edit'); }); if (!p) return; $('editProductId').value = p.id; $('prodCategory').value = p.category; populateSubcatSelect(p.subcategory || ''); $('prodBrand').value = p.brand || ''; $('prodName').value = p.name; $('prodPrice').value = p.price; $('prodImgUrl').value = p.img || ''; $('prodDesc').value = p.desc || ''; $('prodVatEnabled').checked = !!p.vatEnabled; $('productFormTitle').textContent = 'Ürünü Düzenle'; $('cancelEditBtn').classList.remove('hidden'); switchAdminTab('products'); }); });
         document.querySelectorAll('.del-btn').forEach(function (b) { b.addEventListener('click', function () { state.products = state.products.filter(function (x) { return x.id !== b.getAttribute('data-del'); }); renderAdminProducts(); renderCategories(); persist('Ürün silindi'); }); });
       }
 
@@ -892,7 +827,7 @@
           var active = t.id === (state.settings.theme || 'kurumsal-buz');
           return '<button type="button" data-theme-id="' + t.id + '" class="theme-option text-left rounded-xl p-3 border transition ' + (active ? 'border-sky-700 bg-sky-50 ring-2 ring-sky-600/30' : 'border-slate-200 bg-white') + '"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-lg shrink-0" style="background:' + t.swatch + '"></span><div class="min-w-0 flex-1"><div class="text-xs font-extrabold text-slate-900">' + t.name + '</div><p class="text-[11px] text-slate-500">' + t.desc + '</p></div></div></button>';
         }).join('');
-        document.querySelectorAll('.theme-option').forEach(function (btn) { btn.addEventListener('click', function () { state.settings.theme = btn.getAttribute('data-theme-id'); renderThemeAndBg(); renderThemePicker(); persist('Tema güncellendi'); }); });
+        document.querySelectorAll('.theme-option').forEach(function (btn) { btn.addEventListener('click', function () { state.settings.theme = btn.getAttribute('data-theme-id'); renderThemeAndBg(); renderThemePicker(); persist('Yerleşim ve tema güncellendi'); }); });
       }
 
       function renderAdminAll() {
@@ -900,7 +835,8 @@
         $('setCompanyName').value = s.companyName || ''; $('setCompanySub').value = s.companySub || ''; $('setPhone').value = s.phone || '';
         $('setInstagram').value = s.instagram || ''; $('setAddress').value = s.address || ''; $('setLocationUrl').value = s.locationUrl || '';
         $('setHeroDesc').value = s.heroDesc || ''; $('setAdminPass').value = s.adminPass || '1234';
-        $('setNavLogoVisible').checked = s.navLogoVisible !== false; $('setNavTextVisible').checked = s.navTextVisible !== false;
+        $('setNavLogoCenter').checked = !!s.navLogoCenter; $('setNavLogoVisible').checked = s.navLogoVisible !== false; $('setNavTextVisible').checked = s.navTextVisible !== false;
+        $('setHeaderHeight').value = s.headerHeight || 68; $('headerHeightVal').textContent = (s.headerHeight || 68) + 'px';
         $('setNavLogoW').value = s.navLogoW || 64; $('navLogoWVal').textContent = (s.navLogoW || 64) + 'px';
         $('setNavLogoH').value = s.navLogoH || 52; $('navLogoHVal').textContent = (s.navLogoH || 52) + 'px';
         $('setNavLogoRadius').value = s.navLogoRadius || 14; $('navLogoRadiusVal').textContent = (s.navLogoRadius || 14) + 'px';
@@ -912,16 +848,13 @@
         populateCategorySelects(); renderAdminProducts(); renderAdminCategoryTree(); renderCategoryImagesEditor(); renderThemePicker(); renderThemeAndBg();
       }
 
-      function renderAll() {
-        renderThemeAndBg(); renderBrand(); renderCategories();
-        if (activeCategory) renderCategoryProducts();
-      }
+      function renderAll() { renderThemeAndBg(); renderBrand(); renderCategories(); if (activeCategory) renderCategoryProducts(); }
 
       function switchAdminTab(tab) {
-        ['products', 'categories', 'brand', 'themes', 'qr'].forEach(function (t) {
+        ['products', 'categories', 'brand', 'company', 'themes'].forEach(function (t) {
           $('adminTab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
           var b = $('tabBtn' + t[0].toUpperCase() + t.slice(1));
-          b.className = 'admin-tab px-3 py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap ' + (t === tab ? 'font-bold border-sky-700 text-sky-800' : 'font-semibold border-transparent text-slate-500');
+          b.className = 'admin-tab px-3.5 py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap ' + (t === tab ? 'font-bold border-sky-700 text-sky-800' : 'font-semibold border-transparent text-slate-500');
         });
       }
 
@@ -949,7 +882,6 @@
         return c;
       }
 
-      // Olaylar
       $('topBrandBtn').addEventListener('click', goHome); $('navHomeBtn').addEventListener('click', goHome); $('topBannerBtn').addEventListener('click', goHome); $('backHomeBtn').addEventListener('click', goHome);
       $('exploreCatsBtn').addEventListener('click', function () { $('categoriesSection').scrollIntoView({ behavior: 'smooth' }); });
       $('manualSyncBtn').addEventListener('click', function () { pull(false, true); });
@@ -968,70 +900,45 @@
       document.querySelectorAll('.admin-tab').forEach(function (b) { b.addEventListener('click', function () { switchAdminTab(b.getAttribute('data-tab')); }); });
       $('prodCategory').addEventListener('change', function () { populateSubcatSelect(); });
       $('adminFilterCat').addEventListener('change', renderAdminProducts);
+      $('toggleAllPricesBtn').addEventListener('click', function () { state.settings.showPrices = state.settings.showPrices === false ? true : false; renderPriceToggleBtn(); if (activeCategory) renderCategoryProducts(); persist(state.settings.showPrices ? 'Fiyatlar açıldı' : 'Fiyatlar gizlendi'); });
 
-      $('toggleAllPricesBtn').addEventListener('click', function () {
-        state.settings.showPrices = state.settings.showPrices === false ? true : false;
-        renderPriceToggleBtn();
-        if (activeCategory) renderCategoryProducts();
-        persist(state.settings.showPrices ? 'Tüm fiyatlar görünür yapıldı' : 'Tüm fiyatlar gizlendi');
-      });
+      $('newCatForm').addEventListener('submit', function (e) { e.preventDefault(); var name = $('newCatName').value.trim(); if (!name) return; var id = name.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-3); state.categories.push({ id: id, name: name, desc: $('newCatDesc').value.trim() || 'Özel kategori', icon: 'fa-box-open', accent: 'bg-sky-700 text-white' }); $('newCatForm').reset(); renderAll(); renderAdminAll(); persist('Kategori eklendi'); });
+      $('addSubCatBtn').addEventListener('click', function () { var cid = $('subCatParentSelect').value, sub = $('newSubCatName').value.trim(); if (!cid || !sub) return; state.settings.subcategories = state.settings.subcategories || {}; state.settings.subcategories[cid] = state.settings.subcategories[cid] || []; if (state.settings.subcategories[cid].indexOf(sub) === -1) state.settings.subcategories[cid].push(sub); $('newSubCatName').value = ''; renderAll(); renderAdminCategoryTree(); populateSubcatSelect(); persist('Alt kategori eklendi'); });
 
-      $('newCatForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var name = $('newCatName').value.trim(); if (!name) return;
-        var id = name.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-3);
-        state.categories.push({ id: id, name: name, desc: $('newCatDesc').value.trim() || 'Özel kategori', icon: $('newCatIcon').value, accent: 'bg-sky-700 text-white' });
-        $('newCatForm').reset(); renderAll(); renderAdminAll(); persist('Ana kategori eklendi');
-      });
-      $('addSubCatBtn').addEventListener('click', function () {
-        var cid = $('subCatParentSelect').value, sub = $('newSubCatName').value.trim(); if (!cid || !sub) return;
-        state.settings.subcategories = state.settings.subcategories || {};
-        state.settings.subcategories[cid] = state.settings.subcategories[cid] || [];
-        if (state.settings.subcategories[cid].indexOf(sub) === -1) state.settings.subcategories[cid].push(sub);
-        $('newSubCatName').value = ''; renderAll(); renderAdminCategoryTree(); populateSubcatSelect(); persist('Seçili kategoriye alt kategori eklendi');
-      });
-
-      $('productForm').addEventListener('submit', function (e) {
-        e.preventDefault(); var id = $('editProductId').value;
-        var item = {
-          id: id || 'p_' + Date.now(), category: $('prodCategory').value, subcategory: $('prodSubcategory').value,
-          brand: $('prodBrand').value.trim(), name: $('prodName').value.trim(), price: formatPriceText($('prodPrice').value.trim()),
-          vatEnabled: $('prodVatEnabled').checked, img: $('prodImgUrl').value.trim() || FALLBACK_IMG, desc: $('prodDesc').value.trim()
-        };
-        if (id) { var i = state.products.findIndex(function (x) { return x.id === id; }); if (i > -1) state.products[i] = item; } else state.products.unshift(item);
-        $('productForm').reset(); $('editProductId').value = ''; $('cancelEditBtn').classList.add('hidden');
-        renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts(); persist('Ürün kaydedildi');
-      });
+      $('productForm').addEventListener('submit', function (e) { e.preventDefault(); var id = $('editProductId').value; var item = { id: id || 'p_' + Date.now(), category: $('prodCategory').value, subcategory: $('prodSubcategory').value, brand: $('prodBrand').value.trim(), name: $('prodName').value.trim(), price: formatPriceText($('prodPrice').value.trim()), vatEnabled: $('prodVatEnabled').checked, img: $('prodImgUrl').value.trim() || FALLBACK_IMG, desc: $('prodDesc').value.trim() }; if (id) { var i = state.products.findIndex(function (x) { return x.id === id; }); if (i > -1) state.products[i] = item; } else state.products.unshift(item); $('productForm').reset(); $('editProductId').value = ''; $('cancelEditBtn').classList.add('hidden'); renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts(); persist('Ürün kaydedildi'); });
       $('cancelEditBtn').addEventListener('click', function () { $('productForm').reset(); $('editProductId').value = ''; $('cancelEditBtn').classList.add('hidden'); });
-      $('bulkVatCheckbox').addEventListener('change', function (e) {
-        var f = $('adminFilterCat').value;
-        state.products.forEach(function (p) { if (f === 'all' || p.category === f) p.vatEnabled = e.target.checked; });
-        renderAdminProducts(); persist('Toplu KDV güncellendi');
-      });
 
+      $('setHeaderHeight').addEventListener('input', function (e) { state.settings.headerHeight = +e.target.value; $('headerHeightVal').textContent = e.target.value + 'px'; renderBrand(); });
       $('setNavLogoW').addEventListener('input', function (e) { state.settings.navLogoW = +e.target.value; $('navLogoWVal').textContent = e.target.value + 'px'; renderBrand(); });
       $('setNavLogoH').addEventListener('input', function (e) { state.settings.navLogoH = +e.target.value; $('navLogoHVal').textContent = e.target.value + 'px'; renderBrand(); });
       $('setNavLogoRadius').addEventListener('input', function (e) { state.settings.navLogoRadius = +e.target.value; $('navLogoRadiusVal').textContent = e.target.value + 'px'; renderBrand(); });
+      $('setNavLogoCenter').addEventListener('change', function (e) { state.settings.navLogoCenter = e.target.checked; renderBrand(); });
+      $('setNavLogoVisible').addEventListener('change', function (e) { state.settings.navLogoVisible = e.target.checked; renderBrand(); });
+      $('setNavTextVisible').addEventListener('change', function (e) { state.settings.navTextVisible = e.target.checked; renderBrand(); });
+      $('setBannerVisible').addEventListener('change', function (e) { state.settings.bannerVisible = e.target.checked; renderBrand(); });
       $('setBannerHeight').addEventListener('input', function (e) { state.settings.bannerHeight = +e.target.value; $('bannerHeightVal').textContent = e.target.value + 'px'; renderBrand(); });
       $('setBannerScale').addEventListener('input', function (e) { state.settings.bannerScale = +e.target.value; $('bannerScaleVal').textContent = e.target.value + '%'; renderBrand(); });
       $('setBannerAlign').addEventListener('change', function (e) { state.settings.bannerAlign = e.target.value; renderBrand(); });
       $('setBannerFit').addEventListener('change', function (e) { state.settings.bannerFit = e.target.value; renderBrand(); });
-      $('setNavLogoVisible').addEventListener('change', function (e) { state.settings.navLogoVisible = e.target.checked; renderBrand(); });
-      $('setNavTextVisible').addEventListener('change', function (e) { state.settings.navTextVisible = e.target.checked; renderBrand(); });
-      $('setBannerVisible').addEventListener('change', function (e) { state.settings.bannerVisible = e.target.checked; renderBrand(); });
 
       $('saveBrandBtn').addEventListener('click', function () {
         var s = state.settings;
-        s.companyName = $('setCompanyName').value.trim() || 'Diyar Temizlik'; s.companySub = $('setCompanySub').value.trim();
-        s.phone = $('setPhone').value.trim(); s.instagram = normalizeInstagramUrl($('setInstagram').value);
-        s.address = $('setAddress').value.trim(); s.locationUrl = $('setLocationUrl').value.trim(); s.heroDesc = $('setHeroDesc').value.trim();
+        s.headerHeight = +$('setHeaderHeight').value; s.navLogoCenter = $('setNavLogoCenter').checked;
         s.navLogoVisible = $('setNavLogoVisible').checked; s.navTextVisible = $('setNavTextVisible').checked;
         s.navLogoW = +$('setNavLogoW').value; s.navLogoH = +$('setNavLogoH').value; s.navLogoRadius = +$('setNavLogoRadius').value;
         s.bannerVisible = $('setBannerVisible').checked; s.bannerHeight = +$('setBannerHeight').value; s.bannerScale = +$('setBannerScale').value;
         s.bannerAlign = $('setBannerAlign').value; s.bannerFit = $('setBannerFit').value;
         document.querySelectorAll('[data-cat-url]').forEach(function (inp) { s.categoryImages[inp.getAttribute('data-cat-url')] = inp.value.trim(); });
+        renderAll(); persist('Logo & banner kaydedildi');
+      });
+
+      $('saveCompanyBtn').addEventListener('click', function () {
+        var s = state.settings;
+        s.companyName = $('setCompanyName').value.trim() || 'Diyar Temizlik'; s.companySub = $('setCompanySub').value.trim();
+        s.phone = $('setPhone').value.trim(); s.instagram = normalizeInstagramUrl($('setInstagram').value);
+        s.address = $('setAddress').value.trim(); s.locationUrl = $('setLocationUrl').value.trim(); s.heroDesc = $('setHeroDesc').value.trim();
         if ($('setAdminPass').value.trim()) s.adminPass = $('setAdminPass').value.trim();
-        renderAll(); persist('Logo, banner ve firma ayarları kaydedildi');
+        renderAll(); persist('Firma bilgileri kaydedildi');
       });
 
       $('prodImgFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'product'); e.target.value = ''; });
@@ -1050,25 +957,14 @@
       cEl.addEventListener('mousedown', function (e) { cropState.dragging = true; cropState.lastX = e.clientX; cropState.lastY = e.clientY; });
       window.addEventListener('mousemove', function (e) { if (!cropState.dragging) return; cropState.panX += e.clientX - cropState.lastX; cropState.panY += e.clientY - cropState.lastY; cropState.lastX = e.clientX; cropState.lastY = e.clientY; renderCropCanvas(false); });
       window.addEventListener('mouseup', function () { cropState.dragging = false; });
-      $('cropApplyBtn').addEventListener('click', function () {
-        var out = renderCropCanvas(true); if (!out) return; var dataUrl = out.toDataURL('image/jpeg', 0.85);
-        if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kaydedildi'); }
-        else if (cropState.mode === 'bg') { state.settings.backgroundImage = dataUrl; renderThemeAndBg(); persist('Arka plan kaydedildi'); }
-        else if (cropState.mode === 'category' && cropState.targetCat) { state.settings.categoryImages[cropState.targetCat] = dataUrl; renderCategories(); renderCategoryImagesEditor(); persist('Kategori görseli kaydedildi'); }
-        else $('prodImgUrl').value = dataUrl;
-        $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex');
-      });
+      $('cropApplyBtn').addEventListener('click', function () { var out = renderCropCanvas(true); if (!out) return; var dataUrl = out.toDataURL('image/jpeg', 0.85); if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kaydedildi'); } else if (cropState.mode === 'bg') { state.settings.backgroundImage = dataUrl; renderThemeAndBg(); persist('Arka plan kaydedildi'); } else if (cropState.mode === 'category' && cropState.targetCat) { state.settings.categoryImages[cropState.targetCat] = dataUrl; renderCategories(); renderCategoryImagesEditor(); persist('Kategori görseli kaydedildi'); } else $('prodImgUrl').value = dataUrl; $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); });
       $('clearLogoBtn').addEventListener('click', function () { state.settings.logo = ''; renderBrand(); persist('Logo kaldırıldı'); });
       $('clearBgImageBtn').addEventListener('click', function () { state.settings.backgroundImage = ''; renderThemeAndBg(); persist('Arka plan kaldırıldı'); });
-      $('setBgOpacity').addEventListener('input', function (e) { state.settings.bgOverlayOpacity = +e.target.value; renderThemeAndBg(); });
+      $('setBgOpacity').addEventListener('input', function (e) { state.settings.bgOverlayOpacity = +e.target.value; $('bgOpacityVal').textContent = e.target.value + '%'; renderThemeAndBg(); });
       $('saveThemeBtn').addEventListener('click', function () { state.settings.backgroundImage = $('setBgImageUrl').value.trim(); state.settings.bgOverlayOpacity = +$('setBgOpacity').value; renderThemeAndBg(); persist('Tema ve perde kaydedildi'); });
       $('qrGenBtn').addEventListener('click', function () { var u = $('qrUrlInput').value.trim(); if (u) { $('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(u); $('qrResult').classList.remove('hidden'); } });
       $('exportJsonBtn').addEventListener('click', function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'diyar-temizlik-yedek.json'; a.click(); });
-      $('importJsonFile').addEventListener('change', function (e) {
-        var f = e.target.files[0]; if (!f) return; var r = new FileReader();
-        r.onload = function (ev) { try { var d = JSON.parse(ev.target.result); if (d.settings && Array.isArray(d.products)) { state = normalize(d); renderAll(); renderAdminAll(); persist('Yedek yüklendi'); } } catch (_) { toast('Geçersiz yedek'); } };
-        r.readAsText(f);
-      });
+      $('importJsonFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; var r = new FileReader(); r.onload = function (ev) { try { var d = JSON.parse(ev.target.result); if (d.settings && Array.isArray(d.products)) { state = normalize(d); renderAll(); renderAdminAll(); persist('Yedek yüklendi'); } } catch (_) { toast('Geçersiz yedek'); } }; r.readAsText(f); });
 
       var cached = readLocalCache(); if (cached) { state = cached; lastJson = JSON.stringify(state); }
       renderAll(); pull(true, false);

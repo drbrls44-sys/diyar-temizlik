@@ -9,12 +9,13 @@
   <meta property="og:description" content="Peçete, deterjan, çöp poşeti ve temizlik araç gereçleri kataloğu." />
   <meta property="og:url" content="https://drbrls44-sys.github.io/diyar-temizlik/" />
   <meta name="theme-color" content="#0369a1" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    *, *::before, *::after { box-sizing: border-box; }
     html { overflow-x: clip; scroll-behavior: smooth; }
     body {
+      margin: 0;
       max-width: 100%;
       overflow-x: clip;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -49,137 +50,307 @@
       color: var(--text-main);
     }
 
-    body[data-color="hijyen-mint"] {
-      --surface-bg: #eefaf6; --surface-grad-a: rgba(16, 185, 129, 0.12); --surface-grad-b: rgba(6, 182, 212, 0.10);
-      --text-main: #062822; --text-muted: #476861; --card-bg: #ffffff; --card-border: #ccebe1; --card-hover: #34d399;
-      --accent-solid: #047857; --brand-grad: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0e7490 100%);
-      --pill-bg: #dcfce7; --pill-text: #065f46; --active-pill-bg: #064e3b; --active-pill-text: #ffffff;
-      --footer-bg: #062822; --footer-border: #11473d; --bg-veil-rgb: 238, 250, 246;
+    body[data-color="hijyen-mint"] { --surface-bg: #eefaf6; --surface-grad-a: rgba(16, 185, 129, 0.12); --surface-grad-b: rgba(6, 182, 212, 0.10); --text-main: #062822; --text-muted: #476861; --card-bg: #ffffff; --card-border: #ccebe1; --card-hover: #34d399; --accent-solid: #047857; --brand-grad: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0e7490 100%); --pill-bg: #dcfce7; --pill-text: #065f46; --active-pill-bg: #064e3b; --active-pill-text: #ffffff; --footer-bg: #062822; --footer-border: #11473d; --bg-veil-rgb: 238, 250, 246; }
+    body[data-color="celik-mavi"] { --surface-bg: #0b192c; --surface-grad-a: rgba(56, 189, 248, 0.16); --surface-grad-b: rgba(20, 184, 166, 0.12); --text-main: #f1f5f9; --text-muted: #94a3b8; --card-bg: #13253d; --card-border: #253d5c; --card-hover: #38bdf8; --accent-solid: #0284c7; --brand-grad: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0f766e 100%); --header-bg: rgba(11, 25, 44, 0.94); --header-border: rgba(51, 65, 85, 0.8); --pill-bg: #1e3554; --pill-text: #cbd5e1; --active-pill-bg: #38bdf8; --active-pill-text: #061322; --footer-bg: #07111f; --footer-border: #1e293b; --bg-veil-rgb: 11, 25, 44; }
+    body[data-color="kum-bej"] { --surface-bg: #f6f3ee; --surface-grad-a: rgba(180, 83, 9, 0.08); --surface-grad-b: rgba(15, 118, 110, 0.08); --text-main: #1c1917; --text-muted: #57534e; --card-bg: #fffdf9; --card-border: #e7e0d5; --card-hover: #d97706; --accent-solid: #92400e; --brand-grad: linear-gradient(135deg, #292524 0%, #44403c 58%, #0f766e 100%); --pill-bg: #ede7dc; --pill-text: #292524; --active-pill-bg: #292524; --active-pill-text: #fffdf9; --footer-bg: #1c1917; --footer-border: #38332f; --bg-veil-rgb: 246, 243, 238; }
+    body[data-color="derin-okyanus"] { --surface-bg: #061b29; --surface-grad-a: rgba(45, 212, 191, 0.16); --surface-grad-b: rgba(14, 165, 233, 0.16); --text-main: #ecfeff; --text-muted: #8fb3c4; --card-bg: #0c2b3f; --card-border: #19455e; --card-hover: #2dd4bf; --accent-solid: #0d9488; --brand-grad: linear-gradient(135deg, #042f2e 0%, #0f766e 52%, #0369a1 100%); --header-bg: rgba(6, 27, 41, 0.95); --header-border: rgba(25, 69, 94, 0.9); --pill-bg: #133c54; --pill-text: #bae6fd; --active-pill-bg: #2dd4bf; --active-pill-text: #042f2e; --footer-bg: #04121c; --footer-border: #123246; --bg-veil-rgb: 6, 27, 41; }
+    body[data-color="saf-beyaz"] { --surface-bg: #ffffff; --surface-grad-a: rgba(15, 23, 42, 0.04); --surface-grad-b: rgba(3, 105, 161, 0.05); --text-main: #0f172a; --text-muted: #475569; --card-bg: #f8fafc; --card-border: #cbd5e1; --card-hover: #0284c7; --accent-solid: #0f172a; --brand-grad: linear-gradient(135deg, #0f172a 0%, #334155 100%); --pill-bg: #e2e8f0; --pill-text: #0f172a; --active-pill-bg: #0284c7; --active-pill-text: #ffffff; --footer-bg: #0f172a; --footer-border: #334155; --bg-veil-rgb: 255, 255, 255; }
+    body[data-color="endustriyel-grafit"] { --surface-bg: #18181b; --surface-grad-a: rgba(245, 158, 11, 0.14); --surface-grad-b: rgba(148, 163, 184, 0.10); --text-main: #fafafa; --text-muted: #a1a1aa; --card-bg: #27272a; --card-border: #3f3f46; --card-hover: #f59e0b; --accent-solid: #d97706; --brand-grad: linear-gradient(135deg, #27272a 0%, #78350f 65%, #b45309 100%); --header-bg: rgba(24, 24, 27, 0.96); --header-border: rgba(63, 63, 70, 0.9); --pill-bg: #3f3f46; --pill-text: #f4f4f5; --active-pill-bg: #f59e0b; --active-pill-text: #18181b; --footer-bg: #09090b; --footer-border: #27272a; --bg-veil-rgb: 24, 24, 27; }
+    body[data-color="turkuaz-lab"] { --surface-bg: #ecfeff; --surface-grad-a: rgba(6, 182, 212, 0.16); --surface-grad-b: rgba(2, 132, 199, 0.10); --text-main: #083344; --text-muted: #477688; --card-bg: #ffffff; --card-border: #bae6fd; --card-hover: #06b6d4; --accent-solid: #0e7490; --brand-grad: linear-gradient(135deg, #164e63 0%, #0e7490 55%, #0284c7 100%); --pill-bg: #cffafe; --pill-text: #155e75; --active-pill-bg: #164e63; --active-pill-text: #ffffff; --footer-bg: #083344; --footer-border: #155e75; --bg-veil-rgb: 236, 254, 255; }
+    body[data-color="zumrut-klinik"] { --surface-bg: #f0fdf4; --surface-grad-a: rgba(22, 163, 74, 0.12); --surface-grad-b: rgba(20, 184, 166, 0.10); --text-main: #052e16; --text-muted: #4d6b58; --card-bg: #ffffff; --card-border: #bbf7d0; --card-hover: #16a34a; --accent-solid: #15803d; --brand-grad: linear-gradient(135deg, #14532d 0%, #15803d 60%, #0f766e 100%); --pill-bg: #dcfce7; --pill-text: #14532d; --active-pill-bg: #14532d; --active-pill-text: #ffffff; --footer-bg: #052e16; --footer-border: #14532d; --bg-veil-rgb: 240, 253, 244; }
+    body[data-color="gece-lacivert"] { --surface-bg: #090d16; --surface-grad-a: rgba(99, 102, 241, 0.18); --surface-grad-b: rgba(14, 165, 233, 0.12); --text-main: #eef2ff; --text-muted: #94a3b8; --card-bg: #111827; --card-border: #1f2937; --card-hover: #6366f1; --accent-solid: #4f46e5; --brand-grad: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0369a1 100%); --header-bg: rgba(9, 13, 22, 0.96); --header-border: rgba(31, 41, 55, 0.9); --pill-bg: #1f2937; --pill-text: #e0e7ff; --active-pill-bg: #6366f1; --active-pill-text: #ffffff; --footer-bg: #030712; --footer-border: #1f2937; --bg-veil-rgb: 9, 13, 22; }
+
+    .hidden { display: none !important; }
+    .min-h-screen { min-height: 100vh; }
+    .flex { display: flex; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-end { justify-content: flex-end; }
+    .shrink-0 { flex-shrink: 0; }
+    .self-stretch { align-self: stretch; }
+    .min-w-0 { min-width: 0; }
+    .w-full { width: 100%; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-sm { max-width: 24rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-14 { margin-top: 3.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid #e2e8f0; }
+    .border-b { border-bottom: 1px solid #e2e8f0; }
+    .border-t { border-top: 1px solid #e2e8f0; }
+    .border-dashed { border-style: dashed; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .sticky { position: sticky; }
+    .fixed { position: fixed; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .top-3 { top: 0.75rem; }
+    .right-3 { right: 0.75rem; }
+    .bottom-3 { bottom: 0.75rem; }
+    .bottom-5 { bottom: 1.25rem; }
+    .left-3 { left: 0.75rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-translate-y-1\/2 { transform: translateY(-50%); }
+    .z-30 { z-index: 30; }
+    .z-50 { z-index: 50; }
+    .z-\[70\] { z-index: 70; }
+    .z-\[80\] { z-index: 80; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-white { color: #ffffff; }
+    .text-slate-900 { color: #0f172a; }
+    .text-slate-800 { color: #1e293b; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-950 { color: #020617; }
+    .text-sky-50 { color: #f0f9ff; }
+    .text-sky-100 { color: #e0f2fe; }
+    .text-sky-700 { color: #0369a1; }
+    .text-sky-800 { color: #075985; }
+    .text-teal-300 { color: #5eead4; }
+    .text-teal-400 { color: #2dd4bf; }
+    .text-teal-700 { color: #0f766e; }
+    .text-teal-800 { color: #115e59; }
+    .text-rose-600 { color: #e11d48; }
+    .text-rose-700 { color: #be123c; }
+    .text-rose-800 { color: #9f1239; }
+    .text-amber-800 { color: #92400e; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-800 { color: #065f46; }
+    .bg-white { background-color: #ffffff; }
+    .bg-slate-50 { background-color: #f8fafc; }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-200 { background-color: #e2e8f0; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-950 { background-color: #020617; }
+    .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); }
+    .bg-slate-950\/80 { background-color: rgba(2, 6, 23, 0.8); }
+    .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8); }
+    .bg-slate-900\/85 { background-color: rgba(15, 23, 42, 0.85); }
+    .bg-sky-50 { background-color: #f0f9ff; }
+    .bg-sky-700 { background-color: #0369a1; }
+    .bg-teal-50 { background-color: #f0fdfa; }
+    .bg-teal-700 { background-color: #0f766e; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-emerald-600 { background-color: #059669; }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; }
+    .border-sky-200 { border-color: #bae6fd; }
+    .border-sky-700 { border-color: #0369a1; }
+    .border-teal-200 { border-color: #99f6e4; }
+    .border-teal-700 { border-color: #0f766e; }
+    .border-rose-200 { border-color: #fecdd3; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+    .border-white\/25 { border-color: rgba(255, 255, 255, 0.25); }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .leading-tight { line-height: 1.25; }
+    .leading-relaxed { line-height: 1.625; }
+    .leading-snug { line-height: 1.375; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-grab { cursor: grab; }
+    .select-none { user-select: none; }
+    .touch-none { touch-action: none; }
+    .outline-none { outline: none; }
+    .shadow-sm { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); }
+    .shadow-lg { box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35); }
+    .transition { transition: all 0.18s ease; }
+    .transition-all { transition: all 0.18s ease; }
+    .transition-colors { transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease; }
+    .transition-opacity { transition: opacity 0.18s ease; }
+    .transition-transform { transition: transform 0.18s ease; }
+    .opacity-0 { opacity: 0; }
+    .opacity-100 { opacity: 1; }
+    .pointer-events-none { pointer-events: none; }
+    .aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
+    .object-cover { object-fit: cover; }
+    .object-contain { object-fit: contain; }
+    .object-center { object-position: center; }
+    .w-7 { width: 1.75rem; } .h-7 { height: 1.75rem; }
+    .w-9 { width: 2.25rem; } .h-9 { height: 2.25rem; }
+    .w-10 { width: 2.5rem; } .h-10 { height: 2.5rem; }
+    .w-11 { width: 2.75rem; } .h-11 { height: 2.75rem; }
+    .w-12 { width: 3rem; } .h-12 { height: 3rem; }
+    .w-14 { width: 3.5rem; } .h-14 { height: 3.5rem; }
+    .w-16 { width: 4rem; } .h-16 { height: 4rem; }
+    .w-44 { width: 11rem; } .h-44 { height: 11rem; }
+    .w-1\.5 { width: 0.375rem; } .h-1\.5 { height: 0.375rem; }
+    .max-h-full { max-height: 100%; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .max-h-\[95vh\] { max-height: 95vh; }
+    .min-h-\[240px\] { min-height: 240px; }
+    .h-28 { height: 7rem; }
+    .pl-9 { padding-left: 2.25rem; }
+    .pr-3\.5 { padding-right: 0.875rem; }
+    .ring-2 { box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.25); }
+    .backdrop-blur-md { backdrop-filter: blur(10px); }
+    .backdrop-blur-xs { backdrop-filter: blur(4px); }
+    .antialiased { -webkit-font-smoothing: antialiased; }
+    .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+    .bg-teal-500\/20 { background-color: rgba(20, 184, 166, 0.2); }
+    .border-teal-400\/40 { border-color: rgba(45, 212, 191, 0.4); }
+    .border-b-2 { border-bottom-width: 2px; border-bottom-style: solid; }
+    .align-middle { vertical-align: middle; }
+    button, input, select, textarea { font-family: inherit; }
+    button { border: 0; background: transparent; cursor: pointer; }
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:inline-flex { display: inline-flex; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:w-64 { width: 16rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:p-10 { padding: 2.5rem; }
+      .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
     }
-    body[data-color="celik-mavi"] {
-      --surface-bg: #0b192c; --surface-grad-a: rgba(56, 189, 248, 0.16); --surface-grad-b: rgba(20, 184, 166, 0.12);
-      --text-main: #f1f5f9; --text-muted: #94a3b8; --card-bg: #13253d; --card-border: #253d5c; --card-hover: #38bdf8;
-      --accent-solid: #0284c7; --brand-grad: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0f766e 100%);
-      --header-bg: rgba(11, 25, 44, 0.94); --header-border: rgba(51, 65, 85, 0.8);
-      --pill-bg: #1e3554; --pill-text: #cbd5e1; --active-pill-bg: #38bdf8; --active-pill-text: #061322;
-      --footer-bg: #07111f; --footer-border: #1e293b; --bg-veil-rgb: 11, 25, 44;
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      .md\:w-auto { width: auto; }
+      .md\:col-span-2 { grid-column: span 2 / span 2; }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-    body[data-color="kum-bej"] {
-      --surface-bg: #f6f3ee; --surface-grad-a: rgba(180, 83, 9, 0.08); --surface-grad-b: rgba(15, 118, 110, 0.08);
-      --text-main: #1c1917; --text-muted: #57534e; --card-bg: #fffdf9; --card-border: #e7e0d5; --card-hover: #d97706;
-      --accent-solid: #92400e; --brand-grad: linear-gradient(135deg, #292524 0%, #44403c 58%, #0f766e 100%);
-      --pill-bg: #ede7dc; --pill-text: #292524; --active-pill-bg: #292524; --active-pill-text: #fffdf9;
-      --footer-bg: #1c1917; --footer-border: #38332f; --bg-veil-rgb: 246, 243, 238;
-    }
-    body[data-color="derin-okyanus"] {
-      --surface-bg: #061b29; --surface-grad-a: rgba(45, 212, 191, 0.16); --surface-grad-b: rgba(14, 165, 233, 0.16);
-      --text-main: #ecfeff; --text-muted: #8fb3c4; --card-bg: #0c2b3f; --card-border: #19455e; --card-hover: #2dd4bf;
-      --accent-solid: #0d9488; --brand-grad: linear-gradient(135deg, #042f2e 0%, #0f766e 52%, #0369a1 100%);
-      --header-bg: rgba(6, 27, 41, 0.95); --header-border: rgba(25, 69, 94, 0.9);
-      --pill-bg: #133c54; --pill-text: #bae6fd; --active-pill-bg: #2dd4bf; --active-pill-text: #042f2e;
-      --footer-bg: #04121c; --footer-border: #123246; --bg-veil-rgb: 6, 27, 41;
-    }
-    body[data-color="saf-beyaz"] {
-      --surface-bg: #ffffff; --surface-grad-a: rgba(15, 23, 42, 0.04); --surface-grad-b: rgba(3, 105, 161, 0.05);
-      --text-main: #0f172a; --text-muted: #475569; --card-bg: #f8fafc; --card-border: #cbd5e1; --card-hover: #0284c7;
-      --accent-solid: #0f172a; --brand-grad: linear-gradient(135deg, #0f172a 0%, #334155 100%);
-      --pill-bg: #e2e8f0; --pill-text: #0f172a; --active-pill-bg: #0284c7; --active-pill-text: #ffffff;
-      --footer-bg: #0f172a; --footer-border: #334155; --bg-veil-rgb: 255, 255, 255;
-    }
-    body[data-color="endustriyel-grafit"] {
-      --surface-bg: #18181b; --surface-grad-a: rgba(245, 158, 11, 0.14); --surface-grad-b: rgba(148, 163, 184, 0.10);
-      --text-main: #fafafa; --text-muted: #a1a1aa; --card-bg: #27272a; --card-border: #3f3f46; --card-hover: #f59e0b;
-      --accent-solid: #d97706; --brand-grad: linear-gradient(135deg, #27272a 0%, #78350f 65%, #b45309 100%);
-      --header-bg: rgba(24, 24, 27, 0.96); --header-border: rgba(63, 63, 70, 0.9);
-      --pill-bg: #3f3f46; --pill-text: #f4f4f5; --active-pill-bg: #f59e0b; --active-pill-text: #18181b;
-      --footer-bg: #09090b; --footer-border: #27272a; --bg-veil-rgb: 24, 24, 27;
-    }
-    body[data-color="turkuaz-lab"] {
-      --surface-bg: #ecfeff; --surface-grad-a: rgba(6, 182, 212, 0.16); --surface-grad-b: rgba(2, 132, 199, 0.10);
-      --text-main: #083344; --text-muted: #477688; --card-bg: #ffffff; --card-border: #bae6fd; --card-hover: #06b6d4;
-      --accent-solid: #0e7490; --brand-grad: linear-gradient(135deg, #164e63 0%, #0e7490 55%, #0284c7 100%);
-      --pill-bg: #cffafe; --pill-text: #155e75; --active-pill-bg: #164e63; --active-pill-text: #ffffff;
-      --footer-bg: #083344; --footer-border: #155e75; --bg-veil-rgb: 236, 254, 255;
-    }
-    body[data-color="zumrut-klinik"] {
-      --surface-bg: #f0fdf4; --surface-grad-a: rgba(22, 163, 74, 0.12); --surface-grad-b: rgba(20, 184, 166, 0.10);
-      --text-main: #052e16; --text-muted: #4d6b58; --card-bg: #ffffff; --card-border: #bbf7d0; --card-hover: #16a34a;
-      --accent-solid: #15803d; --brand-grad: linear-gradient(135deg, #14532d 0%, #15803d 60%, #0f766e 100%);
-      --pill-bg: #dcfce7; --pill-text: #14532d; --active-pill-bg: #14532d; --active-pill-text: #ffffff;
-      --footer-bg: #052e16; --footer-border: #14532d; --bg-veil-rgb: 240, 253, 244;
-    }
-    body[data-color="gece-lacivert"] {
-      --surface-bg: #090d16; --surface-grad-a: rgba(99, 102, 241, 0.18); --surface-grad-b: rgba(14, 165, 233, 0.12);
-      --text-main: #eef2ff; --text-muted: #94a3b8; --card-bg: #111827; --card-border: #1f2937; --card-hover: #6366f1;
-      --accent-solid: #4f46e5; --brand-grad: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0369a1 100%);
-      --header-bg: rgba(9, 13, 22, 0.96); --header-border: rgba(31, 41, 55, 0.9);
-      --pill-bg: #1f2937; --pill-text: #e0e7ff; --active-pill-bg: #6366f1; --active-pill-text: #ffffff;
-      --footer-bg: #030712; --footer-border: #1f2937; --bg-veil-rgb: 9, 13, 22;
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:items-center { align-items: center; }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
-    .below-header-shell {
-      position: relative;
-      background-color: var(--surface-bg);
-      background-image:
-        var(--bg-photo),
-        radial-gradient(circle at 85% 0%, var(--surface-grad-a), transparent 42%),
-        radial-gradient(circle at 10% 12%, var(--surface-grad-b), transparent 38%);
-      background-size: cover, auto, auto;
-      background-position: center top, center, center;
-      background-repeat: no-repeat, no-repeat, no-repeat;
-      background-attachment: scroll;
-    }
-    .below-header-shell::before {
-      content: ""; position: absolute; inset: 0;
-      background: rgba(var(--bg-veil-rgb), var(--bg-veil-alpha));
-      pointer-events: none; z-index: 0;
-    }
+    .below-header-shell { position: relative; background-color: var(--surface-bg); background-image: var(--bg-photo), radial-gradient(circle at 85% 0%, var(--surface-grad-a), transparent 42%), radial-gradient(circle at 10% 12%, var(--surface-grad-b), transparent 38%); background-size: cover, auto, auto; background-position: center top, center, center; background-repeat: no-repeat; }
+    .below-header-shell::before { content: ""; position: absolute; inset: 0; background: rgba(var(--bg-veil-rgb), var(--bg-veil-alpha)); pointer-events: none; z-index: 0; }
     .below-header-shell > * { position: relative; z-index: 1; }
 
     #headerInner { min-height: var(--header-min-h); align-items: stretch; }
     #topLogoBox { width: var(--nav-logo-w); height: var(--nav-logo-h); border-radius: var(--nav-logo-radius); }
     #topBannerImg { transform: scale(var(--banner-logo-scale)); transform-origin: center; }
 
-    /* 10 Görsel Yerleşim Teması */
     #pageShell { display: flex; flex-direction: column; flex: 1; }
     #homeFlex { display: flex; flex-direction: column; gap: 1.5rem; }
     #categoryGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.875rem; }
     @media (min-width: 768px) { #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
     body[data-layout="cats-first"] #heroBlock { order: 2; }
     body[data-layout="cats-first"] #categoriesSection { order: 1; }
-
     body[data-layout="banner-bottom"] #pageShell > main { order: 1; }
     body[data-layout="banner-bottom"] #topBannerWrap { order: 2; border-top: 1px solid var(--card-border); border-bottom: 0; }
     body[data-layout="banner-bottom"] #pageShell > footer { order: 3; }
-
     body[data-layout="compact-2col"] #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
     body[data-layout="compact-2col"] .cat-card { padding: 0.75rem; }
-
     body[data-layout="single-row"] #categoryGrid { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
-
     body[data-layout="three-col"] #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     @media (min-width: 1024px) { body[data-layout="three-col"] #categoryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
     body[data-layout="hero-split"] #heroBlock { padding: 2.25rem; border-radius: 1.75rem; }
     body[data-layout="hero-split"] #categoryGrid { gap: 1.25rem; }
-
     body[data-layout="banner-focus"] #topBannerWrap { border-bottom-width: 2px; }
     body[data-layout="banner-focus"] #heroBlock { padding: 1.15rem 1.5rem; }
-
     body[data-layout="reverse-stack"] #homeFlex { flex-direction: column-reverse; }
     body[data-layout="reverse-stack"] #pageShell > main { order: 1; }
     body[data-layout="reverse-stack"] #topBannerWrap { order: 2; }
     body[data-layout="reverse-stack"] #pageShell > footer { order: 3; }
-
     body[data-layout="minimal-flow"] #topBannerWrap { display: none !important; }
     body[data-layout="minimal-flow"] #heroBlock { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); box-shadow: none; }
     body[data-layout="minimal-flow"] #heroBlock p { color: var(--text-muted); }
 
-    .surface-card {
-      background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.22);
-    }
+    .surface-card { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.22); }
     .surface-card-hover:hover { border-color: var(--card-hover); box-shadow: 0 14px 28px -18px rgba(3, 105, 161, 0.32); transform: translateY(-1px); }
     .theme-muted { color: var(--text-muted); }
     .theme-pill { background: var(--pill-bg); color: var(--pill-text); }
@@ -194,21 +365,21 @@
 
   <header class="sticky top-0 z-30 backdrop-blur-md transition-colors" style="background: var(--header-bg); border-bottom: 1px solid var(--header-border);">
     <div id="headerInner" class="max-w-6xl mx-auto px-4 flex items-center justify-between gap-3">
-      <button id="topBrandBtn" type="button" class="flex-1 flex items-center gap-3.5 min-w-0 text-left group self-stretch">
+      <button id="topBrandBtn" type="button" class="flex-1 flex items-center gap-3.5 min-w-0 text-left self-stretch">
         <div id="topLogoBox" class="brand-grad text-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm transition-all">
           <i class="fa-solid fa-droplet text-xl"></i>
         </div>
         <div id="topBrandTextWrap" class="min-w-0">
-          <div id="topBrandName" class="text-sm sm:text-lg font-extrabold truncate group-hover:opacity-80 transition-opacity">Diyar Temizlik</div>
+          <div id="topBrandName" class="text-sm sm:text-lg font-extrabold truncate">Diyar Temizlik</div>
           <div id="topBrandSub" class="text-[11px] sm:text-xs font-medium theme-muted truncate">Güvenilir Çözüm Ortağınız</div>
         </div>
       </button>
 
       <nav class="flex items-center gap-2 shrink-0">
-        <button id="navHomeBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold theme-pill hover:opacity-90 transition">
+        <button id="navHomeBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold theme-pill transition">
           <i class="fa-solid fa-layer-group"></i> Kategoriler
         </button>
-        <button id="manualSyncBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold theme-pill hover:opacity-90 transition">
+        <button id="manualSyncBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold theme-pill transition">
           <i id="syncIcon" class="fa-solid fa-rotate"></i> <span class="hidden sm:inline">Yenile</span>
         </button>
       </nav>
@@ -218,7 +389,7 @@
   <div id="pageShell" class="below-header-shell flex-1">
     <div id="topBannerWrap" class="hidden border-b shrink-0" style="background: var(--card-bg); border-color: var(--card-border);">
       <div id="topBannerBtn" class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-center cursor-pointer overflow-hidden" style="height: var(--banner-height);">
-        <img id="topBannerImg" src="" alt="Diyar Temizlik" class="max-h-full w-auto max-w-full object-contain transition-transform" />
+        <img id="topBannerImg" src="" alt="Diyar Temizlik" loading="eager" decoding="async" class="max-h-full w-auto max-w-full object-contain transition-transform" />
       </div>
     </div>
 
@@ -236,13 +407,13 @@
                 <p id="heroDesc" class="text-sky-100 text-sm sm:text-base leading-relaxed">Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                <button id="exploreCatsBtn" type="button" class="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-sky-50 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+                <button id="exploreCatsBtn" type="button" class="inline-flex items-center gap-2 bg-white text-slate-900 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
                   <span>Kategorilere Git</span> <i class="fa-solid fa-arrow-down text-xs"></i>
                 </button>
-                <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 ig-grad hover:opacity-95 border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+                <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 ig-grad border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
                   <i class="fa-brands fa-instagram"></i> <span>Instagram</span>
                 </a>
-                <a id="belowPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+                <a id="belowPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
                   <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
                 </a>
               </div>
@@ -262,7 +433,7 @@
       <section id="categoryView" class="hidden space-y-4">
         <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex items-center gap-3.5 min-w-0">
-            <button id="backHomeBtn" type="button" class="w-10 h-10 rounded-xl theme-pill hover:opacity-90 flex items-center justify-center shrink-0 transition">
+            <button id="backHomeBtn" type="button" class="w-10 h-10 rounded-xl theme-pill flex items-center justify-center shrink-0 transition">
               <i class="fa-solid fa-arrow-left text-sm"></i>
             </button>
             <div class="min-w-0">
@@ -275,7 +446,7 @@
               <option value="all">Tüm Markalar</option>
             </select>
             <div class="relative w-full sm:w-64">
-              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted text-xs"></i>
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 theme-muted text-xs"></i>
               <input id="searchInput" type="text" placeholder="Ürün, marka veya açıklama ara..." class="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-xl outline-none transition" style="background: var(--surface-bg); color: var(--text-main); border: 1px solid var(--card-border);" />
             </div>
           </div>
@@ -296,14 +467,14 @@
         <div class="space-y-2 min-w-0">
           <p id="footerCompanyName" class="text-sm font-extrabold text-white">Diyar Temizlik</p>
           <div id="footerAddressWrap" class="hidden items-center gap-2.5 text-xs text-slate-300">
-            <a id="footerMapPinBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Haritada yol tarifi aç" class="w-7 h-7 rounded-lg bg-teal-500/20 hover:bg-teal-500/35 border border-teal-400/40 text-teal-300 flex items-center justify-center shrink-0 transition">
+            <a id="footerMapPinBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Haritada yol tarifi aç" class="w-7 h-7 rounded-lg bg-teal-500/20 border border-teal-400/40 text-teal-300 flex items-center justify-center shrink-0 transition">
               <i class="fa-solid fa-location-dot text-sm"></i>
             </a>
             <span id="footerAddressText" class="leading-snug"></span>
           </div>
           <span class="block text-[11px] text-slate-400">Güvenilir Çözüm Ortağınız</span>
         </div>
-        <button id="footerAdminBtn" type="button" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition shrink-0">
+        <button id="footerAdminBtn" type="button" class="inline-flex items-center gap-2 bg-amber-400 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition shrink-0">
           <i class="fa-solid fa-gear"></i> <span>Yönetici Paneli</span>
         </button>
       </div>
@@ -314,7 +485,7 @@
   <div id="productDetailModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
       <div class="relative bg-slate-100 aspect-[4/3] w-full shrink-0 overflow-hidden">
-        <img id="detailImg" src="" alt="" class="w-full h-full object-cover object-center" />
+        <img id="detailImg" src="" alt="" decoding="async" class="w-full h-full object-cover object-center" />
         <button id="closeDetailBtn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-900/80 text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
         <span id="detailCatBadge" class="absolute bottom-3 left-3 bg-slate-900/85 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
       </div>
@@ -328,7 +499,7 @@
         </div>
         <p id="detailDesc" class="text-sm text-slate-600 whitespace-pre-line leading-relaxed"></p>
         <div class="flex flex-wrap gap-2 pt-1">
-          <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold py-2.5 rounded-xl transition">
+          <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-600 text-white text-sm font-bold py-2.5 rounded-xl transition">
             <i class="fa-brands fa-whatsapp"></i> WhatsApp Sipariş
           </a>
           <button id="closeDetailBtn2" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">Kapat</button>
@@ -342,7 +513,7 @@
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[95vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between shrink-0">
         <h3 id="cropModalTitle" class="text-sm sm:text-base font-bold">Görseli Kırp & Düzenle</h3>
-        <button id="cropCloseBtn" type="button" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <button id="cropCloseBtn" type="button" class="text-slate-300"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
       <div class="p-4 overflow-y-auto space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -360,17 +531,17 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
           <div class="md:col-span-2 bg-slate-950 rounded-xl p-2 flex items-center justify-center min-h-[240px] touch-none select-none">
-            <canvas id="cropCanvas" class="max-w-full rounded-lg cursor-grab active:cursor-grabbing"></canvas>
+            <canvas id="cropCanvas" class="max-w-full rounded-lg cursor-grab"></canvas>
           </div>
           <div class="bg-slate-50 border rounded-xl p-3 space-y-2">
             <div class="text-[11px] font-bold text-slate-600 uppercase">Önizleme</div>
-            <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-white border"><img id="cropCardPreview" src="" alt="" class="w-full h-full object-cover" /></div>
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-white border"><img id="cropCardPreview" src="" alt="" decoding="async" class="w-full h-full object-cover" /></div>
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border text-xs">
-          <div><div class="flex justify-between mb-1"><span>Yakınlaştır</span><span id="zoomVal">100%</span></div><input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1" class="w-full accent-sky-700" /></div>
-          <div><div class="flex justify-between mb-1"><span>Parlaklık</span><span id="brightVal">100%</span></div><input id="cropBrightness" type="range" min="70" max="135" step="1" value="100" class="w-full accent-sky-700" /></div>
-          <div><div class="flex justify-between mb-1"><span>Kontrast</span><span id="contrastVal">100%</span></div><input id="cropContrast" type="range" min="70" max="140" step="1" value="100" class="w-full accent-sky-700" /></div>
+          <div><div class="flex justify-between mb-1"><span>Yakınlaştır</span><span id="zoomVal">100%</span></div><input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1" class="w-full" /></div>
+          <div><div class="flex justify-between mb-1"><span>Parlaklık</span><span id="brightVal">100%</span></div><input id="cropBrightness" type="range" min="70" max="135" step="1" value="100" class="w-full" /></div>
+          <div><div class="flex justify-between mb-1"><span>Kontrast</span><span id="contrastVal">100%</span></div><input id="cropContrast" type="range" min="70" max="140" step="1" value="100" class="w-full" /></div>
         </div>
       </div>
       <div class="px-4 py-3 bg-slate-50 border-t flex items-center justify-end gap-2">
@@ -386,28 +557,27 @@
       <div class="bg-slate-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between shrink-0">
         <h3 class="font-bold text-sm sm:text-base flex items-center gap-2"><i class="fa-solid fa-shield-halved text-teal-400"></i><span>Yönetim Paneli</span></h3>
         <div class="flex items-center gap-3">
-          <button id="adminLogoutBtn" type="button" class="hidden text-xs text-slate-300 hover:text-white">Çıkış</button>
-          <button id="adminCloseBtn" type="button" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+          <button id="adminLogoutBtn" type="button" class="hidden text-xs text-slate-300">Çıkış</button>
+          <button id="adminCloseBtn" type="button" class="text-slate-300"><i class="fa-solid fa-xmark text-lg"></i></button>
         </div>
       </div>
       <div id="adminLoginView" class="p-6 sm:p-10 text-center max-w-sm mx-auto w-full">
         <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fa-solid fa-lock"></i></div>
         <h4 class="font-bold text-lg text-slate-900 mb-1">Yönetici Girişi</h4>
-        <input id="adminPassInput" type="password" placeholder="Şifre" class="w-full px-4 py-2.5 bg-slate-50 text-slate-900 border border-slate-300 rounded-xl text-center text-sm mb-3 outline-none focus:border-sky-600" />
+        <input id="adminPassInput" type="password" placeholder="Şifre" class="w-full px-4 py-2.5 bg-slate-50 text-slate-900 border border-slate-300 rounded-xl text-center text-sm mb-3 outline-none" />
         <p id="adminPassError" class="text-xs text-rose-600 font-semibold mb-2 hidden">Hatalı şifre!</p>
-        <button id="adminLoginBtn" type="button" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition">Giriş Yap</button>
+        <button id="adminLoginBtn" type="button" class="w-full bg-slate-900 text-white font-bold py-2.5 rounded-xl text-sm transition">Giriş Yap</button>
       </div>
 
       <div id="adminPanelView" class="hidden flex-1 overflow-y-auto">
         <div class="flex border-b border-slate-200 bg-slate-50 px-3 gap-1 overflow-x-auto no-scrollbar">
           <button id="tabBtnProducts" type="button" data-tab="products" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-bold border-b-2 border-sky-700 text-sky-800 whitespace-nowrap">Ürünler</button>
-          <button id="tabBtnCategories" type="button" data-tab="categories" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Kategoriler</button>
-          <button id="tabBtnBrand" type="button" data-tab="brand" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Logo & Banner</button>
-          <button id="tabBtnCompany" type="button" data-tab="company" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Firma</button>
-          <button id="tabBtnThemes" type="button" data-tab="themes" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Tema & Yerleşim</button>
+          <button id="tabBtnCategories" type="button" data-tab="categories" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-500 whitespace-nowrap">Kategoriler</button>
+          <button id="tabBtnBrand" type="button" data-tab="brand" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-500 whitespace-nowrap">Logo & Banner</button>
+          <button id="tabBtnCompany" type="button" data-tab="company" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-500 whitespace-nowrap">Firma</button>
+          <button id="tabBtnThemes" type="button" data-tab="themes" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-500 whitespace-nowrap">Tema & Yerleşim</button>
         </div>
 
-        <!-- 1. Ürünler -->
         <div id="adminTabProducts" class="p-4 sm:p-5 space-y-5">
           <form id="productForm" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
@@ -424,12 +594,12 @@
               <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450)" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
               <div class="flex gap-2">
                 <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL" class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
-                <label class="cursor-pointer bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3 py-2 rounded-lg flex items-center shrink-0"><i class="fa-solid fa-crop-simple"></i><input id="prodImgFile" type="file" accept="image/*" class="hidden" /></label>
+                <label class="cursor-pointer bg-slate-200 text-slate-800 text-xs font-semibold px-3 py-2 rounded-lg flex items-center shrink-0"><i class="fa-solid fa-crop-simple"></i><input id="prodImgFile" type="file" accept="image/*" class="hidden" /></label>
               </div>
             </div>
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none"><input id="prodVatEnabled" type="checkbox" class="w-4 h-4 accent-sky-700 rounded" /><span class="text-xs sm:text-sm font-bold text-slate-800">artı KDV</span></label>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none"><input id="prodVatEnabled" type="checkbox" class="w-4 h-4 rounded" /><span class="text-xs sm:text-sm font-bold text-slate-800">artı KDV</span></label>
             <textarea id="prodDesc" rows="2" placeholder="Açıklama..." class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg"></textarea>
-            <div class="flex justify-end"><button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold px-4 py-2 rounded-lg">Kaydet</button></div>
+            <div class="flex justify-end"><button type="submit" class="bg-sky-700 text-white text-sm font-bold px-4 py-2 rounded-lg">Kaydet</button></div>
           </form>
 
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
@@ -442,7 +612,6 @@
           <div id="adminProductList" class="space-y-2"></div>
         </div>
 
-        <!-- 2. Kategoriler -->
         <div id="adminTabCategories" class="hidden p-4 sm:p-5 space-y-5">
           <form id="newCatForm" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <h4 class="text-sm font-bold text-slate-900">Ana Kategori Ekle</h4>
@@ -452,7 +621,6 @@
               <button type="submit" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Ekle</button>
             </div>
           </form>
-
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <h4 class="text-sm font-bold text-slate-900">Seçili Ana Kategoriye Alt Kategori Aç</h4>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -461,19 +629,17 @@
               <button id="addSubCatBtn" type="button" class="bg-teal-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Alt Kategori Ekle</button>
             </div>
           </div>
-
           <div id="adminCategoryTree" class="space-y-3"></div>
         </div>
 
-        <!-- 3. Logo & Banner -->
         <div id="adminTabBrand" class="hidden p-4 sm:p-5 space-y-5">
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h4 class="text-sm font-bold text-slate-900">Ana Menü Logosu</h4>
               <div class="flex items-center gap-3 text-xs font-bold">
-                <label class="inline-flex items-center gap-1.5"><input id="setNavLogoCenter" type="checkbox" class="accent-sky-700" />Ortala</label>
-                <label class="inline-flex items-center gap-1.5"><input id="setNavLogoVisible" type="checkbox" class="accent-sky-700" />Göster</label>
-                <label class="inline-flex items-center gap-1.5"><input id="setNavTextVisible" type="checkbox" class="accent-sky-700" />Yazı</label>
+                <label class="inline-flex items-center gap-1.5"><input id="setNavLogoCenter" type="checkbox" />Ortala</label>
+                <label class="inline-flex items-center gap-1.5"><input id="setNavLogoVisible" type="checkbox" />Göster</label>
+                <label class="inline-flex items-center gap-1.5"><input id="setNavTextVisible" type="checkbox" />Yazı</label>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-3">
@@ -482,31 +648,28 @@
               <button id="clearLogoBtn" type="button" class="text-xs text-rose-600 font-semibold">Kaldır</button>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div><div class="flex justify-between font-bold mb-1"><span>En</span><span id="navLogoWVal">64px</span></div><input id="setNavLogoW" type="range" min="32" max="180" step="2" value="64" class="w-full accent-sky-700" /></div>
-              <div><div class="flex justify-between font-bold mb-1"><span>Boy</span><span id="navLogoHVal">52px</span></div><input id="setNavLogoH" type="range" min="32" max="130" step="2" value="52" class="w-full accent-sky-700" /></div>
-              <div><div class="flex justify-between font-bold mb-1"><span>Banner'a Uzatma</span><span id="headerHeightVal">68px</span></div><input id="setHeaderHeight" type="range" min="60" max="156" step="4" value="68" class="w-full accent-sky-700" /></div>
-              <div><div class="flex justify-between font-bold mb-1"><span>Köşe</span><span id="navLogoRadiusVal">14px</span></div><input id="setNavLogoRadius" type="range" min="0" max="60" step="2" value="14" class="w-full accent-sky-700" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>En</span><span id="navLogoWVal">64px</span></div><input id="setNavLogoW" type="range" min="32" max="180" step="2" value="64" class="w-full" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Boy</span><span id="navLogoHVal">52px</span></div><input id="setNavLogoH" type="range" min="32" max="130" step="2" value="52" class="w-full" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Banner'a Uzatma</span><span id="headerHeightVal">68px</span></div><input id="setHeaderHeight" type="range" min="60" max="156" step="4" value="68" class="w-full" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Köşe</span><span id="navLogoRadiusVal">14px</span></div><input id="setNavLogoRadius" type="range" min="0" max="60" step="2" value="14" class="w-full" /></div>
             </div>
           </div>
-
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between">
               <h4 class="text-sm font-bold text-slate-900">Üst Banner</h4>
-              <label class="inline-flex items-center gap-1.5 text-xs font-bold"><input id="setBannerVisible" type="checkbox" class="accent-sky-700" />Göster</label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-bold"><input id="setBannerVisible" type="checkbox" />Göster</label>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div><div class="flex justify-between font-bold mb-1"><span>Yükseklik</span><span id="bannerHeightVal">96px</span></div><input id="setBannerHeight" type="range" min="52" max="240" step="4" value="96" class="w-full accent-sky-700" /></div>
-              <div><div class="flex justify-between font-bold mb-1"><span>Logo Büyüt</span><span id="bannerScaleVal">100%</span></div><input id="setBannerScale" type="range" min="50" max="220" step="5" value="100" class="w-full accent-sky-700" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Yükseklik</span><span id="bannerHeightVal">96px</span></div><input id="setBannerHeight" type="range" min="52" max="240" step="4" value="96" class="w-full" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Logo Büyüt</span><span id="bannerScaleVal">100%</span></div><input id="setBannerScale" type="range" min="50" max="220" step="5" value="100" class="w-full" /></div>
               <div><label class="block font-bold mb-1">Hizalama</label><select id="setBannerAlign" class="w-full px-2.5 py-2 bg-white border rounded-lg"><option value="left">Sol</option><option value="center">Orta</option><option value="right">Sağ</option></select></div>
               <div><label class="block font-bold mb-1">Sığdırma</label><select id="setBannerFit" class="w-full px-2.5 py-2 bg-white border rounded-lg"><option value="contain">Contain</option><option value="cover">Cover</option></select></div>
             </div>
           </div>
-
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3"><h4 class="text-sm font-bold text-slate-900">Kategori Görselleri</h4><div id="categoryImagesEditor" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div></div>
           <div class="flex justify-end"><button id="saveBrandBtn" type="button" class="bg-sky-700 text-white text-sm font-bold px-5 py-2.5 rounded-lg">Kaydet</button></div>
         </div>
 
-        <!-- 4. Firma -->
         <div id="adminTabCompany" class="hidden p-4 sm:p-5 space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div><label class="block text-xs font-semibold text-slate-700 mb-1">Firma Adı</label><input id="setCompanyName" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border rounded-lg" /></div>
@@ -521,31 +684,21 @@
           <div class="flex justify-end"><button id="saveCompanyBtn" type="button" class="bg-sky-700 text-white text-sm font-bold px-5 py-2.5 rounded-lg">Firma Bilgilerini Kaydet</button></div>
         </div>
 
-        <!-- 5. Tema & Yerleşim -->
         <div id="adminTabThemes" class="hidden p-4 sm:p-5 space-y-6">
-          <div class="space-y-2.5">
-            <h4 class="text-sm font-bold text-slate-900">10 Renk Teması (Sadece Renk, Zemin ve Kart Tonu)</h4>
-            <div id="colorPickerGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
-          </div>
-
-          <div class="space-y-2.5">
-            <h4 class="text-sm font-bold text-slate-900">10 Görsel Yerleşim Teması (Sütunlar, Hero, Banner Sırası)</h4>
-            <div id="layoutPickerGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
-          </div>
-
+          <div class="space-y-2.5"><h4 class="text-sm font-bold text-slate-900">10 Renk Teması</h4><div id="colorPickerGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div></div>
+          <div class="space-y-2.5"><h4 class="text-sm font-bold text-slate-900">10 Görsel Yerleşim Teması</h4><div id="layoutPickerGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div></div>
           <div class="bg-slate-50 border rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between"><h4 class="text-sm font-bold text-slate-900">Arka Plan & Perde</h4><button id="clearBgImageBtn" type="button" class="text-xs text-rose-600 font-semibold">Kaldır</button></div>
             <div class="flex gap-2">
               <input id="setBgImageUrl" type="text" placeholder="Arka plan URL..." class="flex-1 px-3 py-2 text-xs sm:text-sm bg-white border rounded-lg" />
               <label class="cursor-pointer bg-slate-200 text-xs font-bold px-3.5 py-2 rounded-lg shrink-0">Kırp<input id="bgImageFileInput" type="file" accept="image/*" class="hidden" /></label>
             </div>
-            <div class="flex items-center gap-3 text-xs"><span class="font-bold">Perde</span><input id="setBgOpacity" type="range" min="0" max="95" step="5" value="45" class="flex-1 accent-sky-700" /><span id="bgOpacityVal" class="font-extrabold">45%</span></div>
+            <div class="flex items-center gap-3 text-xs"><span class="font-bold">Perde</span><input id="setBgOpacity" type="range" min="0" max="95" step="5" value="45" class="flex-1" /><span id="bgOpacityVal" class="font-extrabold">45%</span></div>
             <div class="flex justify-end"><button id="saveThemeBtn" type="button" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Arka Planı Kaydet</button></div>
           </div>
-
           <div class="bg-slate-50 border rounded-xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row gap-2"><input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 text-sm bg-white border rounded-lg" /><button id="qrGenBtn" type="button" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">QR</button></div>
-            <div id="qrResult" class="hidden flex justify-center p-3 bg-white border rounded-xl"><img id="qrImg" src="" alt="QR" class="w-44 h-44" /></div>
+            <div id="qrResult" class="hidden flex justify-center p-3 bg-white border rounded-xl"><img id="qrImg" src="" alt="QR" loading="lazy" decoding="async" class="w-44 h-44" /></div>
             <div class="flex flex-wrap gap-2 justify-end">
               <button id="exportJsonBtn" type="button" class="bg-white border text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek İndir</button>
               <label class="cursor-pointer bg-white border text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek Yükle<input id="importJsonFile" type="file" accept=".json" class="hidden" /></label>
@@ -562,7 +715,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
       var CACHE_KEY = 'diyar_temizlik_cache_v1';
-      var FALLBACK_IMG = 'https://placehold.co/900x675/e2e8f0/0f172a?text=Diyar+Temizlik';
+      var FALLBACK_IMG = 'https://placehold.co/640x480/e2e8f0/0f172a?text=Diyar+Temizlik';
       var DEFAULT_CATEGORIES = [
         { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', accent: 'bg-sky-700 text-white' },
         { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', accent: 'bg-teal-700 text-white' },
@@ -605,12 +758,7 @@
           categoryImages: {}, subcategories: {}
         },
         categories: DEFAULT_CATEGORIES.slice(),
-        products: [
-          { id: 'p1', category: 'pecete', subcategory: '', brand: 'Genel', name: 'Z Katlı Dispenser Havlu', price: '420 ₺', vatEnabled: false, img: FALLBACK_IMG, desc: '12 paket x 200 yaprak.' },
-          { id: 'p2', category: 'deterjan', subcategory: '', brand: 'Genel', name: 'Yüzey Temizleyici 20 L', price: '650 ₺', vatEnabled: false, img: FALLBACK_IMG, desc: 'Endüstriyel kullanım.' },
-          { id: 'p3', category: 'cop-poseti', subcategory: '', brand: 'Genel', name: 'Jumbo Çöp Poşeti', price: '95 ₺', vatEnabled: false, img: FALLBACK_IMG, desc: '80x110 cm dayanıklı.' },
-          { id: 'p4', category: 'arac-gerec', subcategory: '', brand: 'Genel', name: 'Mikrofiber Mop Seti', price: '310 ₺', vatEnabled: false, img: FALLBACK_IMG, desc: '40 cm profesyonel mop.' }
-        ]
+        products: []
       };
 
       var state = JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -662,7 +810,7 @@
         merged.categoryImages = Object.assign({}, (raw.settings && raw.settings.categoryImages) || {});
         merged.subcategories = Object.assign({}, (raw.settings && raw.settings.subcategories) || {});
         var cats = Array.isArray(raw.categories) && raw.categories.length ? raw.categories : DEFAULT_CATEGORIES.slice();
-        var prods = Array.isArray(raw.products) ? raw.products : (raw.products && typeof raw.products === 'object' ? Object.values(raw.products) : DEFAULT_DATA.products.slice());
+        var prods = Array.isArray(raw.products) ? raw.products : (raw.products && typeof raw.products === 'object' ? Object.values(raw.products) : []);
         prods = prods.map(function (p) { return Object.assign({ vatEnabled: false, brand: '', subcategory: '' }, p); });
         if (!COLOR_THEMES.some(function (t) { return t.id === merged.colorTheme; })) merged.colorTheme = 'kurumsal-buz';
         if (!LAYOUT_THEMES.some(function (l) { return l.id === merged.layoutTheme; })) merged.layoutTheme = 'classic';
@@ -732,7 +880,7 @@
         $('topBrandTextWrap').classList.toggle('hidden', s.navTextVisible === false || !!s.navLogoCenter);
 
         var logoSrc = (s.logo || '').trim();
-        var logoHtml = logoSrc ? '<img src="' + logoSrc + '" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
+        var logoHtml = logoSrc ? '<img src="' + logoSrc + '" decoding="async" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
         $('topLogoBox').innerHTML = logoHtml; $('previewLogoWrap').innerHTML = logoHtml;
 
         var bHeight = Math.max(52, Math.min(240, parseInt(s.bannerHeight, 10) || 96));
@@ -774,9 +922,9 @@
           var cnt = state.products.filter(function (p) { return p.category === cat.id; }).length;
           var subCnt = ((state.settings.subcategories || {})[cat.id] || []).length;
           var img = (catImgs[cat.id] || '').trim();
-          var media = img ? '<div class="w-12 h-12 rounded-xl overflow-hidden border shrink-0"><img src="' + img + '" class="w-full h-full object-cover" /></div>'
+          var media = img ? '<div class="w-12 h-12 rounded-xl overflow-hidden border shrink-0"><img src="' + img + '" loading="lazy" decoding="async" class="w-full h-full object-cover" /></div>'
             : '<div class="w-11 h-11 rounded-xl ' + (cat.accent || 'bg-sky-700 text-white') + ' flex items-center justify-center text-base shrink-0"><i class="fa-solid ' + (cat.icon || 'fa-box-open') + '"></i></div>';
-          return '<button type="button" data-cat="' + cat.id + '" class="cat-card surface-card surface-card-hover w-full text-left rounded-2xl p-4 transition flex items-center justify-between gap-3 group"><div class="flex items-center gap-3 min-w-0">' + media + '<div class="min-w-0"><h3 class="text-sm sm:text-base font-extrabold truncate">' + cat.name + '</h3><p class="text-xs theme-muted line-clamp-1">' + (cat.desc || '') + (subCnt ? ' • ' + subCnt + ' alt' : '') + '</p></div></div><span class="text-[11px] font-bold theme-pill px-2.5 py-1 rounded-full shrink-0">' + cnt + '</span></button>';
+          return '<button type="button" data-cat="' + cat.id + '" class="cat-card surface-card surface-card-hover w-full text-left rounded-2xl p-4 transition flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">' + media + '<div class="min-w-0"><h3 class="text-sm sm:text-base font-extrabold truncate">' + cat.name + '</h3><p class="text-xs theme-muted line-clamp-1">' + (cat.desc || '') + (subCnt ? ' • ' + subCnt + ' alt' : '') + '</p></div></div><span class="text-[11px] font-bold theme-pill px-2.5 py-1 rounded-full shrink-0">' + cnt + '</span></button>';
         }).join('');
         document.querySelectorAll('.cat-card').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
       }
@@ -826,7 +974,7 @@
         $('emptyProducts').classList.toggle('hidden', filtered.length > 0);
         $('productsGrid').innerHTML = filtered.map(function (p) {
           var meta = [p.brand, p.subcategory].filter(Boolean).join(' • ');
-          return '<div data-pid="' + p.id + '" class="prod-card surface-card surface-card-hover cursor-pointer rounded-2xl overflow-hidden flex flex-col"><div class="aspect-[4/3] w-full overflow-hidden bg-slate-100"><img src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-full object-cover object-center" /></div><div class="p-4 flex-1 flex flex-col justify-between gap-3"><div>' + (meta ? '<div class="text-[10px] font-extrabold uppercase tracking-wide theme-muted mb-0.5">' + meta + '</div>' : '') + '<h3 class="font-bold text-sm sm:text-base">' + p.name + '</h3><p class="text-xs theme-muted mt-1 line-clamp-2">' + (p.desc || '') + '</p></div><p class="text-sm sm:text-base font-extrabold" style="color:var(--accent-solid)">' + renderPriceHtml(p, true) + '</p></div></div>';
+          return '<div data-pid="' + p.id + '" class="prod-card surface-card surface-card-hover cursor-pointer rounded-2xl overflow-hidden flex flex-col"><div class="aspect-[4/3] w-full overflow-hidden bg-slate-100"><img loading="lazy" decoding="async" src="' + (p.img || FALLBACK_IMG) + '" onerror="this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-full object-cover object-center" /></div><div class="p-4 flex-1 flex flex-col justify-between gap-3"><div>' + (meta ? '<div class="text-[10px] font-extrabold uppercase tracking-wide theme-muted mb-0.5">' + meta + '</div>' : '') + '<h3 class="font-bold text-sm sm:text-base">' + p.name + '</h3><p class="text-xs theme-muted mt-1 line-clamp-2">' + (p.desc || '') + '</p></div><p class="text-sm sm:text-base font-extrabold" style="color:var(--accent-solid)">' + renderPriceHtml(p, true) + '</p></div></div>';
         }).join('');
         document.querySelectorAll('.prod-card').forEach(function (c) { c.addEventListener('click', function () { openProductDetail(c.getAttribute('data-pid')); }); });
       }
@@ -874,7 +1022,7 @@
         $('adminProdCount').textContent = list.length; renderPriceToggleBtn();
         $('adminProductList').innerHTML = list.map(function (p) {
           var meta = [p.brand, p.subcategory].filter(Boolean).join(' • ');
-          return '<div class="flex items-center justify-between gap-2 bg-white border rounded-xl p-2.5"><div class="flex items-center gap-3 min-w-0"><img src="' + (p.img || FALLBACK_IMG) + '" class="w-11 h-11 rounded-lg object-cover shrink-0" /><div class="min-w-0"><p class="text-sm font-bold truncate">' + p.name + '</p><p class="text-xs text-sky-800">' + formatPriceText(p.price) + (p.vatEnabled ? ' <span class="text-teal-700 font-bold">+KDV</span>' : '') + (meta ? ' <span class="text-slate-500">• ' + meta + '</span>' : '') + '</p></div></div><div class="flex gap-1 shrink-0"><button data-vat="' + p.id + '" class="vat-btn px-2 py-1 text-xs font-bold rounded bg-amber-50 text-amber-800 border border-amber-200">' + (p.vatEnabled ? 'KDV Sil' : '+KDV') + '</button><button data-edit="' + p.id + '" class="edit-btn px-2 py-1 text-xs font-semibold rounded bg-slate-100">Düzenle</button><button data-del="' + p.id + '" class="del-btn px-2 py-1 text-xs font-semibold rounded bg-rose-50 text-rose-700">Sil</button></div></div>';
+          return '<div class="flex items-center justify-between gap-2 bg-white border rounded-xl p-2.5"><div class="flex items-center gap-3 min-w-0"><img loading="lazy" decoding="async" src="' + (p.img || FALLBACK_IMG) + '" class="w-11 h-11 rounded-lg object-cover shrink-0" /><div class="min-w-0"><p class="text-sm font-bold truncate">' + p.name + '</p><p class="text-xs text-sky-800">' + formatPriceText(p.price) + (p.vatEnabled ? ' <span class="text-teal-700 font-bold">+KDV</span>' : '') + (meta ? ' <span class="text-slate-500">• ' + meta + '</span>' : '') + '</p></div></div><div class="flex gap-1 shrink-0"><button data-vat="' + p.id + '" class="vat-btn px-2 py-1 text-xs font-bold rounded bg-amber-50 text-amber-800 border border-amber-200">' + (p.vatEnabled ? 'KDV Sil' : '+KDV') + '</button><button data-edit="' + p.id + '" class="edit-btn px-2 py-1 text-xs font-semibold rounded bg-slate-100">Düzenle</button><button data-del="' + p.id + '" class="del-btn px-2 py-1 text-xs font-semibold rounded bg-rose-50 text-rose-700">Sil</button></div></div>';
         }).join('');
         document.querySelectorAll('.vat-btn').forEach(function (b) { b.addEventListener('click', function () { var p = state.products.find(function (x) { return x.id === b.getAttribute('data-vat'); }); if (p) { p.vatEnabled = !p.vatEnabled; renderAdminProducts(); persist('KDV güncellendi'); } }); });
         document.querySelectorAll('.edit-btn').forEach(function (b) { b.addEventListener('click', function () { var p = state.products.find(function (x) { return x.id === b.getAttribute('data-edit'); }); if (!p) return; $('editProductId').value = p.id; $('prodCategory').value = p.category; populateSubcatSelect(p.subcategory || ''); $('prodBrand').value = p.brand || ''; $('prodName').value = p.name; $('prodPrice').value = p.price; $('prodImgUrl').value = p.img || ''; $('prodDesc').value = p.desc || ''; $('prodVatEnabled').checked = !!p.vatEnabled; $('productFormTitle').textContent = 'Ürünü Düzenle'; $('cancelEditBtn').classList.remove('hidden'); switchAdminTab('products'); }); });
@@ -910,14 +1058,14 @@
         var curColor = state.settings.colorTheme || 'kurumsal-buz';
         $('colorPickerGrid').innerHTML = COLOR_THEMES.map(function (t) {
           var active = t.id === curColor;
-          return '<button type="button" data-color-id="' + t.id + '" class="color-opt text-left rounded-xl p-2 border transition ' + (active ? 'border-sky-700 bg-sky-50 ring-2 ring-sky-600/30' : 'border-slate-200 bg-white') + '"><span class="block h-7 w-full rounded-md mb-1.5" style="background:' + t.swatch + '"></span><div class="text-[11px] font-extrabold text-slate-900 truncate">' + t.name + '</div></button>';
+          return '<button type="button" data-color-id="' + t.id + '" class="color-opt text-left rounded-xl p-2 border transition ' + (active ? 'border-sky-700 bg-sky-50 ring-2' : 'border-slate-200 bg-white') + '"><span class="block h-7 w-full rounded-md mb-1.5" style="background:' + t.swatch + '"></span><div class="text-[11px] font-extrabold text-slate-900 truncate">' + t.name + '</div></button>';
         }).join('');
         document.querySelectorAll('.color-opt').forEach(function (btn) { btn.addEventListener('click', function () { state.settings.colorTheme = btn.getAttribute('data-color-id'); renderThemeAndBg(); renderThemePickers(); persist('Renk teması güncellendi'); }); });
 
         var curLayout = state.settings.layoutTheme || 'classic';
         $('layoutPickerGrid').innerHTML = LAYOUT_THEMES.map(function (l) {
           var active = l.id === curLayout;
-          return '<button type="button" data-layout-id="' + l.id + '" class="layout-opt text-left rounded-xl p-2 border transition ' + (active ? 'border-teal-700 bg-teal-50 ring-2 ring-teal-600/30' : 'border-slate-200 bg-white') + '">' + layoutMiniSvg(l.blocks) + '<div class="text-[11px] font-extrabold text-slate-900 mt-1.5 truncate">' + l.name + '</div></button>';
+          return '<button type="button" data-layout-id="' + l.id + '" class="layout-opt text-left rounded-xl p-2 border transition ' + (active ? 'border-teal-700 bg-teal-50 ring-2' : 'border-slate-200 bg-white') + '">' + layoutMiniSvg(l.blocks) + '<div class="text-[11px] font-extrabold text-slate-900 mt-1.5 truncate">' + l.name + '</div></button>';
         }).join('');
         document.querySelectorAll('.layout-opt').forEach(function (btn) { btn.addEventListener('click', function () { state.settings.layoutTheme = btn.getAttribute('data-layout-id'); renderThemeAndBg(); renderThemePickers(); persist('Yerleşim teması güncellendi'); }); });
       }
@@ -946,7 +1094,7 @@
         ['products', 'categories', 'brand', 'company', 'themes'].forEach(function (t) {
           $('adminTab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
           var b = $('tabBtn' + t[0].toUpperCase() + t.slice(1));
-          b.className = 'admin-tab px-3.5 py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap ' + (t === tab ? 'font-bold border-sky-700 text-sky-800' : 'font-semibold border-transparent text-slate-500');
+          b.className = 'admin-tab px-3.5 py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap ' + (t === tab ? 'font-bold border-sky-700 text-sky-800' : 'font-semibold text-slate-500');
         });
       }
 
@@ -961,7 +1109,7 @@
       function renderCropCanvas(forExport) {
         var img = cropState.img; if (!img) return;
         var ratio = cropState.ratio || 1.333, w = 420;
-        var outW = forExport ? (cropState.mode === 'logo' ? 512 : (cropState.mode === 'bg' ? 1280 : 960)) : w;
+        var outW = forExport ? (cropState.mode === 'logo' ? 320 : (cropState.mode === 'bg' ? 960 : 640)) : w;
         var outH = Math.round(outW / ratio), sf = forExport ? (outW / w) : 1;
         var c = forExport ? document.createElement('canvas') : $('cropCanvas'); c.width = outW; c.height = outH;
         var ctx = c.getContext('2d'); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, outW, outH); ctx.save();
@@ -970,7 +1118,7 @@
         ctx.rotate((cropState.rotation * Math.PI) / 180); ctx.scale(cropState.flipX, 1);
         var sc = Math.max(outW / img.width, outH / img.height) * cropState.zoom;
         ctx.drawImage(img, -(img.width * sc) / 2, -(img.height * sc) / 2, img.width * sc, img.height * sc); ctx.restore();
-        if (!forExport) $('cropCardPreview').src = c.toDataURL('image/jpeg', 0.85);
+        if (!forExport) $('cropCardPreview').src = c.toDataURL('image/jpeg', 0.78);
         return c;
       }
 
@@ -1049,7 +1197,7 @@
       cEl.addEventListener('mousedown', function (e) { cropState.dragging = true; cropState.lastX = e.clientX; cropState.lastY = e.clientY; });
       window.addEventListener('mousemove', function (e) { if (!cropState.dragging) return; cropState.panX += e.clientX - cropState.lastX; cropState.panY += e.clientY - cropState.lastY; cropState.lastX = e.clientX; cropState.lastY = e.clientY; renderCropCanvas(false); });
       window.addEventListener('mouseup', function () { cropState.dragging = false; });
-      $('cropApplyBtn').addEventListener('click', function () { var out = renderCropCanvas(true); if (!out) return; var dataUrl = out.toDataURL('image/jpeg', 0.85); if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kaydedildi'); } else if (cropState.mode === 'bg') { state.settings.backgroundImage = dataUrl; renderThemeAndBg(); persist('Arka plan kaydedildi'); } else if (cropState.mode === 'category' && cropState.targetCat) { state.settings.categoryImages[cropState.targetCat] = dataUrl; renderCategories(); renderCategoryImagesEditor(); persist('Kategori görseli kaydedildi'); } else $('prodImgUrl').value = dataUrl; $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); });
+      $('cropApplyBtn').addEventListener('click', function () { var out = renderCropCanvas(true); if (!out) return; var dataUrl = out.toDataURL('image/jpeg', 0.78); if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kaydedildi'); } else if (cropState.mode === 'bg') { state.settings.backgroundImage = dataUrl; renderThemeAndBg(); persist('Arka plan kaydedildi'); } else if (cropState.mode === 'category' && cropState.targetCat) { state.settings.categoryImages[cropState.targetCat] = dataUrl; renderCategories(); renderCategoryImagesEditor(); persist('Kategori görseli kaydedildi'); } else $('prodImgUrl').value = dataUrl; $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); });
       $('clearLogoBtn').addEventListener('click', function () { state.settings.logo = ''; renderBrand(); persist('Logo kaldırıldı'); });
       $('clearBgImageBtn').addEventListener('click', function () { state.settings.backgroundImage = ''; renderThemeAndBg(); persist('Arka plan kaldırıldı'); });
       $('setBgOpacity').addEventListener('input', function (e) { state.settings.bgOverlayOpacity = +e.target.value; $('bgOpacityVal').textContent = e.target.value + '%'; renderThemeAndBg(); });
@@ -1058,11 +1206,13 @@
       $('exportJsonBtn').addEventListener('click', function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'diyar-temizlik-yedek.json'; a.click(); });
       $('importJsonFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; var r = new FileReader(); r.onload = function (ev) { try { var d = JSON.parse(ev.target.result); if (d.settings && Array.isArray(d.products)) { state = normalize(d); renderAll(); renderAdminAll(); persist('Yedek yüklendi'); } } catch (_) { toast('Geçersiz yedek'); } }; r.readAsText(f); });
 
-      var cached = readLocalCache(); if (cached) { state = cached; lastJson = JSON.stringify(state); }
-      renderAll(); pull(true, false);
-      setInterval(function () { if (!document.hidden) pull(false, false); }, 3500);
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) pull(false, true); });
-      window.addEventListener('pageshow', function (e) { if (e.persisted) pull(false, true); });
+      var cached = readLocalCache();
+      if (cached) { state = cached; lastJson = JSON.stringify(state); }
+      renderAll();
+      pull(!cached, false);
+      setInterval(function () { if (!document.hidden && !isAdminAuth) pull(false, false); }, 15000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden && !isAdminAuth) pull(false, true); });
+      window.addEventListener('pageshow', function (e) { if (e.persisted && !isAdminAuth) pull(false, true); });
       window.addEventListener('online', function () { pull(false, true); toast('Bağlantı geldi, eşitlendi'); });
     });
   </script>

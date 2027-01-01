@@ -398,8 +398,6 @@
     document.addEventListener('DOMContentLoaded', function () {
       var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
       var CACHE_KEY = 'diyar_temizlik_cache_v1';
-      var META_KEY = 'diyar_temizlik_meta_v1';
-      var PULL_COOLDOWN_MS = 60000;
       var FALLBACK_IMG = 'https://placehold.co/640x480/e2e8f0/0f172a?text=Diyar+Temizlik';
       var DEFAULT_CATEGORIES = [
         { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', accent: 'bg-sky-700 text-white' },
@@ -439,7 +437,7 @@
 
       var state = JSON.parse(JSON.stringify(DEFAULT_DATA));
       var activeCategory = null, activeSubcategory = 'all', activeBrand = 'all', lastRenderKey = '';
-      var isAdminAuth = false, lastJson = '', toastTimer = null, pullPromise = null, persistQueue = Promise.resolve();
+      var isAdminAuth = false, lastJson = '', toastTimer = null, pullPromise = null, lastPullAt = 0, persistQueue = Promise.resolve();
       var cropState = { mode: 'product', targetCat: '', img: null, ratio: 1.333, zoom: 1, panX: 0, panY: 0, rotation: 0, flipX: 1, brightness: 100, contrast: 100, dragging: false, lastX: 0, lastY: 0 };
 
       function $(id) { return document.getElementById(id); }
@@ -450,26 +448,11 @@
       function normalizeInstagramUrl(val) { var raw = (val || '').trim(); if (!raw) return ''; if (/^https?:\/\//i.test(raw)) return raw; if (/^(www\.)?instagram\.com\//i.test(raw)) return 'https://' + raw; var clean = raw.replace(/^@+/, '').split(/[/?#]/)[0].trim(); return clean ? 'https://www.instagram.com/' + clean + '/' : ''; }
       function buildDirectionsUrl(locationInput, addressText) { var rawLoc = (locationInput || '').trim(), addr = (addressText || '').trim(); if (rawLoc) { var m = rawLoc.match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/); if (m) return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(m[1] + ',' + m[2]); return /^https?:\/\//i.test(rawLoc) ? rawLoc : 'https://' + rawLoc; } return addr ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) : ''; }
       function readLocalCache() { try { var r = localStorage.getItem(CACHE_KEY); return r ? normalize(JSON.parse(r)) : null; } catch (_) { return null; } }
-      function writeLocalCache(j) {
-        try {
-          var copy = JSON.parse(j);
-          if (copy && copy.settings && typeof copy.settings.backgroundImage === 'string' && copy.settings.backgroundImage.length > 250000) {
-            copy.settings.backgroundImage = '';
-          }
-          localStorage.setItem(CACHE_KEY, JSON.stringify(copy));
-          localStorage.setItem(META_KEY, String(Date.now()));
-        } catch (_) {}
-      }
+      function writeLocalCache(j) { try { localStorage.setItem(CACHE_KEY, j); } catch (_) {} }
       function normalize(raw) {
         if (!raw || typeof raw !== 'object') return JSON.parse(JSON.stringify(DEFAULT_DATA));
         var merged = Object.assign({}, DEFAULT_DATA.settings, raw.settings || {});
-        var cleanCatImgs = {};
-        var rawCatImgs = (raw.settings && raw.settings.categoryImages) || {};
-        Object.keys(rawCatImgs).forEach(function (k) {
-          var v = String(rawCatImgs[k] || '').trim();
-          if (v) cleanCatImgs[k] = v;
-        });
-        merged.categoryImages = cleanCatImgs;
+        merged.categoryImages = Object.assign({}, (raw.settings && raw.settings.categoryImages) || {});
         merged.subcategories = Object.assign({}, (raw.settings && raw.settings.subcategories) || {});
         var cats = Array.isArray(raw.categories) && raw.categories.length ? raw.categories : DEFAULT_CATEGORIES.slice();
         var prods = Array.isArray(raw.products) ? raw.products : (raw.products && typeof raw.products === 'object' ? Object.values(raw.products) : []);
@@ -487,16 +470,13 @@
             .catch(function () { toast('Bulut kaydı başarısız!'); });
         });
       }
-      function pullOnce(initIfEmpty, showSpin, force) {
-        var lastPull = Number(localStorage.getItem(META_KEY) || 0);
+      function pull(initIfEmpty, showSpin, force) {
         if (!force && pullPromise) return pullPromise;
-        if (!force && lastJson && (Date.now() - lastPull < PULL_COOLDOWN_MS)) return Promise.resolve(null);
-
+        if (!force && lastJson && (Date.now() - lastPullAt < 60000)) return Promise.resolve(null);
         var icon = $('syncIcon'); if (showSpin && icon) icon.classList.add('fa-spin');
         var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 9000) : null;
-
-        pullPromise = fetch(DB_URL + '?shallow=false', { cache: force ? 'no-store' : 'default', signal: ctrl ? ctrl.signal : undefined })
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
+        pullPromise = fetch(DB_URL, { cache: force ? 'no-store' : 'default', signal: ctrl ? ctrl.signal : undefined })
           .then(function (r) { return r.ok ? r.text() : null; })
           .then(function (txt) {
             if (!txt) { if (initIfEmpty) persist('İlk katalog oluşturuldu'); return null; }
@@ -506,6 +486,7 @@
               var next = normalize(d);
               var j = JSON.stringify(next);
               lastJson = txt;
+              lastPullAt = Date.now();
               writeLocalCache(j);
               state = next;
               renderAll();
@@ -521,7 +502,6 @@
             pullPromise = null;
             if (icon) icon.classList.remove('fa-spin');
           });
-
         return pullPromise;
       }
       function findCategoryImage(catImgs, cat) {
@@ -679,11 +659,11 @@
       function renderAll() { renderThemeAndBg(); renderBrand(); renderCategories(); if (activeCategory) renderCategoryProducts(); }
       function switchAdminTab(tab) { ['products', 'categories', 'brand', 'company', 'themes'].forEach(function (t) { $('adminTab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab); var b = $('tabBtn' + t[0].toUpperCase() + t.slice(1)); b.className = 'admin-tab px-3.5 py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap ' + (t === tab ? 'font-bold border-sky-700 text-sky-800' : 'font-semibold text-slate-500'); }); }
       function openCropModal(file, mode, targetCat) { var r = new FileReader(); r.onload = function (ev) { var img = new Image(); img.onload = function () { cropState.mode = mode; cropState.targetCat = targetCat || ''; cropState.img = img; cropState.ratio = mode === 'logo' ? 1.25 : (mode === 'bg' ? 1.777 : 1.333); cropState.zoom = 1; cropState.panX = 0; cropState.panY = 0; cropState.rotation = 0; cropState.flipX = 1; cropState.brightness = 100; cropState.contrast = 100; $('cropModal').classList.remove('hidden'); $('cropModal').classList.add('flex'); renderCropCanvas(false); }; img.src = ev.target.result; }; r.readAsDataURL(file); }
-      function renderCropCanvas(forExport) { var img = cropState.img; if (!img) return; var ratio = cropState.ratio || 1.333, w = 420; var outW = forExport ? (cropState.mode === 'logo' ? 240 : (cropState.mode === 'bg' ? 720 : 520)) : w; var outH = Math.round(outW / ratio), sf = forExport ? (outW / w) : 1; var c = forExport ? document.createElement('canvas') : $('cropCanvas'); c.width = outW; c.height = outH; var ctx = c.getContext('2d'); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, outW, outH); ctx.save(); ctx.filter = 'brightness(' + cropState.brightness + '%) contrast(' + cropState.contrast + '%)'; ctx.translate(outW / 2 + cropState.panX * sf, outH / 2 + cropState.panY * sf); ctx.rotate((cropState.rotation * Math.PI) / 180); ctx.scale(cropState.flipX, 1); var sc = Math.max(outW / img.width, outH / img.height) * cropState.zoom; ctx.drawImage(img, -(img.width * sc) / 2, -(img.height * sc) / 2, img.width * sc, img.height * sc); ctx.restore(); if (!forExport) $('cropCardPreview').src = c.toDataURL('image/jpeg', 0.65); return c; }
+      function renderCropCanvas(forExport) { var img = cropState.img; if (!img) return; var ratio = cropState.ratio || 1.333, w = 420; var outW = forExport ? (cropState.mode === 'logo' ? 320 : (cropState.mode === 'bg' ? 960 : 640)) : w; var outH = Math.round(outW / ratio), sf = forExport ? (outW / w) : 1; var c = forExport ? document.createElement('canvas') : $('cropCanvas'); c.width = outW; c.height = outH; var ctx = c.getContext('2d'); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, outW, outH); ctx.save(); ctx.filter = 'brightness(' + cropState.brightness + '%) contrast(' + cropState.contrast + '%)'; ctx.translate(outW / 2 + cropState.panX * sf, outH / 2 + cropState.panY * sf); ctx.rotate((cropState.rotation * Math.PI) / 180); ctx.scale(cropState.flipX, 1); var sc = Math.max(outW / img.width, outH / img.height) * cropState.zoom; ctx.drawImage(img, -(img.width * sc) / 2, -(img.height * sc) / 2, img.width * sc, img.height * sc); ctx.restore(); if (!forExport) $('cropCardPreview').src = c.toDataURL('image/jpeg', 0.8); return c; }
 
       $('topBrandBtn').addEventListener('click', goHome); $('navHomeBtn').addEventListener('click', goHome); $('topBannerBtn').addEventListener('click', goHome); $('backHomeBtn').addEventListener('click', goHome);
       $('exploreCatsBtn').addEventListener('click', function () { $('categoriesSection').scrollIntoView({ behavior: 'smooth' }); });
-      $('manualSyncBtn').addEventListener('click', function () { pullOnce(false, true, true); });
+      $('manualSyncBtn').addEventListener('click', function () { pull(false, true, true); });
       $('searchInput').addEventListener('input', renderCategoryProducts); $('brandFilterSelect').addEventListener('change', function (e) { activeBrand = e.target.value; renderCategoryProducts(); });
       $('closeDetailBtn').addEventListener('click', function () { $('productDetailModal').classList.add('hidden'); $('productDetailModal').classList.remove('flex'); }); $('closeDetailBtn2').addEventListener('click', function () { $('productDetailModal').classList.add('hidden'); $('productDetailModal').classList.remove('flex'); });
       $('footerAdminBtn').addEventListener('click', function () { $('adminModal').classList.remove('hidden'); $('adminModal').classList.add('flex'); if (isAdminAuth) { $('adminLoginView').classList.add('hidden'); $('adminPanelView').classList.remove('hidden'); $('adminLogoutBtn').classList.remove('hidden'); renderAdminAll(); } else { $('adminLoginView').classList.remove('hidden'); $('adminPanelView').classList.add('hidden'); $('adminLogoutBtn').classList.add('hidden'); $('adminPassInput').value = ''; $('adminPassError').classList.add('hidden'); } });
@@ -705,7 +685,7 @@
       $('cropZoom').addEventListener('input', function (e) { cropState.zoom = +e.target.value; $('zoomVal').textContent = Math.round(cropState.zoom * 100) + '%'; renderCropCanvas(false); }); $('cropBrightness').addEventListener('input', function (e) { cropState.brightness = +e.target.value; $('brightVal').textContent = e.target.value + '%'; renderCropCanvas(false); }); $('cropContrast').addEventListener('input', function (e) { cropState.contrast = +e.target.value; $('contrastVal').textContent = e.target.value + '%'; renderCropCanvas(false); });
       $('cropRotateBtn').addEventListener('click', function () { cropState.rotation = (cropState.rotation + 90) % 360; renderCropCanvas(false); }); $('cropFlipBtn').addEventListener('click', function () { cropState.flipX *= -1; renderCropCanvas(false); }); $('cropResetBtn').addEventListener('click', function () { cropState.zoom = 1; cropState.panX = 0; cropState.panY = 0; cropState.rotation = 0; cropState.flipX = 1; cropState.brightness = 100; cropState.contrast = 100; renderCropCanvas(false); });
       var cEl = $('cropCanvas'); cEl.addEventListener('mousedown', function (e) { cropState.dragging = true; cropState.lastX = e.clientX; cropState.lastY = e.clientY; }); window.addEventListener('mousemove', function (e) { if (!cropState.dragging) return; cropState.panX += e.clientX - cropState.lastX; cropState.panY += e.clientY - cropState.lastY; cropState.lastX = e.clientX; cropState.lastY = e.clientY; renderCropCanvas(false); }); window.addEventListener('mouseup', function () { cropState.dragging = false; });
-      $('cropApplyBtn').addEventListener('click', function () { var out = renderCropCanvas(true); if (!out) return; var dataUrl = out.toDataURL('image/jpeg', 0.65); if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kaydedildi'); } else if (cropState.mode === 'bg') { state.settings.backgroundImage = dataUrl; renderThemeAndBg(); persist('Arka plan kaydedildi'); } else if (cropState.mode === 'category' && cropState.targetCat) { state.settings.categoryImages[cropState.targetCat] = dataUrl; renderCategories(); renderCategoryImagesEditor(); persist('Kategori görseli kaydedildi'); } else $('prodImgUrl').value = dataUrl; $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); });
+      $('cropApplyBtn').addEventListener('click', function () { var out = renderCropCanvas(true); if (!out) return; var dataUrl = out.toDataURL('image/jpeg', 0.8); if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kaydedildi'); } else if (cropState.mode === 'bg') { state.settings.backgroundImage = dataUrl; renderThemeAndBg(); persist('Arka plan kaydedildi'); } else if (cropState.mode === 'category' && cropState.targetCat) { state.settings.categoryImages[cropState.targetCat] = dataUrl; renderCategories(); renderCategoryImagesEditor(); persist('Kategori görseli kaydedildi'); } else $('prodImgUrl').value = dataUrl; $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); });
       $('clearLogoBtn').addEventListener('click', function () { state.settings.logo = ''; renderBrand(); persist('Logo kaldırıldı'); }); $('clearBgImageBtn').addEventListener('click', function () { state.settings.backgroundImage = ''; renderThemeAndBg(); persist('Arka plan kaldırıldı'); });
       $('setBgOpacity').addEventListener('input', function (e) { state.settings.bgOverlayOpacity = +e.target.value; $('bgOpacityVal').textContent = e.target.value + '%'; renderThemeAndBg(); }); $('saveThemeBtn').addEventListener('click', function () { state.settings.backgroundImage = $('setBgImageUrl').value.trim(); state.settings.bgOverlayOpacity = +$('setBgOpacity').value; renderThemeAndBg(); persist('Arka plan ve perde kaydedildi'); });
       $('qrGenBtn').addEventListener('click', function () { var u = $('qrUrlInput').value.trim(); if (u) { $('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(u); $('qrResult').classList.remove('hidden'); } });
@@ -715,9 +695,9 @@
       var cached = readLocalCache();
       if (cached) { state = cached; lastJson = JSON.stringify(state); }
       renderAll();
-      pullOnce(!cached, false, false);
-      setInterval(function () { if (!document.hidden && !isAdminAuth) pullOnce(false, false, false); }, PULL_COOLDOWN_MS);
-      window.addEventListener('online', function () { pullOnce(false, true, true); toast('Bağlantı geldi, eşitlendi'); });
+      pull(!cached, false, false);
+      setInterval(function () { if (!document.hidden && !isAdminAuth) pull(false, false, false); }, 60000);
+      window.addEventListener('online', function () { pull(false, true, true); toast('Bağlantı geldi, eşitlendi'); });
     });
   </script>
 </body>

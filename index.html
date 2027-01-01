@@ -9,149 +9,141 @@
   <meta property="og:description" content="Peçete, deterjan, çöp poşeti ve temizlik araç gereçleri kataloğu." />
   <meta property="og:url" content="https://drbrls44-sys.github.io/diyar-temizlik/" />
   <meta name="theme-color" content="#0369a1" />
-  <script>
-    (function () {
-      try {
-        var raw = localStorage.getItem('diyar_temizlik_cache_v1');
-        if (!raw) return;
-        var d = JSON.parse(raw);
-        var s = d && d.settings;
-        if (!s) return;
-        var root = document.documentElement;
-        if (s.colorTheme) root.setAttribute('data-pre-color', s.colorTheme);
-        if (s.layoutTheme) root.setAttribute('data-pre-layout', s.layoutTheme);
-        if (typeof s.bgOverlayOpacity !== 'undefined') {
-          var op = Math.max(0, Math.min(95, parseInt(s.bgOverlayOpacity, 10) || 0));
-          root.style.setProperty('--pre-veil-alpha', (op / 100).toFixed(2));
-        }
-      } catch (_) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    *, *::before, *::after { box-sizing: border-box; }
     html { overflow-x: clip; scroll-behavior: smooth; }
     body {
-      margin: 0; max-width: 100%; overflow-x: clip;
+      max-width: 100%;
+      overflow-x: clip;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --surface-bg: #f3f7fa; --surface-grad-a: rgba(14, 165, 233, 0.09); --surface-grad-b: rgba(13, 148, 136, 0.07);
-      --text-main: #0f172a; --text-muted: #64748b; --card-bg: #ffffff; --card-border: #e2e8f0; --card-hover: #7dd3fc;
-      --accent-solid: #0369a1; --brand-grad: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0f766e 100%);
-      --header-bg: rgba(255, 255, 255, 0.96); --header-border: rgba(226, 232, 240, 0.92);
-      --pill-bg: #f1f5f9; --pill-text: #334155; --active-pill-bg: #0f172a; --active-pill-text: #ffffff;
-      --footer-bg: #0f172a; --footer-border: #1e293b; --bg-photo: none; --bg-veil-rgb: 243, 247, 250;
-      --bg-veil-alpha: var(--pre-veil-alpha, 0.45);
-      --header-min-h: 68px; --nav-logo-w: 64px; --nav-logo-h: 52px; --nav-logo-radius: 14px; --banner-height: 96px; --banner-logo-scale: 1;
-      background-color: var(--surface-bg); color: var(--text-main);
+      --surface-bg: #f3f7fa;
+      --surface-grad-a: rgba(14, 165, 233, 0.09);
+      --surface-grad-b: rgba(13, 148, 136, 0.07);
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --card-hover: #7dd3fc;
+      --accent-solid: #0369a1;
+      --brand-grad: linear-gradient(135deg, #0c4a6e 0%, #0369a1 55%, #0f766e 100%);
+      --header-bg: rgba(255, 255, 255, 0.95);
+      --header-border: rgba(226, 232, 240, 0.92);
+      --pill-bg: #f1f5f9;
+      --pill-text: #334155;
+      --active-pill-bg: #0f172a;
+      --active-pill-text: #ffffff;
+      --footer-bg: #0f172a;
+      --footer-border: #1e293b;
+      --bg-photo: none;
+      --bg-veil-rgb: 243, 247, 250;
+      --bg-veil-alpha: 0.45;
+      --header-min-h: 68px;
+      --nav-logo-w: 64px;
+      --nav-logo-h: 52px;
+      --nav-logo-radius: 14px;
+      --banner-height: 96px;
+      --banner-logo-scale: 1;
+      background-color: var(--surface-bg);
+      color: var(--text-main);
     }
-    a, a:link, a:visited, a:hover, a:active { text-decoration: none !important; }
-    button, input, select, textarea { font-family: inherit; }
-    button { border: 0; background: transparent; cursor: pointer; color: inherit; }
 
-    body[data-color="hijyen-mint"], html[data-pre-color="hijyen-mint"] body { --surface-bg: #eefaf6; --text-main: #062822; --text-muted: #476861; --card-border: #ccebe1; --accent-solid: #047857; --brand-grad: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0e7490 100%); --pill-bg: #dcfce7; --pill-text: #065f46; --active-pill-bg: #064e3b; --footer-bg: #062822; --bg-veil-rgb: 238, 250, 246; }
-    body[data-color="celik-mavi"], html[data-pre-color="celik-mavi"] body { --surface-bg: #0b192c; --text-main: #f1f5f9; --text-muted: #94a3b8; --card-bg: #13253d; --card-border: #253d5c; --accent-solid: #0284c7; --header-bg: rgba(11, 25, 44, 0.95); --pill-bg: #1e3554; --pill-text: #cbd5e1; --active-pill-bg: #38bdf8; --active-pill-text: #061322; --footer-bg: #07111f; --bg-veil-rgb: 11, 25, 44; }
-    body[data-color="kum-bej"], html[data-pre-color="kum-bej"] body { --surface-bg: #f6f3ee; --text-main: #1c1917; --text-muted: #57534e; --card-bg: #fffdf9; --card-border: #e7e0d5; --accent-solid: #92400e; --brand-grad: linear-gradient(135deg, #292524 0%, #44403c 58%, #0f766e 100%); --pill-bg: #ede7dc; --pill-text: #292524; --active-pill-bg: #292524; --footer-bg: #1c1917; --bg-veil-rgb: 246, 243, 238; }
-    body[data-color="derin-okyanus"], html[data-pre-color="derin-okyanus"] body { --surface-bg: #061b29; --text-main: #ecfeff; --text-muted: #8fb3c4; --card-bg: #0c2b3f; --card-border: #19455e; --accent-solid: #0d9488; --header-bg: rgba(6, 27, 41, 0.95); --pill-bg: #133c54; --pill-text: #bae6fd; --active-pill-bg: #2dd4bf; --active-pill-text: #042f2e; --footer-bg: #04121c; --bg-veil-rgb: 6, 27, 41; }
-    body[data-color="saf-beyaz"], html[data-pre-color="saf-beyaz"] body { --surface-bg: #ffffff; --text-main: #0f172a; --text-muted: #475569; --card-bg: #f8fafc; --card-border: #cbd5e1; --accent-solid: #0f172a; --pill-bg: #e2e8f0; --active-pill-bg: #0284c7; --bg-veil-rgb: 255, 255, 255; }
-    body[data-color="endustriyel-grafit"], html[data-pre-color="endustriyel-grafit"] body { --surface-bg: #18181b; --text-main: #fafafa; --text-muted: #a1a1aa; --card-bg: #27272a; --card-border: #3f3f46; --accent-solid: #d97706; --header-bg: rgba(24, 24, 27, 0.96); --pill-bg: #3f3f46; --pill-text: #f4f4f5; --active-pill-bg: #f59e0b; --active-pill-text: #18181b; --footer-bg: #09090b; --bg-veil-rgb: 24, 24, 27; }
-    body[data-color="turkuaz-lab"], html[data-pre-color="turkuaz-lab"] body { --surface-bg: #ecfeff; --text-main: #083344; --text-muted: #477688; --card-border: #bae6fd; --accent-solid: #0e7490; --pill-bg: #cffafe; --pill-text: #155e75; --active-pill-bg: #164e63; --footer-bg: #083344; --bg-veil-rgb: 236, 254, 255; }
-    body[data-color="zumrut-klinik"], html[data-pre-color="zumrut-klinik"] body { --surface-bg: #f0fdf4; --text-main: #052e16; --text-muted: #4d6b58; --card-border: #bbf7d0; --accent-solid: #15803d; --pill-bg: #dcfce7; --pill-text: #14532d; --active-pill-bg: #14532d; --footer-bg: #052e16; --bg-veil-rgb: 240, 253, 244; }
-    body[data-color="gece-lacivert"], html[data-pre-color="gece-lacivert"] body { --surface-bg: #090d16; --text-main: #eef2ff; --text-muted: #94a3b8; --card-bg: #111827; --card-border: #1f2937; --accent-solid: #4f46e5; --header-bg: rgba(9, 13, 22, 0.96); --pill-bg: #1f2937; --pill-text: #e0e7ff; --active-pill-bg: #6366f1; --footer-bg: #030712; --bg-veil-rgb: 9, 13, 22; }
+    body[data-color="hijyen-mint"] { --surface-bg: #eefaf6; --surface-grad-a: rgba(16, 185, 129, 0.12); --surface-grad-b: rgba(6, 182, 212, 0.10); --text-main: #062822; --text-muted: #476861; --card-bg: #ffffff; --card-border: #ccebe1; --card-hover: #34d399; --accent-solid: #047857; --brand-grad: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0e7490 100%); --pill-bg: #dcfce7; --pill-text: #065f46; --active-pill-bg: #064e3b; --active-pill-text: #ffffff; --footer-bg: #062822; --footer-border: #11473d; --bg-veil-rgb: 238, 250, 246; }
+    body[data-color="celik-mavi"] { --surface-bg: #0b192c; --surface-grad-a: rgba(56, 189, 248, 0.16); --surface-grad-b: rgba(20, 184, 166, 0.12); --text-main: #f1f5f9; --text-muted: #94a3b8; --card-bg: #13253d; --card-border: #253d5c; --card-hover: #38bdf8; --accent-solid: #0284c7; --brand-grad: linear-gradient(135deg, #082f49 0%, #0369a1 55%, #0f766e 100%); --header-bg: rgba(11, 25, 44, 0.94); --header-border: rgba(51, 65, 85, 0.8); --pill-bg: #1e3554; --pill-text: #cbd5e1; --active-pill-bg: #38bdf8; --active-pill-text: #061322; --footer-bg: #07111f; --footer-border: #1e293b; --bg-veil-rgb: 11, 25, 44; }
+    body[data-color="kum-bej"] { --surface-bg: #f6f3ee; --surface-grad-a: rgba(180, 83, 9, 0.08); --surface-grad-b: rgba(15, 118, 110, 0.08); --text-main: #1c1917; --text-muted: #57534e; --card-bg: #fffdf9; --card-border: #e7e0d5; --card-hover: #d97706; --accent-solid: #92400e; --brand-grad: linear-gradient(135deg, #292524 0%, #44403c 58%, #0f766e 100%); --pill-bg: #ede7dc; --pill-text: #292524; --active-pill-bg: #292524; --active-pill-text: #fffdf9; --footer-bg: #1c1917; --footer-border: #38332f; --bg-veil-rgb: 246, 243, 238; }
+    body[data-color="derin-okyanus"] { --surface-bg: #061b29; --surface-grad-a: rgba(45, 212, 191, 0.16); --surface-grad-b: rgba(14, 165, 233, 0.16); --text-main: #ecfeff; --text-muted: #8fb3c4; --card-bg: #0c2b3f; --card-border: #19455e; --card-hover: #2dd4bf; --accent-solid: #0d9488; --brand-grad: linear-gradient(135deg, #042f2e 0%, #0f766e 52%, #0369a1 100%); --header-bg: rgba(6, 27, 41, 0.95); --header-border: rgba(25, 69, 94, 0.9); --pill-bg: #133c54; --pill-text: #bae6fd; --active-pill-bg: #2dd4bf; --active-pill-text: #042f2e; --footer-bg: #04121c; --footer-border: #123246; --bg-veil-rgb: 6, 27, 41; }
+    body[data-color="saf-beyaz"] { --surface-bg: #ffffff; --surface-grad-a: rgba(15, 23, 42, 0.04); --surface-grad-b: rgba(3, 105, 161, 0.05); --text-main: #0f172a; --text-muted: #475569; --card-bg: #f8fafc; --card-border: #cbd5e1; --card-hover: #0284c7; --accent-solid: #0f172a; --brand-grad: linear-gradient(135deg, #0f172a 0%, #334155 100%); --pill-bg: #e2e8f0; --pill-text: #0f172a; --active-pill-bg: #0284c7; --active-pill-text: #ffffff; --footer-bg: #0f172a; --footer-border: #334155; --bg-veil-rgb: 255, 255, 255; }
+    body[data-color="endustriyel-grafit"] { --surface-bg: #18181b; --surface-grad-a: rgba(245, 158, 11, 0.14); --surface-grad-b: rgba(148, 163, 184, 0.10); --text-main: #fafafa; --text-muted: #a1a1aa; --card-bg: #27272a; --card-border: #3f3f46; --card-hover: #f59e0b; --accent-solid: #d97706; --brand-grad: linear-gradient(135deg, #27272a 0%, #78350f 65%, #b45309 100%); --header-bg: rgba(24, 24, 27, 0.96); --header-border: rgba(63, 63, 70, 0.9); --pill-bg: #3f3f46; --pill-text: #f4f4f5; --active-pill-bg: #f59e0b; --active-pill-text: #18181b; --footer-bg: #09090b; --footer-border: #27272a; --bg-veil-rgb: 24, 24, 27; }
+    body[data-color="turkuaz-lab"] { --surface-bg: #ecfeff; --surface-grad-a: rgba(6, 182, 212, 0.16); --surface-grad-b: rgba(2, 132, 199, 0.10); --text-main: #083344; --text-muted: #477688; --card-bg: #ffffff; --card-border: #bae6fd; --card-hover: #06b6d4; --accent-solid: #0e7490; --brand-grad: linear-gradient(135deg, #164e63 0%, #0e7490 55%, #0284c7 100%); --pill-bg: #cffafe; --pill-text: #155e75; --active-pill-bg: #164e63; --active-pill-text: #ffffff; --footer-bg: #083344; --footer-border: #155e75; --bg-veil-rgb: 236, 254, 255; }
+    body[data-color="zumrut-klinik"] { --surface-bg: #f0fdf4; --surface-grad-a: rgba(22, 163, 74, 0.12); --surface-grad-b: rgba(20, 184, 166, 0.10); --text-main: #052e16; --text-muted: #4d6b58; --card-bg: #ffffff; --card-border: #bbf7d0; --card-hover: #16a34a; --accent-solid: #15803d; --brand-grad: linear-gradient(135deg, #14532d 0%, #15803d 60%, #0f766e 100%); --pill-bg: #dcfce7; --pill-text: #14532d; --active-pill-bg: #14532d; --active-pill-text: #ffffff; --footer-bg: #052e16; --footer-border: #14532d; --bg-veil-rgb: 240, 253, 244; }
+    body[data-color="gece-lacivert"] { --surface-bg: #090d16; --surface-grad-a: rgba(99, 102, 241, 0.18); --surface-grad-b: rgba(14, 165, 233, 0.12); --text-main: #eef2ff; --text-muted: #94a3b8; --card-bg: #111827; --card-border: #1f2937; --card-hover: #6366f1; --accent-solid: #4f46e5; --brand-grad: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #0369a1 100%); --header-bg: rgba(9, 13, 22, 0.96); --header-border: rgba(31, 41, 55, 0.9); --pill-bg: #1f2937; --pill-text: #e0e7ff; --active-pill-bg: #6366f1; --active-pill-text: #ffffff; --footer-bg: #030712; --footer-border: #1f2937; --bg-veil-rgb: 9, 13, 22; }
 
-    .hidden { display: none !important; }
-    .min-h-screen { min-height: 100vh; }
-    .flex { display: flex; } .flex-1 { flex: 1 1 0%; } .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; }
-    .items-center { align-items: center; } .justify-center { justify-content: center; } .justify-between { justify-content: space-between; }
-    .shrink-0 { flex-shrink: 0; } .self-stretch { align-self: stretch; } .min-w-0 { min-width: 0; } .w-full { width: 100%; }
-    .max-w-6xl { max-width: 72rem; } .max-w-4xl { max-width: 56rem; } .max-w-2xl { max-width: 42rem; } .max-w-md { max-width: 28rem; } .max-w-sm { max-width: 24rem; }
-    .mx-auto { margin-left: auto; margin-right: auto; } .mt-1 { margin-top: 0.25rem; } .mt-14 { margin-top: 3.5rem; } .mb-1 { margin-bottom: 0.25rem; } .mb-2 { margin-bottom: 0.5rem; } .mb-3 { margin-bottom: 0.75rem; }
-    .p-2 { padding: 0.5rem; } .p-3 { padding: 0.75rem; } .p-4 { padding: 1rem; } .p-5 { padding: 1.25rem; } .p-6 { padding: 1.5rem; }
-    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; } .px-4 { padding-left: 1rem; padding-right: 1rem; } .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; } .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; } .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; } .py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
-    .pb-1 { padding-bottom: 0.25rem; } .pt-1 { padding-top: 0.25rem; }
-    .gap-1 { gap: 0.25rem; } .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; } .gap-3 { gap: 0.75rem; } .gap-3\.5 { gap: 0.875rem; } .gap-4 { gap: 1rem; } .gap-5 { gap: 1.25rem; } .gap-6 { gap: 1.5rem; }
-    .space-y-2 > * + * { margin-top: 0.5rem; } .space-y-3 > * + * { margin-top: 0.75rem; } .space-y-4 > * + * { margin-top: 1rem; } .space-y-5 > * + * { margin-top: 1.25rem; } .space-y-6 > * + * { margin-top: 1.5rem; }
-    .grid { display: grid; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; } .rounded-2xl { border-radius: 1rem; } .rounded-full { border-radius: 9999px; }
-    .border { border: 1px solid #e2e8f0; } .border-b { border-bottom: 1px solid #e2e8f0; } .border-t { border-top: 1px solid #e2e8f0; } .border-dashed { border-style: dashed; }
-    .overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; } .overflow-y-auto { overflow-y: auto; }
-    .sticky { position: sticky; } .fixed { position: fixed; } .relative { position: relative; } .absolute { position: absolute; }
-    .inset-0 { inset: 0; } .top-0 { top: 0; } .top-3 { top: 0.75rem; } .right-3 { right: 0.75rem; } .bottom-3 { bottom: 0.75rem; } .bottom-5 { bottom: 1.25rem; } .left-3 { left: 0.75rem; } .left-1\/2 { left: 50%; } .-translate-x-1\/2 { transform: translateX(-50%); } .-translate-y-1\/2 { transform: translateY(-50%); }
-    .z-30 { z-index: 30; } .z-50 { z-index: 50; } .z-\[70\] { z-index: 70; } .z-\[80\] { z-index: 80; }
-    .text-left { text-align: left; } .text-center { text-align: center; } .text-right { text-align: right; }
-    .text-white { color: #ffffff; } .text-slate-900 { color: #0f172a; } .text-slate-700 { color: #334155; } .text-slate-600 { color: #475569; } .text-slate-500 { color: #64748b; } .text-slate-400 { color: #94a3b8; } .text-slate-300 { color: #cbd5e1; } .text-slate-200 { color: #e2e8f0; } .text-slate-950 { color: #020617; }
-    .text-sky-50 { color: #f0f9ff; } .text-sky-100 { color: #e0f2fe; } .text-sky-700 { color: #0369a1; } .text-sky-800 { color: #075985; } .text-teal-300 { color: #5eead4; } .text-teal-400 { color: #2dd4bf; } .text-teal-700 { color: #0f766e; } .text-teal-800 { color: #115e59; } .text-rose-600 { color: #e11d48; } .text-rose-700 { color: #be123c; } .text-amber-800 { color: #92400e; } .text-emerald-300 { color: #6ee7b7; } .text-emerald-800 { color: #065f46; }
-    .bg-white { background-color: #ffffff; } .bg-slate-50 { background-color: #f8fafc; } .bg-slate-100 { background-color: #f1f5f9; } .bg-slate-200 { background-color: #e2e8f0; } .bg-slate-900 { background-color: #0f172a; } .bg-slate-950 { background-color: #020617; } .bg-slate-950\/70 { background-color: rgba(2, 6, 23, 0.7); } .bg-slate-950\/80 { background-color: rgba(2, 6, 23, 0.8); } .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8); } .bg-slate-900\/85 { background-color: rgba(15, 23, 42, 0.85); } .bg-sky-50 { background-color: #f0f9ff; } .bg-sky-700 { background-color: #0369a1; } .bg-teal-50 { background-color: #f0fdfa; } .bg-teal-700 { background-color: #0f766e; } .bg-amber-50 { background-color: #fffbeb; } .bg-amber-400 { background-color: #fbbf24; } .bg-rose-50 { background-color: #fff1f2; } .bg-emerald-50 { background-color: #ecfdf5; } .bg-emerald-400 { background-color: #34d399; } .bg-emerald-600 { background-color: #059669; } .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); } .bg-teal-500\/20 { background-color: rgba(20, 184, 166, 0.2); }
-    .border-slate-200 { border-color: #e2e8f0; } .border-slate-300 { border-color: #cbd5e1; } .border-sky-200 { border-color: #bae6fd; } .border-sky-700 { border-color: #0369a1; } .border-teal-200 { border-color: #99f6e4; } .border-rose-200 { border-color: #fecdd3; } .border-amber-200 { border-color: #fde68a; } .border-emerald-200 { border-color: #a7f3d0; } .border-white\/20 { border-color: rgba(255, 255, 255, 0.2); } .border-white\/25 { border-color: rgba(255, 255, 255, 0.25); } .border-teal-400\/40 { border-color: rgba(45, 212, 191, 0.4); } .border-b-2 { border-bottom-width: 2px; border-bottom-style: solid; }
-    .text-\[10px\] { font-size: 10px; } .text-\[11px\] { font-size: 11px; } .text-xs { font-size: 0.75rem; line-height: 1rem; } .text-sm { font-size: 0.875rem; line-height: 1.25rem; } .text-base { font-size: 1rem; line-height: 1.5rem; } .text-lg { font-size: 1.125rem; line-height: 1.75rem; } .text-xl { font-size: 1.25rem; line-height: 1.75rem; } .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-    .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; } .font-extrabold { font-weight: 800; }
-    .uppercase { text-transform: uppercase; } .tracking-wide { letter-spacing: 0.025em; } .tracking-tight { letter-spacing: -0.025em; } .leading-tight { line-height: 1.25; } .leading-relaxed { line-height: 1.625; } .leading-snug { line-height: 1.375; }
-    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .whitespace-nowrap { white-space: nowrap; } .whitespace-pre-line { white-space: pre-line; }
-    .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; } .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .cursor-pointer { cursor: pointer; } .cursor-grab { cursor: grab; } .select-none { user-select: none; } .touch-none { touch-action: none; } .outline-none { outline: none; }
-    .shadow-sm { box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06); } .shadow-lg { box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15); } .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35); }
-    .transition { transition: all 0.18s ease; } .transition-colors { transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease; } .transition-opacity { transition: opacity 0.18s ease; } .transition-transform { transition: transform 0.18s ease; }
-    .opacity-0 { opacity: 0; } .opacity-100 { opacity: 1; } .pointer-events-none { pointer-events: none; }
-    .aspect-\[4\/3\] { aspect-ratio: 4 / 3; } .object-cover { object-fit: cover; } .object-contain { object-fit: contain; } .object-center { object-position: center; }
-    .w-7 { width: 1.75rem; } .h-7 { height: 1.75rem; } .w-9 { width: 2.25rem; } .h-9 { height: 2.25rem; } .w-10 { width: 2.5rem; } .h-10 { height: 2.5rem; } .w-11 { width: 2.75rem; } .h-11 { height: 2.75rem; } .w-12 { width: 3rem; } .h-12 { height: 3rem; } .w-14 { width: 3.5rem; } .h-14 { height: 3.5rem; } .w-16 { width: 4rem; } .h-16 { height: 4rem; } .w-44 { width: 11rem; } .h-44 { height: 11rem; } .w-1\.5 { width: 0.375rem; } .h-1\.5 { height: 0.375rem; }
-    .max-h-full { max-height: 100%; } .max-h-\[92vh\] { max-height: 92vh; } .max-h-\[95vh\] { max-height: 95vh; } .min-h-\[240px\] { min-height: 240px; }
-    .pl-9 { padding-left: 2.25rem; } .pr-3\.5 { padding-right: 0.875rem; } .ring-2 { box-shadow: 0 0 0 2px rgba(3, 105, 161, 0.25); } .backdrop-blur-md { backdrop-filter: blur(10px); } .backdrop-blur-xs { backdrop-filter: blur(4px); } .antialiased { -webkit-font-smoothing: antialiased; } .align-middle { vertical-align: middle; }
-    @media (min-width: 640px) { .sm\:inline { display: inline; } .sm\:inline-flex { display: inline-flex; } .sm\:flex-row { flex-direction: row; } .sm\:items-center { align-items: center; } .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .sm\:col-span-2 { grid-column: span 2 / span 2; } .sm\:w-64 { width: 16rem; } .sm\:p-5 { padding: 1.25rem; } .sm\:p-8 { padding: 2rem; } .sm\:p-10 { padding: 2.5rem; } .sm\:py-8 { padding-top: 2rem; padding-bottom: 2rem; } .sm\:text-sm { font-size: 0.875rem; } .sm\:text-base { font-size: 1rem; } .sm\:text-lg { font-size: 1.125rem; } .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; } }
-    @media (min-width: 768px) { .md\:flex-row { flex-direction: row; } .md\:items-center { align-items: center; } .md\:w-auto { width: auto; } .md\:col-span-2 { grid-column: span 2 / span 2; } .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (min-width: 1024px) { .lg\:flex-row { flex-direction: row; } .lg\:items-center { align-items: center; } .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-    .below-header-shell { position: relative; background-color: var(--surface-bg); background-image: var(--bg-photo), radial-gradient(circle at 85% 0%, var(--surface-grad-a), transparent 42%), radial-gradient(circle at 10% 12%, var(--surface-grad-b), transparent 38%); background-size: cover, auto, auto; background-position: center top, center, center; background-repeat: no-repeat; }
-    .below-header-shell::before { content: ""; position: absolute; inset: 0; background: rgba(var(--bg-veil-rgb), var(--bg-veil-alpha)); pointer-events: none; z-index: 0; }
+    .below-header-shell {
+      position: relative;
+      background-color: var(--surface-bg);
+      background-image:
+        var(--bg-photo),
+        radial-gradient(circle at 85% 0%, var(--surface-grad-a), transparent 42%),
+        radial-gradient(circle at 10% 12%, var(--surface-grad-b), transparent 38%);
+      background-size: cover, auto, auto;
+      background-position: center top, center, center;
+      background-repeat: no-repeat, no-repeat, no-repeat;
+      background-attachment: scroll;
+    }
+    .below-header-shell::before {
+      content: ""; position: absolute; inset: 0;
+      background: rgba(var(--bg-veil-rgb), var(--bg-veil-alpha));
+      pointer-events: none; z-index: 0;
+    }
     .below-header-shell > * { position: relative; z-index: 1; }
+
     #headerInner { min-height: var(--header-min-h); align-items: stretch; }
     #topLogoBox { width: var(--nav-logo-w); height: var(--nav-logo-h); border-radius: var(--nav-logo-radius); }
     #topBannerImg { transform: scale(var(--banner-logo-scale)); transform-origin: center; }
+
     #pageShell { display: flex; flex-direction: column; flex: 1; }
     #homeFlex { display: flex; flex-direction: column; gap: 1.5rem; }
     #categoryGrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.875rem; }
     @media (min-width: 768px) { #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    body[data-layout="cats-first"] #heroBlock, html[data-pre-layout="cats-first"] body #heroBlock { order: 2; }
-    body[data-layout="cats-first"] #categoriesSection, html[data-pre-layout="cats-first"] body #categoriesSection { order: 1; }
-    body[data-layout="banner-bottom"] #pageShell > main, html[data-pre-layout="banner-bottom"] body #pageShell > main { order: 1; }
-    body[data-layout="banner-bottom"] #topBannerWrap, html[data-pre-layout="banner-bottom"] body #topBannerWrap { order: 2; border-top: 1px solid var(--card-border); border-bottom: 0; }
-    body[data-layout="banner-bottom"] #pageShell > footer, html[data-pre-layout="banner-bottom"] body #pageShell > footer { order: 3; }
-    body[data-layout="compact-2col"] #categoryGrid, html[data-pre-layout="compact-2col"] body #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-    body[data-layout="compact-2col"] .cat-card, html[data-pre-layout="compact-2col"] body .cat-card { padding: 0.75rem; }
-    body[data-layout="single-row"] #categoryGrid, html[data-pre-layout="single-row"] body #categoryGrid { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
-    body[data-layout="three-col"] #categoryGrid, html[data-pre-layout="three-col"] body #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    @media (min-width: 1024px) { body[data-layout="three-col"] #categoryGrid, html[data-pre-layout="three-col"] body #categoryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    body[data-layout="hero-split"] #heroBlock, html[data-pre-layout="hero-split"] body #heroBlock { padding: 2.25rem; border-radius: 1.75rem; }
-    body[data-layout="banner-focus"] #topBannerWrap, html[data-pre-layout="banner-focus"] body #topBannerWrap { border-bottom-width: 2px; }
-    body[data-layout="banner-focus"] #heroBlock, html[data-pre-layout="banner-focus"] body #heroBlock { padding: 1.15rem 1.5rem; }
-    body[data-layout="reverse-stack"] #homeFlex, html[data-pre-layout="reverse-stack"] body #homeFlex { flex-direction: column-reverse; }
-    body[data-layout="reverse-stack"] #pageShell > main, html[data-pre-layout="reverse-stack"] body #pageShell > main { order: 1; }
-    body[data-layout="reverse-stack"] #topBannerWrap, html[data-pre-layout="reverse-stack"] body #topBannerWrap { order: 2; }
-    body[data-layout="reverse-stack"] #pageShell > footer, html[data-pre-layout="reverse-stack"] body #pageShell > footer { order: 3; }
-    body[data-layout="minimal-flow"] #topBannerWrap, html[data-pre-layout="minimal-flow"] body #topBannerWrap { display: none !important; }
-    body[data-layout="minimal-flow"] #heroBlock, html[data-pre-layout="minimal-flow"] body #heroBlock { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); box-shadow: none; }
-    body[data-layout="minimal-flow"] #heroBlock p, html[data-pre-layout="minimal-flow"] body #heroBlock p { color: var(--text-muted); }
 
-    .surface-card { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.22); }
+    body[data-layout="cats-first"] #heroBlock { order: 2; }
+    body[data-layout="cats-first"] #categoriesSection { order: 1; }
+    body[data-layout="banner-bottom"] #pageShell > main { order: 1; }
+    body[data-layout="banner-bottom"] #topBannerWrap { order: 2; border-top: 1px solid var(--card-border); border-bottom: 0; }
+    body[data-layout="banner-bottom"] #pageShell > footer { order: 3; }
+    body[data-layout="compact-2col"] #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    body[data-layout="compact-2col"] .cat-card { padding: 0.75rem; }
+    body[data-layout="single-row"] #categoryGrid { grid-template-columns: minmax(0, 1fr); gap: 0.625rem; }
+    body[data-layout="three-col"] #categoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 1024px) { body[data-layout="three-col"] #categoryGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    body[data-layout="hero-split"] #heroBlock { padding: 2.25rem; border-radius: 1.75rem; }
+    body[data-layout="hero-split"] #categoryGrid { gap: 1.25rem; }
+    body[data-layout="banner-focus"] #topBannerWrap { border-bottom-width: 2px; }
+    body[data-layout="banner-focus"] #heroBlock { padding: 1.15rem 1.5rem; }
+    body[data-layout="reverse-stack"] #homeFlex { flex-direction: column-reverse; }
+    body[data-layout="reverse-stack"] #pageShell > main { order: 1; }
+    body[data-layout="reverse-stack"] #topBannerWrap { order: 2; }
+    body[data-layout="reverse-stack"] #pageShell > footer { order: 3; }
+    body[data-layout="minimal-flow"] #topBannerWrap { display: none !important; }
+    body[data-layout="minimal-flow"] #heroBlock { background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border); box-shadow: none; }
+    body[data-layout="minimal-flow"] #heroBlock p { color: var(--text-muted); }
+
+    .surface-card {
+      background: var(--card-bg); color: var(--text-main); border: 1px solid var(--card-border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -18px rgba(15, 23, 42, 0.22);
+    }
     .surface-card-hover:hover { border-color: var(--card-hover); box-shadow: 0 14px 28px -18px rgba(3, 105, 161, 0.32); transform: translateY(-1px); }
-    .theme-muted { color: var(--text-muted); } .theme-pill { background: var(--pill-bg); color: var(--pill-text); } .theme-pill-active { background: var(--active-pill-bg); color: var(--active-pill-text); }
-    .brand-grad { background: var(--brand-grad); } .ig-grad { background: linear-gradient(45deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
-    .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .theme-muted { color: var(--text-muted); }
+    .theme-pill { background: var(--pill-bg); color: var(--pill-text); }
+    .theme-pill-active { background: var(--active-pill-bg); color: var(--active-pill-text); }
+    .brand-grad { background: var(--brand-grad); }
+    .ig-grad { background: linear-gradient(45deg, #f58529 0%, #dd2a7b 55%, #8134af 100%); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+<body class="min-h-screen flex flex-col antialiased" data-color="kurumsal-buz" data-layout="classic">
+
   <header class="sticky top-0 z-30 backdrop-blur-md transition-colors" style="background: var(--header-bg); border-bottom: 1px solid var(--header-border);">
     <div id="headerInner" class="max-w-6xl mx-auto px-4 flex items-center justify-between gap-3">
-      <button id="topBrandBtn" type="button" class="flex-1 flex items-center gap-3.5 min-w-0 text-left self-stretch">
-        <div id="topLogoBox" class="brand-grad text-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm transition-all"><i class="fa-solid fa-droplet text-xl"></i></div>
+      <button id="topBrandBtn" type="button" class="flex-1 flex items-center gap-3.5 min-w-0 text-left group self-stretch">
+        <div id="topLogoBox" class="brand-grad text-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm transition-all">
+          <i class="fa-solid fa-droplet text-xl"></i>
+        </div>
         <div id="topBrandTextWrap" class="min-w-0">
-          <div id="topBrandName" class="text-sm sm:text-lg font-extrabold truncate">Diyar Temizlik</div>
+          <div id="topBrandName" class="text-sm sm:text-lg font-extrabold truncate group-hover:opacity-80 transition-opacity">Diyar Temizlik</div>
           <div id="topBrandSub" class="text-[11px] sm:text-xs font-medium theme-muted truncate">Güvenilir Çözüm Ortağınız</div>
         </div>
       </button>
+
       <nav class="flex items-center gap-2 shrink-0">
-        <button id="navHomeBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold theme-pill transition"><i class="fa-solid fa-layer-group"></i> Kategoriler</button>
-        <button id="manualSyncBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold theme-pill transition"><i id="syncIcon" class="fa-solid fa-rotate"></i> <span class="hidden sm:inline">Yenile</span></button>
+        <button id="navHomeBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold theme-pill hover:opacity-90 transition">
+          <i class="fa-solid fa-layer-group"></i> Kategoriler
+        </button>
+        <button id="manualSyncBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold theme-pill hover:opacity-90 transition">
+          <i id="syncIcon" class="fa-solid fa-rotate"></i> <span class="hidden sm:inline">Yenile</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -159,7 +151,7 @@
   <div id="pageShell" class="below-header-shell flex-1">
     <div id="topBannerWrap" class="hidden border-b shrink-0" style="background: var(--card-bg); border-color: var(--card-border);">
       <div id="topBannerBtn" class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-center cursor-pointer overflow-hidden" style="height: var(--banner-height);">
-        <img id="topBannerImg" src="" alt="Diyar Temizlik" loading="eager" decoding="async" class="max-h-full w-auto max-w-full object-contain transition-transform" />
+        <img id="topBannerImg" src="" alt="Diyar Temizlik" decoding="async" class="max-h-full w-auto max-w-full object-contain transition-transform" />
       </div>
     </div>
 
@@ -170,15 +162,22 @@
             <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div class="space-y-2.5 max-w-2xl min-w-0">
                 <div class="inline-flex items-center gap-2 bg-white/15 border border-white/20 text-sky-50 text-[11px] font-semibold px-3 py-1 rounded-full">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span><span>Kurumsal Hijyen & Tedarik Kataloğu</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+                  <span>Kurumsal Hijyen & Tedarik Kataloğu</span>
                 </div>
                 <h1 id="heroTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Diyar Temizlik Ürün Kataloğu</h1>
                 <p id="heroDesc" class="text-sky-100 text-sm sm:text-base leading-relaxed">Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.</p>
               </div>
               <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                <button id="exploreCatsBtn" type="button" class="inline-flex items-center gap-2 bg-white text-slate-900 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition"><span>Kategorilere Git</span> <i class="fa-solid fa-arrow-down text-xs"></i></button>
-                <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 ig-grad border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition"><i class="fa-brands fa-instagram"></i> <span>Instagram</span></a>
-                <a id="belowPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span></a>
+                <button id="exploreCatsBtn" type="button" class="inline-flex items-center gap-2 bg-white text-slate-900 hover:bg-sky-50 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+                  <span>Kategorilere Git</span> <i class="fa-solid fa-arrow-down text-xs"></i>
+                </button>
+                <a id="belowInstagramBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 ig-grad hover:opacity-95 border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+                  <i class="fa-brands fa-instagram"></i> <span>Instagram</span>
+                </a>
+                <a id="belowPhoneBtn" href="#" target="_blank" rel="noopener" class="hidden items-center gap-2 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm transition">
+                  <i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span>
+                </a>
               </div>
             </div>
           </div>
@@ -186,7 +185,7 @@
           <div id="categoriesSection" class="space-y-3">
             <div class="flex items-center justify-between px-0.5">
               <h2 class="text-sm font-extrabold tracking-wide uppercase">Ürün Kategorileri</h2>
-              <span id="totalProductsBadge" class="text-xs font-semibold theme-muted">Yükleniyor...</span>
+              <span id="totalProductsBadge" class="text-xs font-semibold theme-muted">0 ürün</span>
             </div>
             <div id="categoryGrid"></div>
           </div>
@@ -196,25 +195,32 @@
       <section id="categoryView" class="hidden space-y-4">
         <div class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div class="flex items-center gap-3.5 min-w-0">
-            <button id="backHomeBtn" type="button" class="w-10 h-10 rounded-xl theme-pill flex items-center justify-center shrink-0 transition"><i class="fa-solid fa-arrow-left text-sm"></i></button>
+            <button id="backHomeBtn" type="button" class="w-10 h-10 rounded-xl theme-pill hover:opacity-90 flex items-center justify-center shrink-0 transition">
+              <i class="fa-solid fa-arrow-left text-sm"></i>
+            </button>
             <div class="min-w-0">
               <h2 id="activeCategoryTitle" class="text-xl font-extrabold truncate">Ürünlerimiz</h2>
               <p id="activeCategoryCount" class="text-xs font-medium theme-muted">0 ürün • A–Z sıralı</p>
             </div>
           </div>
           <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto shrink-0">
-            <select id="brandFilterSelect" class="px-3 py-2.5 text-sm rounded-xl outline-none" style="background: var(--surface-bg); color: var(--text-main); border: 1px solid var(--card-border);"><option value="all">Tüm Markalar</option></select>
+            <select id="brandFilterSelect" class="px-3 py-2.5 text-sm rounded-xl outline-none" style="background: var(--surface-bg); color: var(--text-main); border: 1px solid var(--card-border);">
+              <option value="all">Tüm Markalar</option>
+            </select>
             <div class="relative w-full sm:w-64">
-              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 theme-muted text-xs"></i>
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 theme-muted text-xs"></i>
               <input id="searchInput" type="text" placeholder="Ürün, marka veya açıklama ara..." class="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-xl outline-none transition" style="background: var(--surface-bg); color: var(--text-main); border: 1px solid var(--card-border);" />
             </div>
           </div>
         </div>
+
         <div id="quickCatTabs" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
         <div id="subCatTabs" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
         <div id="brandFilterPills" class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar"></div>
         <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-        <div id="emptyProducts" class="hidden surface-card border-dashed rounded-2xl p-12 text-center theme-muted text-sm">Bu filtrede ürün bulunmuyor.</div>
+        <div id="emptyProducts" class="hidden surface-card border-dashed rounded-2xl p-12 text-center theme-muted text-sm">
+          Bu filtrede ürün bulunmuyor.
+        </div>
       </section>
     </main>
 
@@ -223,16 +229,21 @@
         <div class="space-y-2 min-w-0">
           <p id="footerCompanyName" class="text-sm font-extrabold text-white">Diyar Temizlik</p>
           <div id="footerAddressWrap" class="hidden items-center gap-2.5 text-xs text-slate-300">
-            <a id="footerMapPinBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Haritada yol tarifi aç" class="w-7 h-7 rounded-lg bg-teal-500/20 border border-teal-400/40 text-teal-300 flex items-center justify-center shrink-0 transition"><i class="fa-solid fa-location-dot text-sm"></i></a>
+            <a id="footerMapPinBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Haritada yol tarifi aç" class="w-7 h-7 rounded-lg bg-teal-500/20 hover:bg-teal-500/35 border border-teal-400/40 text-teal-300 flex items-center justify-center shrink-0 transition">
+              <i class="fa-solid fa-location-dot text-sm"></i>
+            </a>
             <span id="footerAddressText" class="leading-snug"></span>
           </div>
           <span class="block text-[11px] text-slate-400">Güvenilir Çözüm Ortağınız</span>
         </div>
-        <button id="footerAdminBtn" type="button" class="inline-flex items-center gap-2 bg-amber-400 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition shrink-0"><i class="fa-solid fa-gear"></i> <span>Yönetici Paneli</span></button>
+        <button id="footerAdminBtn" type="button" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition shrink-0">
+          <i class="fa-solid fa-gear"></i> <span>Yönetici Paneli</span>
+        </button>
       </div>
     </footer>
   </div>
 
+  <!-- Ürün Detay Modal -->
   <div id="productDetailModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-3 sm:p-4">
     <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
       <div class="relative bg-slate-100 aspect-[4/3] w-full shrink-0 overflow-hidden">
@@ -242,21 +253,30 @@
       </div>
       <div class="p-5 overflow-y-auto space-y-3">
         <div class="flex items-start justify-between gap-3">
-          <div><div id="detailBrandBadge" class="text-[11px] font-extrabold text-teal-700 uppercase tracking-wide"></div><h3 id="detailTitle" class="text-lg font-extrabold text-slate-900"></h3></div>
+          <div>
+            <div id="detailBrandBadge" class="text-[11px] font-extrabold text-teal-700 uppercase tracking-wide"></div>
+            <h3 id="detailTitle" class="text-lg font-extrabold text-slate-900"></h3>
+          </div>
           <div id="detailPrice" class="text-base font-extrabold text-sky-800 whitespace-nowrap text-right"></div>
         </div>
         <p id="detailDesc" class="text-sm text-slate-600 whitespace-pre-line leading-relaxed"></p>
         <div class="flex flex-wrap gap-2 pt-1">
-          <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-600 text-white text-sm font-bold py-2.5 rounded-xl transition"><i class="fa-brands fa-whatsapp"></i> WhatsApp Sipariş</a>
+          <a id="detailOrderBtn" href="#" target="_blank" rel="noopener" class="hidden flex-1 items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold py-2.5 rounded-xl transition">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp Sipariş
+          </a>
           <button id="closeDetailBtn2" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-semibold">Kapat</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Görsel Kırpma Modalı -->
   <div id="cropModal" class="fixed inset-0 bg-slate-950/80 z-[70] hidden items-center justify-center p-2 sm:p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[95vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between shrink-0"><h3 id="cropModalTitle" class="text-sm sm:text-base font-bold">Görseli Kırp & Düzenle</h3><button id="cropCloseBtn" type="button" class="text-slate-300"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <h3 id="cropModalTitle" class="text-sm sm:text-base font-bold">Görseli Kırp & Düzenle</h3>
+        <button id="cropCloseBtn" type="button" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
       <div class="p-4 overflow-y-auto space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5" id="cropRatioGroup">
@@ -272,13 +292,18 @@
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
-          <div class="md:col-span-2 bg-slate-950 rounded-xl p-2 flex items-center justify-center min-h-[240px] touch-none select-none"><canvas id="cropCanvas" class="max-w-full rounded-lg cursor-grab"></canvas></div>
-          <div class="bg-slate-50 border rounded-xl p-3 space-y-2"><div class="text-[11px] font-bold text-slate-600 uppercase">Önizleme</div><div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-white border"><img id="cropCardPreview" src="" alt="" decoding="async" class="w-full h-full object-cover" /></div></div>
+          <div class="md:col-span-2 bg-slate-950 rounded-xl p-2 flex items-center justify-center min-h-[240px] touch-none select-none">
+            <canvas id="cropCanvas" class="max-w-full rounded-lg cursor-grab active:cursor-grabbing"></canvas>
+          </div>
+          <div class="bg-slate-50 border rounded-xl p-3 space-y-2">
+            <div class="text-[11px] font-bold text-slate-600 uppercase">Önizleme</div>
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-white border"><img id="cropCardPreview" src="" alt="" decoding="async" class="w-full h-full object-cover" /></div>
+          </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border text-xs">
-          <div><div class="flex justify-between mb-1"><span>Yakınlaştır</span><span id="zoomVal">100%</span></div><input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1" class="w-full" /></div>
-          <div><div class="flex justify-between mb-1"><span>Parlaklık</span><span id="brightVal">100%</span></div><input id="cropBrightness" type="range" min="70" max="135" step="1" value="100" class="w-full" /></div>
-          <div><div class="flex justify-between mb-1"><span>Kontrast</span><span id="contrastVal">100%</span></div><input id="cropContrast" type="range" min="70" max="140" step="1" value="100" class="w-full" /></div>
+          <div><div class="flex justify-between mb-1"><span>Yakınlaştır</span><span id="zoomVal">100%</span></div><input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1" class="w-full accent-sky-700" /></div>
+          <div><div class="flex justify-between mb-1"><span>Parlaklık</span><span id="brightVal">100%</span></div><input id="cropBrightness" type="range" min="70" max="135" step="1" value="100" class="w-full accent-sky-700" /></div>
+          <div><div class="flex justify-between mb-1"><span>Kontrast</span><span id="contrastVal">100%</span></div><input id="cropContrast" type="range" min="70" max="140" step="1" value="100" class="w-full accent-sky-700" /></div>
         </div>
       </div>
       <div class="px-4 py-3 bg-slate-50 border-t flex items-center justify-end gap-2">
@@ -288,30 +313,39 @@
     </div>
   </div>
 
+  <!-- Yönetim Modal -->
   <div id="adminModal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-50 hidden items-center justify-center p-2 sm:p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="bg-slate-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between shrink-0">
         <h3 class="font-bold text-sm sm:text-base flex items-center gap-2"><i class="fa-solid fa-shield-halved text-teal-400"></i><span>Yönetim Paneli</span></h3>
-        <div class="flex items-center gap-3"><button id="adminLogoutBtn" type="button" class="hidden text-xs text-slate-300">Çıkış</button><button id="adminCloseBtn" type="button" class="text-slate-300"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+        <div class="flex items-center gap-3">
+          <button id="adminLogoutBtn" type="button" class="hidden text-xs text-slate-300 hover:text-white">Çıkış</button>
+          <button id="adminCloseBtn" type="button" class="text-slate-300 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
       </div>
       <div id="adminLoginView" class="p-6 sm:p-10 text-center max-w-sm mx-auto w-full">
         <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-700 border border-sky-200 flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fa-solid fa-lock"></i></div>
         <h4 class="font-bold text-lg text-slate-900 mb-1">Yönetici Girişi</h4>
-        <input id="adminPassInput" type="password" placeholder="Şifre" class="w-full px-4 py-2.5 bg-slate-50 text-slate-900 border border-slate-300 rounded-xl text-center text-sm mb-3 outline-none" />
+        <input id="adminPassInput" type="password" placeholder="Şifre" class="w-full px-4 py-2.5 bg-slate-50 text-slate-900 border border-slate-300 rounded-xl text-center text-sm mb-3 outline-none focus:border-sky-600" />
         <p id="adminPassError" class="text-xs text-rose-600 font-semibold mb-2 hidden">Hatalı şifre!</p>
-        <button id="adminLoginBtn" type="button" class="w-full bg-slate-900 text-white font-bold py-2.5 rounded-xl text-sm transition">Giriş Yap</button>
+        <button id="adminLoginBtn" type="button" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm transition">Giriş Yap</button>
       </div>
+
       <div id="adminPanelView" class="hidden flex-1 overflow-y-auto">
         <div class="flex border-b border-slate-200 bg-slate-50 px-3 gap-1 overflow-x-auto no-scrollbar">
           <button id="tabBtnProducts" type="button" data-tab="products" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-bold border-b-2 border-sky-700 text-sky-800 whitespace-nowrap">Ürünler</button>
-          <button id="tabBtnCategories" type="button" data-tab="categories" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-500 whitespace-nowrap">Kategoriler</button>
-          <button id="tabBtnBrand" type="button" data-tab="brand" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-500 whitespace-nowrap">Logo & Banner</button>
-          <button id="tabBtnCompany" type="button" data-tab="company" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-500 whitespace-nowrap">Firma</button>
-          <button id="tabBtnThemes" type="button" data-tab="themes" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold text-slate-500 whitespace-nowrap">Tema & Yerleşim</button>
+          <button id="tabBtnCategories" type="button" data-tab="categories" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Kategoriler</button>
+          <button id="tabBtnBrand" type="button" data-tab="brand" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Logo & Banner</button>
+          <button id="tabBtnCompany" type="button" data-tab="company" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Firma</button>
+          <button id="tabBtnThemes" type="button" data-tab="themes" class="admin-tab px-3.5 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Tema & Yerleşim</button>
         </div>
+
         <div id="adminTabProducts" class="p-4 sm:p-5 space-y-5">
           <form id="productForm" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between"><h4 id="productFormTitle" class="text-sm font-bold text-slate-900">Yeni Ürün Ekle</h4><button id="cancelEditBtn" type="button" class="hidden text-xs text-rose-600 font-semibold">İptal</button></div>
+            <div class="flex items-center justify-between">
+              <h4 id="productFormTitle" class="text-sm font-bold text-slate-900">Yeni Ürün Ekle</h4>
+              <button id="cancelEditBtn" type="button" class="hidden text-xs text-rose-600 font-semibold">İptal</button>
+            </div>
             <input type="hidden" id="editProductId" />
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               <select id="prodCategory" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg"></select>
@@ -320,46 +354,86 @@
               <datalist id="brandSuggestions"></datalist>
               <input id="prodName" type="text" required placeholder="Ürün Adı" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
               <input id="prodPrice" type="text" required placeholder="Fiyat (Örn: 450)" class="px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
-              <div class="flex gap-2"><input id="prodImgUrl" type="text" placeholder="Fotoğraf URL" class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" /><label class="cursor-pointer bg-slate-200 text-slate-800 text-xs font-semibold px-3 py-2 rounded-lg flex items-center shrink-0"><i class="fa-solid fa-crop-simple"></i><input id="prodImgFile" type="file" accept="image/*" class="hidden" /></label></div>
+              <div class="flex gap-2">
+                <input id="prodImgUrl" type="text" placeholder="Fotoğraf URL" class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg" />
+                <label class="cursor-pointer bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold px-3 py-2 rounded-lg flex items-center shrink-0"><i class="fa-solid fa-crop-simple"></i><input id="prodImgFile" type="file" accept="image/*" class="hidden" /></label>
+              </div>
             </div>
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none"><input id="prodVatEnabled" type="checkbox" class="w-4 h-4 rounded" /><span class="text-xs sm:text-sm font-bold text-slate-800">artı KDV</span></label>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none"><input id="prodVatEnabled" type="checkbox" class="w-4 h-4 accent-sky-700 rounded" /><span class="text-xs sm:text-sm font-bold text-slate-800">artı KDV</span></label>
             <textarea id="prodDesc" rows="2" placeholder="Açıklama..." class="w-full px-3 py-2 text-sm bg-white text-slate-900 border border-slate-300 rounded-lg"></textarea>
-            <div class="flex justify-end"><button type="submit" class="bg-sky-700 text-white text-sm font-bold px-4 py-2 rounded-lg">Kaydet</button></div>
+            <div class="flex justify-end"><button type="submit" class="bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold px-4 py-2 rounded-lg">Kaydet</button></div>
           </form>
+
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5">
-            <div class="flex flex-wrap items-center gap-2"><h4 class="text-sm font-bold text-slate-900">Ürünler (<span id="adminProdCount">0</span>)</h4><button id="toggleAllPricesBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border transition"></button></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h4 class="text-sm font-bold text-slate-900">Ürünler (<span id="adminProdCount">0</span>)</h4>
+              <button id="toggleAllPricesBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold border transition"></button>
+            </div>
             <select id="adminFilterCat" class="text-xs px-2.5 py-1.5 border border-slate-300 rounded-lg bg-white text-slate-800"></select>
           </div>
           <div id="adminProductList" class="space-y-2"></div>
         </div>
+
         <div id="adminTabCategories" class="hidden p-4 sm:p-5 space-y-5">
-          <form id="newCatForm" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3"><h4 class="text-sm font-bold text-slate-900">Ana Kategori Ekle</h4><div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"><input id="newCatName" type="text" required placeholder="Kategori Adı" class="px-3 py-2 text-sm bg-white border rounded-lg" /><input id="newCatDesc" type="text" placeholder="Açıklama" class="px-3 py-2 text-sm bg-white border rounded-lg" /><button type="submit" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Ekle</button></div></form>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3"><h4 class="text-sm font-bold text-slate-900">Seçili Ana Kategoriye Alt Kategori Aç</h4><div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"><select id="subCatParentSelect" class="px-3 py-2 text-sm bg-white border rounded-lg"></select><input id="newSubCatName" type="text" placeholder="Alt Kategori Adı" class="px-3 py-2 text-sm bg-white border rounded-lg" /><button id="addSubCatBtn" type="button" class="bg-teal-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Alt Kategori Ekle</button></div></div>
-          <div id="adminCategoryTree" class="space-y-3"></div>
-        </div>
-        <div id="adminTabBrand" class="hidden p-4 sm:p-5 space-y-5">
+          <form id="newCatForm" class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <h4 class="text-sm font-bold text-slate-900">Ana Kategori Ekle</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="newCatName" type="text" required placeholder="Kategori Adı" class="px-3 py-2 text-sm bg-white border rounded-lg" />
+              <input id="newCatDesc" type="text" placeholder="Açıklama" class="px-3 py-2 text-sm bg-white border rounded-lg" />
+              <button type="submit" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Ekle</button>
+            </div>
+          </form>
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2"><h4 class="text-sm font-bold text-slate-900">Ana Menü Logosu</h4><div class="flex items-center gap-3 text-xs font-bold"><label class="inline-flex items-center gap-1.5"><input id="setNavLogoCenter" type="checkbox" />Ortala</label><label class="inline-flex items-center gap-1.5"><input id="setNavLogoVisible" type="checkbox" />Göster</label><label class="inline-flex items-center gap-1.5"><input id="setNavTextVisible" type="checkbox" />Yazı</label></div></div>
-            <div class="flex flex-wrap items-center gap-3"><div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-white border flex items-center justify-center overflow-hidden"></div><label class="cursor-pointer bg-white border border-slate-300 text-xs font-semibold px-3.5 py-2 rounded-lg">Kırp & Yükle<input id="logoFileInput" type="file" accept="image/*" class="hidden" /></label><button id="clearLogoBtn" type="button" class="text-xs text-rose-600 font-semibold">Kaldır</button></div>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div><div class="flex justify-between font-bold mb-1"><span>En</span><span id="navLogoWVal">64px</span></div><input id="setNavLogoW" type="range" min="32" max="180" step="2" value="64" class="w-full" /></div>
-              <div><div class="flex justify-between font-bold mb-1"><span>Boy</span><span id="navLogoHVal">52px</span></div><input id="setNavLogoH" type="range" min="32" max="130" step="2" value="52" class="w-full" /></div>
-              <div><div class="flex justify-between font-bold mb-1"><span>Banner'a Uzatma</span><span id="headerHeightVal">68px</span></div><input id="setHeaderHeight" type="range" min="60" max="156" step="4" value="68" class="w-full" /></div>
-              <div><div class="flex justify-between font-bold mb-1"><span>Köşe</span><span id="navLogoRadiusVal">14px</span></div><input id="setNavLogoRadius" type="range" min="0" max="60" step="2" value="14" class="w-full" /></div>
+            <h4 class="text-sm font-bold text-slate-900">Seçili Ana Kategoriye Alt Kategori Aç</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <select id="subCatParentSelect" class="px-3 py-2 text-sm bg-white border rounded-lg"></select>
+              <input id="newSubCatName" type="text" placeholder="Alt Kategori Adı" class="px-3 py-2 text-sm bg-white border rounded-lg" />
+              <button id="addSubCatBtn" type="button" class="bg-teal-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Alt Kategori Ekle</button>
             </div>
           </div>
+          <div id="adminCategoryTree" class="space-y-3"></div>
+        </div>
+
+        <div id="adminTabBrand" class="hidden p-4 sm:p-5 space-y-5">
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
-            <div class="flex items-center justify-between"><h4 class="text-sm font-bold text-slate-900">Üst Banner</h4><label class="inline-flex items-center gap-1.5 text-xs font-bold"><input id="setBannerVisible" type="checkbox" />Göster</label></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-bold text-slate-900">Ana Menü Logosu</h4>
+              <div class="flex items-center gap-3 text-xs font-bold">
+                <label class="inline-flex items-center gap-1.5"><input id="setNavLogoCenter" type="checkbox" class="accent-sky-700" />Ortala</label>
+                <label class="inline-flex items-center gap-1.5"><input id="setNavLogoVisible" type="checkbox" class="accent-sky-700" />Göster</label>
+                <label class="inline-flex items-center gap-1.5"><input id="setNavTextVisible" type="checkbox" class="accent-sky-700" />Yazı</label>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div id="previewLogoWrap" class="w-16 h-16 rounded-2xl bg-white border flex items-center justify-center overflow-hidden"></div>
+              <label class="cursor-pointer bg-white border border-slate-300 text-xs font-semibold px-3.5 py-2 rounded-lg">Kırp & Yükle<input id="logoFileInput" type="file" accept="image/*" class="hidden" /></label>
+              <button id="clearLogoBtn" type="button" class="text-xs text-rose-600 font-semibold">Kaldır</button>
+            </div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div><div class="flex justify-between font-bold mb-1"><span>Yükseklik</span><span id="bannerHeightVal">96px</span></div><input id="setBannerHeight" type="range" min="52" max="240" step="4" value="96" class="w-full" /></div>
-              <div><div class="flex justify-between font-bold mb-1"><span>Logo Büyüt</span><span id="bannerScaleVal">100%</span></div><input id="setBannerScale" type="range" min="50" max="220" step="5" value="100" class="w-full" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>En</span><span id="navLogoWVal">64px</span></div><input id="setNavLogoW" type="range" min="32" max="180" step="2" value="64" class="w-full accent-sky-700" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Boy</span><span id="navLogoHVal">52px</span></div><input id="setNavLogoH" type="range" min="32" max="130" step="2" value="52" class="w-full accent-sky-700" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Banner'a Uzatma</span><span id="headerHeightVal">68px</span></div><input id="setHeaderHeight" type="range" min="60" max="156" step="4" value="68" class="w-full accent-sky-700" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Köşe</span><span id="navLogoRadiusVal">14px</span></div><input id="setNavLogoRadius" type="range" min="0" max="60" step="2" value="14" class="w-full accent-sky-700" /></div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-900">Üst Banner</h4>
+              <label class="inline-flex items-center gap-1.5 text-xs font-bold"><input id="setBannerVisible" type="checkbox" class="accent-sky-700" />Göster</label>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div><div class="flex justify-between font-bold mb-1"><span>Yükseklik</span><span id="bannerHeightVal">96px</span></div><input id="setBannerHeight" type="range" min="52" max="240" step="4" value="96" class="w-full accent-sky-700" /></div>
+              <div><div class="flex justify-between font-bold mb-1"><span>Logo Büyüt</span><span id="bannerScaleVal">100%</span></div><input id="setBannerScale" type="range" min="50" max="220" step="5" value="100" class="w-full accent-sky-700" /></div>
               <div><label class="block font-bold mb-1">Hizalama</label><select id="setBannerAlign" class="w-full px-2.5 py-2 bg-white border rounded-lg"><option value="left">Sol</option><option value="center">Orta</option><option value="right">Sağ</option></select></div>
               <div><label class="block font-bold mb-1">Sığdırma</label><select id="setBannerFit" class="w-full px-2.5 py-2 bg-white border rounded-lg"><option value="contain">Contain</option><option value="cover">Cover</option></select></div>
             </div>
           </div>
+
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3"><h4 class="text-sm font-bold text-slate-900">Kategori Görselleri</h4><div id="categoryImagesEditor" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div></div>
           <div class="flex justify-end"><button id="saveBrandBtn" type="button" class="bg-sky-700 text-white text-sm font-bold px-5 py-2.5 rounded-lg">Kaydet</button></div>
         </div>
+
         <div id="adminTabCompany" class="hidden p-4 sm:p-5 space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div><label class="block text-xs font-semibold text-slate-700 mb-1">Firma Adı</label><input id="setCompanyName" type="text" class="w-full px-3 py-2 text-sm bg-slate-50 border rounded-lg" /></div>
@@ -373,19 +447,32 @@
           </div>
           <div class="flex justify-end"><button id="saveCompanyBtn" type="button" class="bg-sky-700 text-white text-sm font-bold px-5 py-2.5 rounded-lg">Firma Bilgilerini Kaydet</button></div>
         </div>
+
         <div id="adminTabThemes" class="hidden p-4 sm:p-5 space-y-6">
-          <div class="space-y-2.5"><h4 class="text-sm font-bold text-slate-900">10 Renk Teması</h4><div id="colorPickerGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div></div>
-          <div class="space-y-2.5"><h4 class="text-sm font-bold text-slate-900">10 Görsel Yerleşim Teması</h4><div id="layoutPickerGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div></div>
+          <div class="space-y-2.5">
+            <h4 class="text-sm font-bold text-slate-900">10 Renk Teması (Sadece Renk, Zemin ve Kart Tonu)</h4>
+            <div id="colorPickerGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+          </div>
+          <div class="space-y-2.5">
+            <h4 class="text-sm font-bold text-slate-900">10 Görsel Yerleşim Teması (Sütunlar, Hero, Banner Sırası)</h4>
+            <div id="layoutPickerGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+          </div>
           <div class="bg-slate-50 border rounded-xl p-4 space-y-3">
             <div class="flex items-center justify-between"><h4 class="text-sm font-bold text-slate-900">Arka Plan & Perde</h4><button id="clearBgImageBtn" type="button" class="text-xs text-rose-600 font-semibold">Kaldır</button></div>
-            <div class="flex gap-2"><input id="setBgImageUrl" type="text" placeholder="Arka plan URL..." class="flex-1 px-3 py-2 text-xs sm:text-sm bg-white border rounded-lg" /><label class="cursor-pointer bg-slate-200 text-xs font-bold px-3.5 py-2 rounded-lg shrink-0">Kırp<input id="bgImageFileInput" type="file" accept="image/*" class="hidden" /></label></div>
-            <div class="flex items-center gap-3 text-xs"><span class="font-bold">Perde</span><input id="setBgOpacity" type="range" min="0" max="95" step="5" value="45" class="flex-1" /><span id="bgOpacityVal" class="font-extrabold">45%</span></div>
+            <div class="flex gap-2">
+              <input id="setBgImageUrl" type="text" placeholder="Arka plan URL..." class="flex-1 px-3 py-2 text-xs sm:text-sm bg-white border rounded-lg" />
+              <label class="cursor-pointer bg-slate-200 text-xs font-bold px-3.5 py-2 rounded-lg shrink-0">Kırp<input id="bgImageFileInput" type="file" accept="image/*" class="hidden" /></label>
+            </div>
+            <div class="flex items-center gap-3 text-xs"><span class="font-bold">Perde</span><input id="setBgOpacity" type="range" min="0" max="95" step="5" value="45" class="flex-1 accent-sky-700" /><span id="bgOpacityVal" class="font-extrabold">45%</span></div>
             <div class="flex justify-end"><button id="saveThemeBtn" type="button" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Arka Planı Kaydet</button></div>
           </div>
           <div class="bg-slate-50 border rounded-xl p-4 space-y-3">
             <div class="flex flex-col sm:flex-row gap-2"><input id="qrUrlInput" type="text" class="flex-1 px-3 py-2 text-sm bg-white border rounded-lg" /><button id="qrGenBtn" type="button" class="bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-lg">QR</button></div>
             <div id="qrResult" class="hidden flex justify-center p-3 bg-white border rounded-xl"><img id="qrImg" src="" alt="QR" loading="lazy" decoding="async" class="w-44 h-44" /></div>
-            <div class="flex flex-wrap gap-2 justify-end"><button id="exportJsonBtn" type="button" class="bg-white border text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek İndir</button><label class="cursor-pointer bg-white border text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek Yükle<input id="importJsonFile" type="file" accept=".json" class="hidden" /></label></div>
+            <div class="flex flex-wrap gap-2 justify-end">
+              <button id="exportJsonBtn" type="button" class="bg-white border text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek İndir</button>
+              <label class="cursor-pointer bg-white border text-xs font-semibold px-3.5 py-2 rounded-lg">Yedek Yükle<input id="importJsonFile" type="file" accept=".json" class="hidden" /></label>
+            </div>
           </div>
         </div>
       </div>
@@ -398,7 +485,7 @@
     document.addEventListener('DOMContentLoaded', function () {
       var DB_URL = 'https://diyartemizlik-db078-default-rtdb.europe-west1.firebasedatabase.app/diyar_temizlik_katalog_v1.json';
       var CACHE_KEY = 'diyar_temizlik_cache_v1';
-      var FALLBACK_IMG = 'https://placehold.co/640x480/e2e8f0/0f172a?text=Diyar+Temizlik';
+      var FALLBACK_IMG = 'https://placehold.co/900x675/e2e8f0/0f172a?text=Diyar+Temizlik';
       var DEFAULT_CATEGORIES = [
         { id: 'pecete', name: 'Peçete', icon: 'fa-toilet-paper', desc: 'Havlu, Z katlı, dispanser ve rulo kağıt grupları', accent: 'bg-sky-700 text-white' },
         { id: 'deterjan', name: 'Deterjan', icon: 'fa-pump-soap', desc: 'Yüzey, yağ çözücü, hijyen ve endüstriyel kimyasallar', accent: 'bg-teal-700 text-white' },
@@ -406,47 +493,86 @@
         { id: 'arac-gerec', name: 'Araç Gereç', icon: 'fa-broom', desc: 'Mop, paspas, çekpas, kova ve temizlik ekipmanları', accent: 'bg-amber-600 text-white' }
       ];
       var COLOR_THEMES = [
-        { id: 'kurumsal-buz', name: 'Kurumsal Buz', swatch: 'linear-gradient(135deg,#0c4a6e,#0284c7,#e0f2fe)' },
-        { id: 'hijyen-mint', name: 'Hijyen Mint', swatch: 'linear-gradient(135deg,#064e3b,#059669,#dcfce7)' },
-        { id: 'celik-mavi', name: 'Çelik Mavi', swatch: 'linear-gradient(135deg,#0b192c,#0284c7,#38bdf8)' },
-        { id: 'kum-bej', name: 'Kum Bej', swatch: 'linear-gradient(135deg,#292524,#92400e,#f6f3ee)' },
-        { id: 'derin-okyanus', name: 'Derin Okyanus', swatch: 'linear-gradient(135deg,#042f2e,#0d9488,#061b29)' },
-        { id: 'saf-beyaz', name: 'Saf Beyaz', swatch: 'linear-gradient(135deg,#0f172a,#64748b,#ffffff)' },
-        { id: 'endustriyel-grafit', name: 'Grafit Amber', swatch: 'linear-gradient(135deg,#18181b,#d97706,#3f3f46)' },
-        { id: 'turkuaz-lab', name: 'Turkuaz Lab', swatch: 'linear-gradient(135deg,#164e63,#06b6d4,#ecfeff)' },
-        { id: 'zumrut-klinik', name: 'Zümrüt Klinik', swatch: 'linear-gradient(135deg,#14532d,#16a34a,#f0fdf4)' },
-        { id: 'gece-lacivert', name: 'Gece İndigo', swatch: 'linear-gradient(135deg,#090d16,#4f46e5,#1e1b4b)' }
+        { id: 'kurumsal-buz', name: 'Kurumsal Buz', swatch: 'linear-gradient(135deg,#0c4a6e,#0284c7,#e0f2fe)', veilRgb: '243, 247, 250' },
+        { id: 'hijyen-mint', name: 'Hijyen Mint', swatch: 'linear-gradient(135deg,#064e3b,#059669,#dcfce7)', veilRgb: '238, 250, 246' },
+        { id: 'celik-mavi', name: 'Çelik Mavi', swatch: 'linear-gradient(135deg,#0b192c,#0284c7,#38bdf8)', veilRgb: '11, 25, 44' },
+        { id: 'kum-bej', name: 'Kum Bej', swatch: 'linear-gradient(135deg,#292524,#92400e,#f6f3ee)', veilRgb: '246, 243, 238' },
+        { id: 'derin-okyanus', name: 'Derin Okyanus', swatch: 'linear-gradient(135deg,#042f2e,#0d9488,#061b29)', veilRgb: '6, 27, 41' },
+        { id: 'saf-beyaz', name: 'Saf Beyaz', swatch: 'linear-gradient(135deg,#0f172a,#64748b,#ffffff)', veilRgb: '255, 255, 255' },
+        { id: 'endustriyel-grafit', name: 'Grafit Amber', swatch: 'linear-gradient(135deg,#18181b,#d97706,#3f3f46)', veilRgb: '24, 24, 27' },
+        { id: 'turkuaz-lab', name: 'Turkuaz Lab', swatch: 'linear-gradient(135deg,#164e63,#06b6d4,#ecfeff)', veilRgb: '236, 254, 255' },
+        { id: 'zumrut-klinik', name: 'Zümrüt Klinik', swatch: 'linear-gradient(135deg,#14532d,#16a34a,#f0fdf4)', veilRgb: '240, 253, 244' },
+        { id: 'gece-lacivert', name: 'Gece İndigo', swatch: 'linear-gradient(135deg,#090d16,#4f46e5,#1e1b4b)', veilRgb: '9, 13, 22' }
       ];
       var LAYOUT_THEMES = [
-        { id: 'classic', name: 'Klasik Vitrin' }, { id: 'cats-first', name: 'Kategori Önce' },
-        { id: 'banner-bottom', name: 'Banner Altta' }, { id: 'compact-2col', name: 'Sıkı 2 Sütun' },
-        { id: 'single-row', name: 'Tek Sütun' }, { id: 'three-col', name: '3 Sütun' },
-        { id: 'hero-split', name: 'Geniş Hero' }, { id: 'banner-focus', name: 'Banner Odak' },
-        { id: 'reverse-stack', name: 'Ters Akış' }, { id: 'minimal-flow', name: 'Minimal Akış' }
+        { id: 'classic', name: 'Klasik Vitrin', blocks: ['h', 'b', '2x2'] },
+        { id: 'cats-first', name: 'Kategori Önce', blocks: ['b', '2x2', 'h'] },
+        { id: 'banner-bottom', name: 'Banner Altta', blocks: ['h', '2x2', 'b'] },
+        { id: 'compact-2col', name: 'Sıkı 2 Sütun', blocks: ['h', '2x2-sm'] },
+        { id: 'single-row', name: 'Tek Sütun', blocks: ['h', '1x4'] },
+        { id: 'three-col', name: '3 Sütun', blocks: ['h', '3x2'] },
+        { id: 'hero-split', name: 'Geniş Hero', blocks: ['h-lg', '2x2'] },
+        { id: 'banner-focus', name: 'Banner Odak', blocks: ['b-lg', '2x2'] },
+        { id: 'reverse-stack', name: 'Ters Akış', blocks: ['2x2', 'h', 'b'] },
+        { id: 'minimal-flow', name: 'Minimal Akış', blocks: ['h-flat', '2x2'] }
       ];
       var DEFAULT_DATA = {
         settings: {
-          companyName: 'Diyar Temizlik', companySub: 'Güvenilir Çözüm Ortağınız', heroDesc: 'Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.',
+          companyName: 'Diyar Temizlik', companySub: 'Güvenilir Çözüm Ortağınız',
+          heroDesc: 'Kurumlar, fabrikalar, siteler ve iş yerleri için endüstriyel hijyen çözümleri.',
           phone: '', instagram: '', address: '', locationUrl: '', logo: '', adminPass: '1234',
-          colorTheme: 'kurumsal-buz', layoutTheme: 'classic', backgroundImage: '', bgOverlayOpacity: 45, showPrices: true,
+          colorTheme: 'kurumsal-buz', layoutTheme: 'classic', backgroundImage: '', bgOverlayOpacity: 45,
+          showPrices: true,
           headerHeight: 68, navLogoCenter: false, navLogoVisible: true, navTextVisible: true, navLogoW: 64, navLogoH: 52, navLogoRadius: 14,
-          bannerVisible: true, bannerHeight: 96, bannerScale: 100, bannerAlign: 'center', bannerFit: 'contain', categoryImages: {}, subcategories: {}
+          bannerVisible: true, bannerHeight: 96, bannerScale: 100, bannerAlign: 'center', bannerFit: 'contain',
+          categoryImages: {}, subcategories: {}
         },
-        categories: DEFAULT_CATEGORIES.slice(), products: []
+        categories: DEFAULT_CATEGORIES.slice(),
+        products: []
       };
 
       var state = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      var activeCategory = null, activeSubcategory = 'all', activeBrand = 'all', lastRenderKey = '';
+      var activeCategory = null, activeSubcategory = 'all', activeBrand = 'all';
       var isAdminAuth = false, lastJson = '', toastTimer = null, pullPromise = null, lastPullAt = 0, persistQueue = Promise.resolve();
       var cropState = { mode: 'product', targetCat: '', img: null, ratio: 1.333, zoom: 1, panX: 0, panY: 0, rotation: 0, flipX: 1, brightness: 100, contrast: 100, dragging: false, lastX: 0, lastY: 0 };
 
       function $(id) { return document.getElementById(id); }
-      function toast(msg) { var el = $('toast'); if (!el) return; el.textContent = msg; el.classList.remove('opacity-0'); el.classList.add('opacity-100'); clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200); }
-      function formatPriceText(raw) { var val = String(raw || '').trim(); if (!val) return ''; if (/₺|tl\b/i.test(val)) return val; if (/^\d+([.,]\d+)?$/.test(val)) return val + ' ₺'; return val.replace(/^(\d+([.,]\d+)?)/, '$1 ₺'); }
+      function escAttr(v) { return String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+      function toast(msg) {
+        var el = $('toast'); if (!el) return;
+        el.textContent = msg; el.classList.remove('opacity-0'); el.classList.add('opacity-100');
+        clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
+      }
+      function formatPriceText(raw) {
+        var val = String(raw || '').trim();
+        if (!val) return '';
+        if (/₺|tl\b/i.test(val)) return val;
+        if (/^\d+([.,]\d+)?$/.test(val)) return val + ' ₺';
+        return val.replace(/^(\d+([.,]\d+)?)/, '$1 ₺');
+      }
       function sortAZ(list) { return list.slice().sort(function (a, b) { return String(a.name || '').localeCompare(String(b.name || ''), 'tr', { sensitivity: 'base' }); }); }
-      function renderPriceHtml(p, compact) { if (state.settings.showPrices === false) return '<span class="text-xs font-bold theme-muted">İletişime geçiniz</span>'; var txt = formatPriceText(p.price); var vatBadge = p.vatEnabled ? ' <span class="' + (compact ? 'text-[10px]' : 'text-xs') + ' font-bold text-teal-800 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded align-middle">artı KDV</span>' : ''; return '<span>' + txt + '</span>' + vatBadge; }
-      function normalizeInstagramUrl(val) { var raw = (val || '').trim(); if (!raw) return ''; if (/^https?:\/\//i.test(raw)) return raw; if (/^(www\.)?instagram\.com\//i.test(raw)) return 'https://' + raw; var clean = raw.replace(/^@+/, '').split(/[/?#]/)[0].trim(); return clean ? 'https://www.instagram.com/' + clean + '/' : ''; }
-      function buildDirectionsUrl(locationInput, addressText) { var rawLoc = (locationInput || '').trim(), addr = (addressText || '').trim(); if (rawLoc) { var m = rawLoc.match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/); if (m) return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(m[1] + ',' + m[2]); return /^https?:\/\//i.test(rawLoc) ? rawLoc : 'https://' + rawLoc; } return addr ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) : ''; }
+      function renderPriceHtml(p, compact) {
+        if (state.settings.showPrices === false) return '<span class="text-xs font-bold theme-muted">İletişime geçiniz</span>';
+        var txt = formatPriceText(p.price);
+        var vatBadge = p.vatEnabled ? ' <span class="' + (compact ? 'text-[10px]' : 'text-xs') + ' font-bold text-teal-800 bg-teal-50 border border-teal-200 px-1.5 py-0.5 rounded align-middle">artı KDV</span>' : '';
+        return '<span>' + txt + '</span>' + vatBadge;
+      }
+      function normalizeInstagramUrl(val) {
+        var raw = (val || '').trim(); if (!raw) return '';
+        if (/^https?:\/\//i.test(raw)) return raw;
+        if (/^(www\.)?instagram\.com\//i.test(raw)) return 'https://' + raw;
+        var clean = raw.replace(/^@+/, '').split(/[/?#]/)[0].trim();
+        return clean ? 'https://www.instagram.com/' + clean + '/' : '';
+      }
+      function buildDirectionsUrl(locationInput, addressText) {
+        var rawLoc = (locationInput || '').trim(), addr = (addressText || '').trim();
+        if (rawLoc) {
+          var m = rawLoc.match(/(-?\d{1,2}\.\d+)\s*[, ]\s*(-?\d{1,3}\.\d+)/);
+          if (m) return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(m[1] + ',' + m[2]);
+          return /^https?:\/\//i.test(rawLoc) ? rawLoc : 'https://' + rawLoc;
+        }
+        return addr ? 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(addr) : '';
+      }
       function readLocalCache() { try { var r = localStorage.getItem(CACHE_KEY); return r ? normalize(JSON.parse(r)) : null; } catch (_) { return null; } }
       function writeLocalCache(j) { try { localStorage.setItem(CACHE_KEY, j); } catch (_) {} }
       function normalize(raw) {
@@ -479,31 +605,22 @@
         pullPromise = fetch(DB_URL, { cache: force ? 'no-store' : 'default', signal: ctrl ? ctrl.signal : undefined })
           .then(function (r) { return r.ok ? r.text() : null; })
           .then(function (txt) {
-            if (!txt) { if (initIfEmpty) persist('İlk katalog oluşturuldu'); return null; }
+            if (!txt || txt === 'null') { if (initIfEmpty && !state.products.length) persist('İlk katalog oluşturuldu'); return null; }
             if (txt === lastJson && !force) return null;
             var d = JSON.parse(txt);
             if (d && typeof d === 'object') {
-              var next = normalize(d);
-              var j = JSON.stringify(next);
-              lastJson = txt;
-              lastPullAt = Date.now();
-              writeLocalCache(j);
-              state = next;
-              renderAll();
+              var next = normalize(d); var j = JSON.stringify(next);
+              lastJson = txt; lastPullAt = Date.now(); writeLocalCache(j);
+              state = next; renderAll();
               if (isAdminAuth && !$('adminPanelView').classList.contains('hidden')) renderAdminAll();
-            } else if (initIfEmpty) {
-              persist('İlk katalog oluşturuldu');
             }
             return d;
           })
           .catch(function () { return null; })
-          .finally(function () {
-            if (timer) clearTimeout(timer);
-            pullPromise = null;
-            if (icon) icon.classList.remove('fa-spin');
-          });
+          .finally(function () { if (timer) clearTimeout(timer); pullPromise = null; if (icon) icon.classList.remove('fa-spin'); });
         return pullPromise;
       }
+
       function findCategoryImage(catImgs, cat) {
         if (!catImgs || !cat) return '';
         if (catImgs[cat.id]) return String(catImgs[cat.id]).trim();
@@ -518,24 +635,13 @@
         }
         return '';
       }
-      function categoryFallbackSvg(cat) {
-        var cls = cat.accent || 'bg-sky-700 text-white';
-        var paths = {
-          'cop-poseti': '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6"/><path d="M14 11v6"/>',
-          'arac-gerec': '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
-          'pecete': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8"/><path d="M8 13h6"/>',
-          'deterjan': '<path d="M9 3h6"/><path d="M10 3v3l-3 3v11a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9l-3-3V3"/><path d="M7 13h10"/>'
-        };
-        var p = paths[cat.id] || '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>';
-        return '<div class="w-11 h-11 rounded-xl ' + cls + ' flex items-center justify-center shrink-0"><svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg></div>';
-      }
 
       function renderThemeAndBg() {
         var s = state.settings;
-        document.body.setAttribute('data-color', s.colorTheme || 'kurumsal-buz');
-        document.body.setAttribute('data-layout', s.layoutTheme || 'classic');
-        var root = document.documentElement;
-        root.removeAttribute('data-pre-color'); root.removeAttribute('data-pre-layout'); root.style.removeProperty('--pre-veil-alpha');
+        var cObj = COLOR_THEMES.find(function (t) { return t.id === s.colorTheme; }) || COLOR_THEMES[0];
+        var lObj = LAYOUT_THEMES.find(function (l) { return l.id === s.layoutTheme; }) || LAYOUT_THEMES[0];
+        document.body.setAttribute('data-color', cObj.id);
+        document.body.setAttribute('data-layout', lObj.id);
         var op = Math.max(0, Math.min(95, parseInt(s.bgOverlayOpacity, 10) || 0));
         document.body.style.setProperty('--bg-veil-alpha', (op / 100).toFixed(2));
         var bgUrl = (s.backgroundImage || '').trim();
@@ -544,36 +650,60 @@
         if ($('setBgOpacity') && document.activeElement !== $('setBgOpacity')) $('setBgOpacity').value = op;
         if ($('bgOpacityVal')) $('bgOpacityVal').textContent = op + '%';
       }
+
       function renderBrand() {
         var s = state.settings;
         document.title = s.companyName + ' | Dijital Katalog';
         $('topBrandName').textContent = s.companyName; $('topBrandSub').textContent = s.companySub || 'Güvenilir Çözüm Ortağınız';
-        $('heroTitle').textContent = s.companyName + ' Ürün Kataloğu'; $('heroDesc').textContent = s.heroDesc; $('footerCompanyName').textContent = s.companyName;
+        $('heroTitle').textContent = s.companyName + ' Ürün Kataloğu'; $('heroDesc').textContent = s.heroDesc;
+        $('footerCompanyName').textContent = s.companyName;
+
         document.body.style.setProperty('--header-min-h', Math.max(60, Math.min(156, parseInt(s.headerHeight, 10) || 68)) + 'px');
         document.body.style.setProperty('--nav-logo-w', Math.max(32, Math.min(180, parseInt(s.navLogoW, 10) || 64)) + 'px');
         document.body.style.setProperty('--nav-logo-h', Math.max(32, Math.min(130, parseInt(s.navLogoH, 10) || 52)) + 'px');
         document.body.style.setProperty('--nav-logo-radius', Math.max(0, Math.min(60, parseInt(s.navLogoRadius, 10) || 14)) + 'px');
+
         $('topBrandBtn').classList.toggle('justify-center', !!s.navLogoCenter);
         $('topLogoBox').classList.toggle('hidden', s.navLogoVisible === false);
         $('topBrandTextWrap').classList.toggle('hidden', s.navTextVisible === false || !!s.navLogoCenter);
+
         var logoSrc = (s.logo || '').trim();
-        var logoHtml = logoSrc ? '<img src="' + logoSrc.replace(/"/g, '&quot;') + '" decoding="async" onerror="this.onerror=null;this.parentElement.innerHTML=\'<i class=\\\'fa-solid fa-droplet text-xl\\\'></i>\'" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
+        var logoHtml = logoSrc ? '<img src="' + escAttr(logoSrc) + '" decoding="async" onerror="this.onerror=null;this.parentElement.innerHTML=\'<i class=\\\'fa-solid fa-droplet text-xl\\\'></i>\'" class="w-full h-full object-cover bg-white" />' : '<i class="fa-solid fa-droplet text-xl"></i>';
         $('topLogoBox').innerHTML = logoHtml; $('previewLogoWrap').innerHTML = logoHtml;
+
         document.body.style.setProperty('--banner-height', Math.max(52, Math.min(240, parseInt(s.bannerHeight, 10) || 96)) + 'px');
-        document.body.style.setProperty('--banner-logo-scale', ((Math.max(50, Math.min(220, parseInt(s.bannerScale, 10) || 100))) / 100).toFixed(2));
-        var bBtn = $('topBannerBtn'); bBtn.classList.remove('justify-start', 'justify-center', 'justify-end'); bBtn.classList.add(s.bannerAlign === 'left' ? 'justify-start' : (s.bannerAlign === 'right' ? 'justify-end' : 'justify-center'));
-        var bImg = $('topBannerImg'); bImg.classList.toggle('w-full', s.bannerFit === 'cover'); bImg.classList.toggle('h-full', s.bannerFit === 'cover'); bImg.classList.toggle('object-cover', s.bannerFit === 'cover'); bImg.classList.toggle('object-contain', s.bannerFit !== 'cover');
+        document.body.style.setProperty('--banner-logo-scale', (Math.max(50, Math.min(220, parseInt(s.bannerScale, 10) || 100)) / 100).toFixed(2));
+        var bBtn = $('topBannerBtn');
+        bBtn.classList.remove('justify-start', 'justify-center', 'justify-end');
+        bBtn.classList.add(s.bannerAlign === 'left' ? 'justify-start' : (s.bannerAlign === 'right' ? 'justify-end' : 'justify-center'));
+        var bImg = $('topBannerImg');
+        bImg.classList.toggle('w-full', s.bannerFit === 'cover'); bImg.classList.toggle('h-full', s.bannerFit === 'cover');
+        bImg.classList.toggle('object-cover', s.bannerFit === 'cover'); bImg.classList.toggle('object-contain', s.bannerFit !== 'cover');
         var showBanner = (s.bannerVisible !== false) && !!logoSrc;
         $('topBannerWrap').classList.toggle('hidden', !showBanner);
         if (showBanner) {
           bImg.onerror = function () { this.onerror = null; $('topBannerWrap').classList.add('hidden'); };
           bImg.src = logoSrc;
         }
-        var addr = (s.address || '').trim(), mapUrl = buildDirectionsUrl(s.locationUrl, addr), hasLoc = !!(addr || mapUrl);
-        $('footerAddressWrap').classList.toggle('hidden', !hasLoc); $('footerAddressWrap').classList.toggle('flex', hasLoc); $('footerAddressText').textContent = addr || (mapUrl ? 'Haritada Yol Tarifi Al' : ''); if (mapUrl) $('footerMapPinBtn').href = mapUrl;
-        var igUrl = normalizeInstagramUrl(s.instagram); $('belowInstagramBtn').classList.toggle('hidden', !igUrl); $('belowInstagramBtn').classList.toggle('inline-flex', !!igUrl); $('belowInstagramBtn').href = igUrl || '#';
-        var clean = (s.phone || '').replace(/\D/g, ''); $('belowPhoneBtn').classList.toggle('hidden', !clean); $('belowPhoneBtn').classList.toggle('inline-flex', !!clean); $('belowPhoneBtn').href = clean ? 'https://wa.me/' + clean : '#';
+
+        var addr = (s.address || '').trim(), mapUrl = buildDirectionsUrl(s.locationUrl, addr);
+        var hasLoc = !!(addr || mapUrl);
+        $('footerAddressWrap').classList.toggle('hidden', !hasLoc); $('footerAddressWrap').classList.toggle('flex', hasLoc);
+        $('footerAddressText').textContent = addr || (mapUrl ? 'Haritada Yol Tarifi Al' : '');
+        if (mapUrl) $('footerMapPinBtn').href = mapUrl;
+        var igUrl = normalizeInstagramUrl(s.instagram);
+        $('belowInstagramBtn').classList.toggle('hidden', !igUrl); $('belowInstagramBtn').classList.toggle('inline-flex', !!igUrl); $('belowInstagramBtn').href = igUrl || '#';
+        var clean = (s.phone || '').replace(/\D/g, '');
+        $('belowPhoneBtn').classList.toggle('hidden', !clean); $('belowPhoneBtn').classList.toggle('inline-flex', !!clean); $('belowPhoneBtn').href = clean ? 'https://wa.me/' + clean : '#';
       }
+
+      function renderPriceToggleBtn() {
+        var btn = $('toggleAllPricesBtn'); if (!btn) return;
+        var visible = state.settings.showPrices !== false;
+        btn.textContent = visible ? 'Fiyatları Gizle' : 'Fiyatları Göster';
+        btn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ' + (visible ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200');
+      }
+
       function renderCategories() {
         $('totalProductsBadge').textContent = state.products.length + ' ürün';
         var catImgs = (state.settings && state.settings.categoryImages) || {};
@@ -581,39 +711,47 @@
           var cnt = state.products.filter(function (p) { return p.category === cat.id; }).length;
           var subCnt = ((state.settings.subcategories || {})[cat.id] || []).length;
           var img = findCategoryImage(catImgs, cat);
-          var fallbackBox = categoryFallbackSvg(cat);
-          var media = img ? '<div class="cat-img-wrap w-12 h-12 rounded-xl overflow-hidden border shrink-0 bg-white flex items-center justify-center"><img src="' + img.replace(/"/g, '&quot;') + '" decoding="async" class="w-full h-full object-cover" /></div>' : fallbackBox;
-          return '<button type="button" data-cat="' + cat.id + '" class="cat-card surface-card surface-card-hover w-full text-left rounded-2xl p-4 transition flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0">' + media + '<div class="min-w-0"><h3 class="text-sm sm:text-base font-extrabold truncate">' + cat.name + '</h3><p class="text-xs theme-muted line-clamp-1">' + (cat.desc || '') + (subCnt ? ' • ' + subCnt + ' alt' : '') + '</p></div></div><span class="text-[11px] font-bold theme-pill px-2.5 py-1 rounded-full shrink-0">' + cnt + '</span></button>';
+          var iconFallback = '<div class="w-11 h-11 rounded-xl ' + (cat.accent || 'bg-sky-700 text-white') + ' flex items-center justify-center text-base shrink-0"><i class="fa-solid ' + (cat.icon || 'fa-box-open') + '"></i></div>';
+          var media = img ? '<div class="w-12 h-12 rounded-xl overflow-hidden border shrink-0 bg-white flex items-center justify-center"><img src="' + escAttr(img) + '" decoding="async" onerror="this.onerror=null;this.parentElement.outerHTML=\'' + iconFallback.replace(/'/g, "\\'") + '\'" class="w-full h-full object-cover" /></div>' : iconFallback;
+          return '<button type="button" data-cat="' + cat.id + '" class="cat-card surface-card surface-card-hover w-full text-left rounded-2xl p-4 transition flex items-center justify-between gap-3 group"><div class="flex items-center gap-3 min-w-0">' + media + '<div class="min-w-0"><h3 class="text-sm sm:text-base font-extrabold truncate">' + cat.name + '</h3><p class="text-xs theme-muted line-clamp-1">' + (cat.desc || '') + (subCnt ? ' • ' + subCnt + ' alt' : '') + '</p></div></div><span class="text-[11px] font-bold theme-pill px-2.5 py-1 rounded-full shrink-0">' + cnt + '</span></button>';
         }).join('');
         document.querySelectorAll('.cat-card').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
       }
+
       function goHome() { activeCategory = null; $('categoryView').classList.add('hidden'); $('homeView').classList.remove('hidden'); renderCategories(); }
       function openCategory(id) {
-        activeCategory = id; activeSubcategory = 'all'; activeBrand = 'all'; lastRenderKey = '';
+        activeCategory = id; activeSubcategory = 'all'; activeBrand = 'all';
         $('searchInput').value = ''; $('homeView').classList.add('hidden'); $('categoryView').classList.remove('hidden');
         $('quickCatTabs').innerHTML = state.categories.map(function (c) { return '<button type="button" data-cat="' + c.id + '" class="quick-tab px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap ' + (c.id === id ? 'theme-pill-active font-bold' : 'theme-pill') + '">' + c.name + '</button>'; }).join('');
         document.querySelectorAll('.quick-tab').forEach(function (b) { b.addEventListener('click', function () { openCategory(b.getAttribute('data-cat')); }); });
         renderCategoryProducts();
       }
+
       function renderCategoryProducts() {
         var cat = state.categories.find(function (c) { return c.id === activeCategory; }); if (!cat) return;
         var subs = ((state.settings.subcategories || {})[activeCategory] || []);
         if (subs.length) {
           $('subCatTabs').classList.remove('hidden');
-          $('subCatTabs').innerHTML = ['<button type="button" data-sub="all" class="sub-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ' + (activeSubcategory === 'all' ? 'theme-pill-active' : 'theme-pill') + '">Tümü</button>'].concat(subs.map(function (s) { return '<button type="button" data-sub="' + s + '" class="sub-tab px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ' + (activeSubcategory === s ? 'theme-pill-active font-bold' : 'theme-pill') + '">' + s + '</button>'; })).join('');
+          $('subCatTabs').innerHTML = ['<button type="button" data-sub="all" class="sub-tab px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ' + (activeSubcategory === 'all' ? 'theme-pill-active' : 'theme-pill') + '">Tümü</button>']
+            .concat(subs.map(function (s) { return '<button type="button" data-sub="' + s + '" class="sub-tab px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ' + (activeSubcategory === s ? 'theme-pill-active font-bold' : 'theme-pill') + '">' + s + '</button>'; })).join('');
           document.querySelectorAll('.sub-tab').forEach(function (b) { b.addEventListener('click', function () { activeSubcategory = b.getAttribute('data-sub'); renderCategoryProducts(); }); });
-        } else $('subCatTabs').classList.add('hidden');
+        } else { $('subCatTabs').classList.add('hidden'); }
+
         var catProds = state.products.filter(function (p) { return p.category === activeCategory; });
-        var brands = []; catProds.forEach(function (p) { var br = (p.brand || '').trim(); if (br && brands.indexOf(br) === -1) brands.push(br); });
+        var brands = [];
+        catProds.forEach(function (p) { var br = (p.brand || '').trim(); if (br && brands.indexOf(br) === -1) brands.push(br); });
         brands.sort(function (a, b) { return a.localeCompare(b, 'tr', { sensitivity: 'base' }); });
-        var sel = $('brandFilterSelect'), prevBrand = activeBrand;
+        var sel = $('brandFilterSelect'); var prevBrand = activeBrand;
         sel.innerHTML = '<option value="all">Tüm Markalar (' + brands.length + ')</option>' + brands.map(function (br) { return '<option value="' + br + '">' + br + '</option>'; }).join('');
         sel.value = brands.indexOf(prevBrand) > -1 ? prevBrand : 'all'; activeBrand = sel.value;
+
         if (brands.length) {
           $('brandFilterPills').classList.remove('hidden');
-          $('brandFilterPills').innerHTML = ['<button type="button" data-br="all" class="br-pill px-3 py-1 rounded-lg text-[11px] font-bold ' + (activeBrand === 'all' ? 'theme-pill-active' : 'theme-pill') + '">Tümü</button>'].concat(brands.map(function (br) { return '<button type="button" data-br="' + br + '" class="br-pill px-3 py-1 rounded-lg text-[11px] font-semibold ' + (activeBrand === br ? 'theme-pill-active font-bold' : 'theme-pill') + '">' + br + '</button>'; })).join('');
+          $('brandFilterPills').innerHTML = ['<button type="button" data-br="all" class="br-pill px-3 py-1 rounded-lg text-[11px] font-bold ' + (activeBrand === 'all' ? 'theme-pill-active' : 'theme-pill') + '">Tümü</button>']
+            .concat(brands.map(function (br) { return '<button type="button" data-br="' + br + '" class="br-pill px-3 py-1 rounded-lg text-[11px] font-semibold ' + (activeBrand === br ? 'theme-pill-active font-bold' : 'theme-pill') + '">' + br + '</button>'; })).join('');
           document.querySelectorAll('.br-pill').forEach(function (b) { b.addEventListener('click', function () { activeBrand = b.getAttribute('data-br'); renderCategoryProducts(); }); });
-        } else $('brandFilterPills').classList.add('hidden');
+        } else { $('brandFilterPills').classList.add('hidden'); }
+
         var q = ($('searchInput').value || '').trim().toLowerCase();
         var filtered = sortAZ(catProds.filter(function (p) {
           if (activeSubcategory !== 'all' && (p.subcategory || '') !== activeSubcategory) return false;
@@ -621,81 +759,248 @@
           if (q && ((p.name || '').toLowerCase().indexOf(q) === -1 && (p.brand || '').toLowerCase().indexOf(q) === -1 && (p.desc || '').toLowerCase().indexOf(q) === -1)) return false;
           return true;
         }));
-        var key = activeCategory + '|' + activeSubcategory + '|' + activeBrand + '|' + q + '|' + filtered.length + '|' + (state.settings.showPrices !== false);
         $('activeCategoryTitle').textContent = cat.name; $('activeCategoryCount').textContent = filtered.length + ' ürün • A–Z sıralı';
         $('emptyProducts').classList.toggle('hidden', filtered.length > 0);
-        if (key === lastRenderKey) return;
-        lastRenderKey = key;
         $('productsGrid').innerHTML = filtered.map(function (p) {
           var meta = [p.brand, p.subcategory].filter(Boolean).join(' • ');
           var src = (p.img || '').trim() || FALLBACK_IMG;
-          return '<div data-pid="' + p.id + '" class="prod-card surface-card surface-card-hover cursor-pointer rounded-2xl overflow-hidden flex flex-col"><div class="aspect-[4/3] w-full overflow-hidden bg-slate-100"><img loading="lazy" decoding="async" src="' + src.replace(/"/g, '&quot;') + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-full object-cover object-center" /></div><div class="p-4 flex-1 flex flex-col justify-between gap-3"><div>' + (meta ? '<div class="text-[10px] font-extrabold uppercase tracking-wide theme-muted mb-0.5">' + meta + '</div>' : '') + '<h3 class="font-bold text-sm sm:text-base">' + p.name + '</h3><p class="text-xs theme-muted mt-1 line-clamp-2">' + (p.desc || '') + '</p></div><p class="text-sm sm:text-base font-extrabold" style="color:var(--accent-solid)">' + renderPriceHtml(p, true) + '</p></div></div>';
+          return '<div data-pid="' + p.id + '" class="prod-card surface-card surface-card-hover cursor-pointer rounded-2xl overflow-hidden flex flex-col"><div class="aspect-[4/3] w-full overflow-hidden bg-slate-100"><img loading="lazy" decoding="async" src="' + escAttr(src) + '" onerror="this.onerror=null;this.src=\'' + FALLBACK_IMG + '\'" class="w-full h-full object-cover object-center" /></div><div class="p-4 flex-1 flex flex-col justify-between gap-3"><div>' + (meta ? '<div class="text-[10px] font-extrabold uppercase tracking-wide theme-muted mb-0.5">' + meta + '</div>' : '') + '<h3 class="font-bold text-sm sm:text-base">' + p.name + '</h3><p class="text-xs theme-muted mt-1 line-clamp-2">' + (p.desc || '') + '</p></div><p class="text-sm sm:text-base font-extrabold" style="color:var(--accent-solid)">' + renderPriceHtml(p, true) + '</p></div></div>';
         }).join('');
         document.querySelectorAll('.prod-card').forEach(function (c) { c.addEventListener('click', function () { openProductDetail(c.getAttribute('data-pid')); }); });
       }
+
       function openProductDetail(id) {
         var p = state.products.find(function (x) { return x.id === id; }); if (!p) return;
         var cat = state.categories.find(function (c) { return c.id === p.category; });
-        $('detailImg').src = (p.img || '').trim() || FALLBACK_IMG; $('detailCatBadge').textContent = cat ? cat.name : ''; $('detailBrandBadge').textContent = [p.brand, p.subcategory].filter(Boolean).join(' / ');
+        $('detailImg').src = (p.img || '').trim() || FALLBACK_IMG; $('detailCatBadge').textContent = cat ? cat.name : '';
+        $('detailBrandBadge').textContent = [p.brand, p.subcategory].filter(Boolean).join(' / ');
         $('detailTitle').textContent = p.name; $('detailPrice').innerHTML = renderPriceHtml(p, false); $('detailDesc').textContent = p.desc || '';
-        var clean = (state.settings.phone || '').replace(/\D/g, ''); $('detailOrderBtn').classList.toggle('hidden', !clean); $('detailOrderBtn').classList.toggle('inline-flex', !!clean);
+        var clean = (state.settings.phone || '').replace(/\D/g, '');
+        $('detailOrderBtn').classList.toggle('hidden', !clean); $('detailOrderBtn').classList.toggle('inline-flex', !!clean);
         if (clean) $('detailOrderBtn').href = 'https://wa.me/' + clean + '?text=' + encodeURIComponent((p.brand ? p.brand + ' - ' : '') + p.name + ' hakkında bilgi almak istiyorum.');
         $('productDetailModal').classList.remove('hidden'); $('productDetailModal').classList.add('flex');
       }
-      function populateCategorySelects() { var opts = state.categories.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join(''); $('prodCategory').innerHTML = opts; $('subCatParentSelect').innerHTML = opts; $('adminFilterCat').innerHTML = '<option value="all">Tümü</option>' + opts; populateSubcatSelect(); var brands = []; state.products.forEach(function (p) { var b = (p.brand || '').trim(); if (b && brands.indexOf(b) === -1) brands.push(b); }); $('brandSuggestions').innerHTML = brands.map(function (b) { return '<option value="' + b + '">'; }).join(''); }
-      function populateSubcatSelect(selectedSub) { var subs = ((state.settings.subcategories || {})[$('prodCategory').value] || []); $('prodSubcategory').innerHTML = '<option value="">Alt Kategori</option>' + subs.map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join(''); if (selectedSub) $('prodSubcategory').value = selectedSub; }
-      function renderAdminCategoryTree() { var subsMap = state.settings.subcategories || {}; $('adminCategoryTree').innerHTML = state.categories.map(function (cat) { var subs = subsMap[cat.id] || []; var isDefault = DEFAULT_CATEGORIES.some(function (d) { return d.id === cat.id; }); return '<div class="bg-white border rounded-xl p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div><span class="text-sm font-extrabold text-slate-900">' + cat.name + '</span><span class="text-[11px] text-slate-500 ml-2">' + (cat.desc || '') + '</span></div>' + (isDefault ? '<span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Ana</span>' : '<button type="button" data-del-cat="' + cat.id + '" class="text-xs font-bold text-rose-600">Sil</button>') + '</div><div class="flex flex-wrap gap-1.5">' + (subs.length ? subs.map(function (s) { return '<span class="inline-flex items-center gap-1 text-xs bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-0.5 rounded-full">' + s + '<button type="button" data-del-sub-cat="' + cat.id + '" data-del-sub="' + s + '" class="text-rose-600 font-extrabold">×</button></span>'; }).join('') : '<span class="text-[11px] text-slate-400">Alt kategori yok</span>') + '</div></div>'; }).join(''); document.querySelectorAll('[data-del-cat]').forEach(function (b) { b.addEventListener('click', function () { state.categories = state.categories.filter(function (c) { return c.id !== b.getAttribute('data-del-cat'); }); renderAll(); renderAdminAll(); persist('Kategori silindi'); }); }); document.querySelectorAll('[data-del-sub]').forEach(function (b) { b.addEventListener('click', function () { var cid = b.getAttribute('data-del-sub-cat'), sub = b.getAttribute('data-del-sub'); state.settings.subcategories[cid] = (state.settings.subcategories[cid] || []).filter(function (x) { return x !== sub; }); renderAll(); renderAdminCategoryTree(); persist('Alt kategori silindi'); }); }); }
-      function renderAdminProducts() { var f = $('adminFilterCat').value || 'all'; var list = sortAZ(f === 'all' ? state.products : state.products.filter(function (p) { return p.category === f; })); $('adminProdCount').textContent = list.length; var visible = state.settings.showPrices !== false; $('toggleAllPricesBtn').textContent = visible ? 'Fiyatları Gizle' : 'Fiyatları Göster'; $('toggleAllPricesBtn').className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold border transition ' + (visible ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-emerald-50 text-emerald-800 border-emerald-200'); $('adminProductList').innerHTML = list.map(function (p) { var meta = [p.brand, p.subcategory].filter(Boolean).join(' • '); var src = (p.img || '').trim() || FALLBACK_IMG; return '<div class="flex items-center justify-between gap-2 bg-white border rounded-xl p-2.5"><div class="flex items-center gap-3 min-w-0"><img loading="lazy" decoding="async" src="' + src.replace(/"/g, '&quot;') + '" class="w-11 h-11 rounded-lg object-cover shrink-0" /><div class="min-w-0"><p class="text-sm font-bold truncate">' + p.name + '</p><p class="text-xs text-sky-800">' + formatPriceText(p.price) + (p.vatEnabled ? ' <span class="text-teal-700 font-bold">+KDV</span>' : '') + (meta ? ' <span class="text-slate-500">• ' + meta + '</span>' : '') + '</p></div></div><div class="flex gap-1 shrink-0"><button data-vat="' + p.id + '" class="vat-btn px-2 py-1 text-xs font-bold rounded bg-amber-50 text-amber-800 border border-amber-200">' + (p.vatEnabled ? 'KDV Sil' : '+KDV') + '</button><button data-edit="' + p.id + '" class="edit-btn px-2 py-1 text-xs font-semibold rounded bg-slate-100">Düzenle</button><button data-del="' + p.id + '" class="del-btn px-2 py-1 text-xs font-semibold rounded bg-rose-50 text-rose-700">Sil</button></div></div>'; }).join(''); document.querySelectorAll('.vat-btn').forEach(function (b) { b.addEventListener('click', function () { var p = state.products.find(function (x) { return x.id === b.getAttribute('data-vat'); }); if (p) { p.vatEnabled = !p.vatEnabled; renderAdminProducts(); persist('KDV güncellendi'); } }); }); document.querySelectorAll('.edit-btn').forEach(function (b) { b.addEventListener('click', function () { var p = state.products.find(function (x) { return x.id === b.getAttribute('data-edit'); }); if (!p) return; $('editProductId').value = p.id; $('prodCategory').value = p.category; populateSubcatSelect(p.subcategory || ''); $('prodBrand').value = p.brand || ''; $('prodName').value = p.name; $('prodPrice').value = p.price; $('prodImgUrl').value = p.img || ''; $('prodDesc').value = p.desc || ''; $('prodVatEnabled').checked = !!p.vatEnabled; $('productFormTitle').textContent = 'Ürünü Düzenle'; $('cancelEditBtn').classList.remove('hidden'); switchAdminTab('products'); }); }); document.querySelectorAll('.del-btn').forEach(function (b) { b.addEventListener('click', function () { state.products = state.products.filter(function (x) { return x.id !== b.getAttribute('data-del'); }); renderAdminProducts(); renderCategories(); persist('Ürün silindi'); }); }); }
-      function renderCategoryImagesEditor() { var catImgs = (state.settings.categoryImages = Object.assign({}, state.settings.categoryImages || {})); $('categoryImagesEditor').innerHTML = state.categories.map(function (cat) { var val = catImgs[cat.id] || ''; return '<div class="bg-white border rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-bold">' + cat.name + '</span><label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded text-[11px] font-bold">Kırp<input type="file" accept="image/*" data-cat-file="' + cat.id + '" class="hidden" /></label></div><input type="text" data-cat-url="' + cat.id + '" value="' + val.replace(/"/g, '&quot;') + '" placeholder="Görsel URL..." class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border rounded-lg" /></div>'; }).join(''); document.querySelectorAll('[data-cat-file]').forEach(function (inp) { inp.addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'category', inp.getAttribute('data-cat-file')); e.target.value = ''; }); }); }
+
+      function populateCategorySelects() {
+        var opts = state.categories.map(function (c) { return '<option value="' + c.id + '">' + c.name + '</option>'; }).join('');
+        $('prodCategory').innerHTML = opts; $('subCatParentSelect').innerHTML = opts; $('adminFilterCat').innerHTML = '<option value="all">Tümü</option>' + opts;
+        populateSubcatSelect();
+        var brands = [];
+        state.products.forEach(function (p) { var b = (p.brand || '').trim(); if (b && brands.indexOf(b) === -1) brands.push(b); });
+        $('brandSuggestions').innerHTML = brands.map(function (b) { return '<option value="' + b + '">'; }).join('');
+      }
+      function populateSubcatSelect(selectedSub) {
+        var subs = ((state.settings.subcategories || {})[$('prodCategory').value] || []);
+        $('prodSubcategory').innerHTML = '<option value="">Alt Kategori</option>' + subs.map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join('');
+        if (selectedSub) $('prodSubcategory').value = selectedSub;
+      }
+
+      function renderAdminCategoryTree() {
+        var subsMap = state.settings.subcategories || {};
+        $('adminCategoryTree').innerHTML = state.categories.map(function (cat) {
+          var subs = subsMap[cat.id] || [];
+          var isDefault = DEFAULT_CATEGORIES.some(function (d) { return d.id === cat.id; });
+          return '<div class="bg-white border rounded-xl p-3.5 space-y-2"><div class="flex items-center justify-between gap-2"><div><span class="text-sm font-extrabold text-slate-900">' + cat.name + '</span><span class="text-[11px] text-slate-500 ml-2">' + (cat.desc || '') + '</span></div>' + (isDefault ? '<span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Ana</span>' : '<button type="button" data-del-cat="' + cat.id + '" class="text-xs font-bold text-rose-600">Sil</button>') + '</div><div class="flex flex-wrap gap-1.5">' + (subs.length ? subs.map(function (s) { return '<span class="inline-flex items-center gap-1 text-xs bg-teal-50 text-teal-800 border border-teal-200 px-2.5 py-0.5 rounded-full">' + s + '<button type="button" data-del-sub-cat="' + cat.id + '" data-del-sub="' + s + '" class="text-rose-600 font-extrabold">×</button></span>'; }).join('') : '<span class="text-[11px] text-slate-400">Alt kategori yok</span>') + '</div></div>';
+        }).join('');
+        document.querySelectorAll('[data-del-cat]').forEach(function (b) { b.addEventListener('click', function () { state.categories = state.categories.filter(function (c) { return c.id !== b.getAttribute('data-del-cat'); }); renderAll(); renderAdminAll(); persist('Kategori silindi'); }); });
+        document.querySelectorAll('[data-del-sub]').forEach(function (b) { b.addEventListener('click', function () { var cid = b.getAttribute('data-del-sub-cat'), sub = b.getAttribute('data-del-sub'); state.settings.subcategories[cid] = (state.settings.subcategories[cid] || []).filter(function (x) { return x !== sub; }); renderAll(); renderAdminCategoryTree(); persist('Alt kategori silindi'); }); });
+      }
+
+      function renderAdminProducts() {
+        var f = $('adminFilterCat').value || 'all';
+        var list = sortAZ(f === 'all' ? state.products : state.products.filter(function (p) { return p.category === f; }));
+        $('adminProdCount').textContent = list.length; renderPriceToggleBtn();
+        $('adminProductList').innerHTML = list.map(function (p) {
+          var meta = [p.brand, p.subcategory].filter(Boolean).join(' • ');
+          var src = (p.img || '').trim() || FALLBACK_IMG;
+          return '<div class="flex items-center justify-between gap-2 bg-white border rounded-xl p-2.5"><div class="flex items-center gap-3 min-w-0"><img loading="lazy" decoding="async" src="' + escAttr(src) + '" class="w-11 h-11 rounded-lg object-cover shrink-0" /><div class="min-w-0"><p class="text-sm font-bold truncate">' + p.name + '</p><p class="text-xs text-sky-800">' + formatPriceText(p.price) + (p.vatEnabled ? ' <span class="text-teal-700 font-bold">+KDV</span>' : '') + (meta ? ' <span class="text-slate-500">• ' + meta + '</span>' : '') + '</p></div></div><div class="flex gap-1 shrink-0"><button data-vat="' + p.id + '" class="vat-btn px-2 py-1 text-xs font-bold rounded bg-amber-50 text-amber-800 border border-amber-200">' + (p.vatEnabled ? 'KDV Sil' : '+KDV') + '</button><button data-edit="' + p.id + '" class="edit-btn px-2 py-1 text-xs font-semibold rounded bg-slate-100">Düzenle</button><button data-del="' + p.id + '" class="del-btn px-2 py-1 text-xs font-semibold rounded bg-rose-50 text-rose-700">Sil</button></div></div>';
+        }).join('');
+        document.querySelectorAll('.vat-btn').forEach(function (b) { b.addEventListener('click', function () { var p = state.products.find(function (x) { return x.id === b.getAttribute('data-vat'); }); if (p) { p.vatEnabled = !p.vatEnabled; renderAdminProducts(); persist('KDV güncellendi'); } }); });
+        document.querySelectorAll('.edit-btn').forEach(function (b) { b.addEventListener('click', function () { var p = state.products.find(function (x) { return x.id === b.getAttribute('data-edit'); }); if (!p) return; $('editProductId').value = p.id; $('prodCategory').value = p.category; populateSubcatSelect(p.subcategory || ''); $('prodBrand').value = p.brand || ''; $('prodName').value = p.name; $('prodPrice').value = p.price; $('prodImgUrl').value = p.img || ''; $('prodDesc').value = p.desc || ''; $('prodVatEnabled').checked = !!p.vatEnabled; $('productFormTitle').textContent = 'Ürünü Düzenle'; $('cancelEditBtn').classList.remove('hidden'); switchAdminTab('products'); }); });
+        document.querySelectorAll('.del-btn').forEach(function (b) { b.addEventListener('click', function () { state.products = state.products.filter(function (x) { return x.id !== b.getAttribute('data-del'); }); renderAdminProducts(); renderCategories(); persist('Ürün silindi'); }); });
+      }
+
+      function renderCategoryImagesEditor() {
+        var catImgs = (state.settings.categoryImages = Object.assign({}, state.settings.categoryImages || {}));
+        $('categoryImagesEditor').innerHTML = state.categories.map(function (cat) {
+          var val = catImgs[cat.id] || '';
+          return '<div class="bg-white border rounded-xl p-3 space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-bold">' + cat.name + '</span><label class="cursor-pointer bg-slate-100 px-2.5 py-1 rounded text-[11px] font-bold">Kırp<input type="file" accept="image/*" data-cat-file="' + cat.id + '" class="hidden" /></label></div><input type="text" data-cat-url="' + cat.id + '" value="' + escAttr(val) + '" placeholder="Görsel URL..." class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border rounded-lg" /></div>';
+        }).join('');
+        document.querySelectorAll('[data-cat-file]').forEach(function (inp) { inp.addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'category', inp.getAttribute('data-cat-file')); e.target.value = ''; }); });
+      }
+
+      function layoutMiniSvg(blocks) {
+        var parts = blocks.map(function (b) {
+          if (b === 'h') return '<div class="h-2.5 rounded bg-sky-700/85 w-full"></div>';
+          if (b === 'h-lg') return '<div class="h-4 rounded bg-sky-700/85 w-full"></div>';
+          if (b === 'h-flat') return '<div class="h-2.5 rounded border border-slate-400 bg-white w-full"></div>';
+          if (b === 'b') return '<div class="h-1.5 rounded bg-amber-500/80 w-full"></div>';
+          if (b === 'b-lg') return '<div class="h-3 rounded bg-amber-500/80 w-full"></div>';
+          if (b === '2x2') return '<div class="grid grid-cols-2 gap-1"><span class="h-2.5 rounded bg-slate-400/70"></span><span class="h-2.5 rounded bg-slate-400/70"></span><span class="h-2.5 rounded bg-slate-400/70"></span><span class="h-2.5 rounded bg-slate-400/70"></span></div>';
+          if (b === '2x2-sm') return '<div class="grid grid-cols-2 gap-0.5"><span class="h-2 rounded bg-teal-600/70"></span><span class="h-2 rounded bg-teal-600/70"></span></div>';
+          if (b === '1x4') return '<div class="space-y-0.5"><span class="block h-1.5 rounded bg-slate-400/70"></span><span class="block h-1.5 rounded bg-slate-400/70"></span></div>';
+          if (b === '3x2') return '<div class="grid grid-cols-3 gap-0.5"><span class="h-2.5 rounded bg-indigo-500/70"></span><span class="h-2.5 rounded bg-indigo-500/70"></span><span class="h-2.5 rounded bg-indigo-500/70"></span></div>';
+          return '';
+        });
+        return '<div class="bg-slate-100 border border-slate-200 rounded-lg p-1.5 space-y-1">' + parts.join('') + '</div>';
+      }
+
       function renderThemePickers() {
         var curColor = state.settings.colorTheme || 'kurumsal-buz';
-        $('colorPickerGrid').innerHTML = COLOR_THEMES.map(function (t) { return '<button type="button" data-color-id="' + t.id + '" class="color-opt text-left rounded-xl p-2 border transition ' + (t.id === curColor ? 'border-sky-700 bg-sky-50 ring-2' : 'border-slate-200 bg-white') + '"><span class="block h-7 w-full rounded-md mb-1.5" style="background:' + t.swatch + '"></span><div class="text-[11px] font-extrabold text-slate-900 truncate">' + t.name + '</div></button>'; }).join('');
+        $('colorPickerGrid').innerHTML = COLOR_THEMES.map(function (t) {
+          var active = t.id === curColor;
+          return '<button type="button" data-color-id="' + t.id + '" class="color-opt text-left rounded-xl p-2 border transition ' + (active ? 'border-sky-700 bg-sky-50 ring-2 ring-sky-600/30' : 'border-slate-200 bg-white') + '"><span class="block h-7 w-full rounded-md mb-1.5" style="background:' + t.swatch + '"></span><div class="text-[11px] font-extrabold text-slate-900 truncate">' + t.name + '</div></button>';
+        }).join('');
         document.querySelectorAll('.color-opt').forEach(function (btn) { btn.addEventListener('click', function () { state.settings.colorTheme = btn.getAttribute('data-color-id'); renderThemeAndBg(); renderThemePickers(); persist('Renk teması güncellendi'); }); });
+
         var curLayout = state.settings.layoutTheme || 'classic';
-        $('layoutPickerGrid').innerHTML = LAYOUT_THEMES.map(function (l) { return '<button type="button" data-layout-id="' + l.id + '" class="layout-opt text-left rounded-xl p-2 border transition ' + (l.id === curLayout ? 'border-teal-700 bg-teal-50 ring-2' : 'border-slate-200 bg-white') + '"><div class="text-[11px] font-extrabold text-slate-900 truncate">' + l.name + '</div></button>'; }).join('');
+        $('layoutPickerGrid').innerHTML = LAYOUT_THEMES.map(function (l) {
+          var active = l.id === curLayout;
+          return '<button type="button" data-layout-id="' + l.id + '" class="layout-opt text-left rounded-xl p-2 border transition ' + (active ? 'border-teal-700 bg-teal-50 ring-2 ring-teal-600/30' : 'border-slate-200 bg-white') + '">' + layoutMiniSvg(l.blocks) + '<div class="text-[11px] font-extrabold text-slate-900 mt-1.5 truncate">' + l.name + '</div></button>';
+        }).join('');
         document.querySelectorAll('.layout-opt').forEach(function (btn) { btn.addEventListener('click', function () { state.settings.layoutTheme = btn.getAttribute('data-layout-id'); renderThemeAndBg(); renderThemePickers(); persist('Yerleşim teması güncellendi'); }); });
       }
-      function renderAdminAll() { var s = state.settings; $('setCompanyName').value = s.companyName || ''; $('setCompanySub').value = s.companySub || ''; $('setPhone').value = s.phone || ''; $('setInstagram').value = s.instagram || ''; $('setAddress').value = s.address || ''; $('setLocationUrl').value = s.locationUrl || ''; $('setHeroDesc').value = s.heroDesc || ''; $('setAdminPass').value = s.adminPass || '1234'; $('setNavLogoCenter').checked = !!s.navLogoCenter; $('setNavLogoVisible').checked = s.navLogoVisible !== false; $('setNavTextVisible').checked = s.navTextVisible !== false; $('setHeaderHeight').value = s.headerHeight || 68; $('headerHeightVal').textContent = (s.headerHeight || 68) + 'px'; $('setNavLogoW').value = s.navLogoW || 64; $('navLogoWVal').textContent = (s.navLogoW || 64) + 'px'; $('setNavLogoH').value = s.navLogoH || 52; $('navLogoHVal').textContent = (s.navLogoH || 52) + 'px'; $('setNavLogoRadius').value = s.navLogoRadius || 14; $('navLogoRadiusVal').textContent = (s.navLogoRadius || 14) + 'px'; $('setBannerVisible').checked = s.bannerVisible !== false; $('setBannerHeight').value = s.bannerHeight || 96; $('bannerHeightVal').textContent = (s.bannerHeight || 96) + 'px'; $('setBannerScale').value = s.bannerScale || 100; $('bannerScaleVal').textContent = (s.bannerScale || 100) + '%'; $('setBannerAlign').value = s.bannerAlign || 'center'; $('setBannerFit').value = s.bannerFit || 'contain'; $('qrUrlInput').value = window.location.href; populateCategorySelects(); renderAdminProducts(); renderAdminCategoryTree(); renderCategoryImagesEditor(); renderThemePickers(); renderThemeAndBg(); }
+
+      function renderAdminAll() {
+        var s = state.settings;
+        $('setCompanyName').value = s.companyName || ''; $('setCompanySub').value = s.companySub || ''; $('setPhone').value = s.phone || '';
+        $('setInstagram').value = s.instagram || ''; $('setAddress').value = s.address || ''; $('setLocationUrl').value = s.locationUrl || '';
+        $('setHeroDesc').value = s.heroDesc || ''; $('setAdminPass').value = s.adminPass || '1234';
+        $('setNavLogoCenter').checked = !!s.navLogoCenter; $('setNavLogoVisible').checked = s.navLogoVisible !== false; $('setNavTextVisible').checked = s.navTextVisible !== false;
+        $('setHeaderHeight').value = s.headerHeight || 68; $('headerHeightVal').textContent = (s.headerHeight || 68) + 'px';
+        $('setNavLogoW').value = s.navLogoW || 64; $('navLogoWVal').textContent = (s.navLogoW || 64) + 'px';
+        $('setNavLogoH').value = s.navLogoH || 52; $('navLogoHVal').textContent = (s.navLogoH || 52) + 'px';
+        $('setNavLogoRadius').value = s.navLogoRadius || 14; $('navLogoRadiusVal').textContent = (s.navLogoRadius || 14) + 'px';
+        $('setBannerVisible').checked = s.bannerVisible !== false;
+        $('setBannerHeight').value = s.bannerHeight || 96; $('bannerHeightVal').textContent = (s.bannerHeight || 96) + 'px';
+        $('setBannerScale').value = s.bannerScale || 100; $('bannerScaleVal').textContent = (s.bannerScale || 100) + '%';
+        $('setBannerAlign').value = s.bannerAlign || 'center'; $('setBannerFit').value = s.bannerFit || 'contain';
+        $('qrUrlInput').value = window.location.href;
+        populateCategorySelects(); renderAdminProducts(); renderAdminCategoryTree(); renderCategoryImagesEditor(); renderThemePickers(); renderThemeAndBg();
+      }
+
       function renderAll() { renderThemeAndBg(); renderBrand(); renderCategories(); if (activeCategory) renderCategoryProducts(); }
-      function switchAdminTab(tab) { ['products', 'categories', 'brand', 'company', 'themes'].forEach(function (t) { $('adminTab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab); var b = $('tabBtn' + t[0].toUpperCase() + t.slice(1)); b.className = 'admin-tab px-3.5 py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap ' + (t === tab ? 'font-bold border-sky-700 text-sky-800' : 'font-semibold text-slate-500'); }); }
-      function openCropModal(file, mode, targetCat) { var r = new FileReader(); r.onload = function (ev) { var img = new Image(); img.onload = function () { cropState.mode = mode; cropState.targetCat = targetCat || ''; cropState.img = img; cropState.ratio = mode === 'logo' ? 1.25 : (mode === 'bg' ? 1.777 : 1.333); cropState.zoom = 1; cropState.panX = 0; cropState.panY = 0; cropState.rotation = 0; cropState.flipX = 1; cropState.brightness = 100; cropState.contrast = 100; $('cropModal').classList.remove('hidden'); $('cropModal').classList.add('flex'); renderCropCanvas(false); }; img.src = ev.target.result; }; r.readAsDataURL(file); }
-      function renderCropCanvas(forExport) { var img = cropState.img; if (!img) return; var ratio = cropState.ratio || 1.333, w = 420; var outW = forExport ? (cropState.mode === 'logo' ? 320 : (cropState.mode === 'bg' ? 960 : 640)) : w; var outH = Math.round(outW / ratio), sf = forExport ? (outW / w) : 1; var c = forExport ? document.createElement('canvas') : $('cropCanvas'); c.width = outW; c.height = outH; var ctx = c.getContext('2d'); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, outW, outH); ctx.save(); ctx.filter = 'brightness(' + cropState.brightness + '%) contrast(' + cropState.contrast + '%)'; ctx.translate(outW / 2 + cropState.panX * sf, outH / 2 + cropState.panY * sf); ctx.rotate((cropState.rotation * Math.PI) / 180); ctx.scale(cropState.flipX, 1); var sc = Math.max(outW / img.width, outH / img.height) * cropState.zoom; ctx.drawImage(img, -(img.width * sc) / 2, -(img.height * sc) / 2, img.width * sc, img.height * sc); ctx.restore(); if (!forExport) $('cropCardPreview').src = c.toDataURL('image/jpeg', 0.8); return c; }
+
+      function switchAdminTab(tab) {
+        ['products', 'categories', 'brand', 'company', 'themes'].forEach(function (t) {
+          $('adminTab' + t[0].toUpperCase() + t.slice(1)).classList.toggle('hidden', t !== tab);
+          var b = $('tabBtn' + t[0].toUpperCase() + t.slice(1));
+          b.className = 'admin-tab px-3.5 py-3 text-xs sm:text-sm border-b-2 whitespace-nowrap ' + (t === tab ? 'font-bold border-sky-700 text-sky-800' : 'font-semibold border-transparent text-slate-500');
+        });
+      }
+
+      function openCropModal(file, mode, targetCat) {
+        var r = new FileReader(); r.onload = function (ev) { var img = new Image(); img.onload = function () {
+          cropState.mode = mode; cropState.targetCat = targetCat || ''; cropState.img = img;
+          cropState.ratio = mode === 'logo' ? 1.25 : (mode === 'bg' ? 1.777 : 1.333);
+          cropState.zoom = 1; cropState.panX = 0; cropState.panY = 0; cropState.rotation = 0; cropState.flipX = 1; cropState.brightness = 100; cropState.contrast = 100;
+          $('cropModal').classList.remove('hidden'); $('cropModal').classList.add('flex'); renderCropCanvas(false);
+        }; img.src = ev.target.result; }; r.readAsDataURL(file);
+      }
+      function renderCropCanvas(forExport) {
+        var img = cropState.img; if (!img) return;
+        var ratio = cropState.ratio || 1.333, w = 420;
+        var outW = forExport ? (cropState.mode === 'logo' ? 384 : (cropState.mode === 'bg' ? 1024 : 768)) : w;
+        var outH = Math.round(outW / ratio), sf = forExport ? (outW / w) : 1;
+        var c = forExport ? document.createElement('canvas') : $('cropCanvas'); c.width = outW; c.height = outH;
+        var ctx = c.getContext('2d'); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, outW, outH); ctx.save();
+        ctx.filter = 'brightness(' + cropState.brightness + '%) contrast(' + cropState.contrast + '%)';
+        ctx.translate(outW / 2 + cropState.panX * sf, outH / 2 + cropState.panY * sf);
+        ctx.rotate((cropState.rotation * Math.PI) / 180); ctx.scale(cropState.flipX, 1);
+        var sc = Math.max(outW / img.width, outH / img.height) * cropState.zoom;
+        ctx.drawImage(img, -(img.width * sc) / 2, -(img.height * sc) / 2, img.width * sc, img.height * sc); ctx.restore();
+        if (!forExport) $('cropCardPreview').src = c.toDataURL('image/jpeg', 0.82);
+        return c;
+      }
 
       $('topBrandBtn').addEventListener('click', goHome); $('navHomeBtn').addEventListener('click', goHome); $('topBannerBtn').addEventListener('click', goHome); $('backHomeBtn').addEventListener('click', goHome);
       $('exploreCatsBtn').addEventListener('click', function () { $('categoriesSection').scrollIntoView({ behavior: 'smooth' }); });
       $('manualSyncBtn').addEventListener('click', function () { pull(false, true, true); });
-      $('searchInput').addEventListener('input', renderCategoryProducts); $('brandFilterSelect').addEventListener('change', function (e) { activeBrand = e.target.value; renderCategoryProducts(); });
-      $('closeDetailBtn').addEventListener('click', function () { $('productDetailModal').classList.add('hidden'); $('productDetailModal').classList.remove('flex'); }); $('closeDetailBtn2').addEventListener('click', function () { $('productDetailModal').classList.add('hidden'); $('productDetailModal').classList.remove('flex'); });
-      $('footerAdminBtn').addEventListener('click', function () { $('adminModal').classList.remove('hidden'); $('adminModal').classList.add('flex'); if (isAdminAuth) { $('adminLoginView').classList.add('hidden'); $('adminPanelView').classList.remove('hidden'); $('adminLogoutBtn').classList.remove('hidden'); renderAdminAll(); } else { $('adminLoginView').classList.remove('hidden'); $('adminPanelView').classList.add('hidden'); $('adminLogoutBtn').classList.add('hidden'); $('adminPassInput').value = ''; $('adminPassError').classList.add('hidden'); } });
+      $('searchInput').addEventListener('input', renderCategoryProducts);
+      $('brandFilterSelect').addEventListener('change', function (e) { activeBrand = e.target.value; renderCategoryProducts(); });
+      $('closeDetailBtn').addEventListener('click', function () { $('productDetailModal').classList.add('hidden'); $('productDetailModal').classList.remove('flex'); });
+      $('closeDetailBtn2').addEventListener('click', function () { $('productDetailModal').classList.add('hidden'); $('productDetailModal').classList.remove('flex'); });
+      $('footerAdminBtn').addEventListener('click', function () {
+        $('adminModal').classList.remove('hidden'); $('adminModal').classList.add('flex');
+        if (isAdminAuth) { $('adminLoginView').classList.add('hidden'); $('adminPanelView').classList.remove('hidden'); $('adminLogoutBtn').classList.remove('hidden'); renderAdminAll(); }
+        else { $('adminLoginView').classList.remove('hidden'); $('adminPanelView').classList.add('hidden'); $('adminLogoutBtn').classList.add('hidden'); $('adminPassInput').value = ''; $('adminPassError').classList.add('hidden'); }
+      });
       $('adminCloseBtn').addEventListener('click', function () { $('adminModal').classList.add('hidden'); $('adminModal').classList.remove('flex'); });
       $('adminLogoutBtn').addEventListener('click', function () { isAdminAuth = false; $('footerAdminBtn').click(); });
       $('adminLoginBtn').addEventListener('click', function () { if ($('adminPassInput').value === (state.settings.adminPass || '1234')) { isAdminAuth = true; $('footerAdminBtn').click(); } else $('adminPassError').classList.remove('hidden'); });
       document.querySelectorAll('.admin-tab').forEach(function (b) { b.addEventListener('click', function () { switchAdminTab(b.getAttribute('data-tab')); }); });
-      $('prodCategory').addEventListener('change', function () { populateSubcatSelect(); }); $('adminFilterCat').addEventListener('change', renderAdminProducts);
-      $('toggleAllPricesBtn').addEventListener('click', function () { state.settings.showPrices = state.settings.showPrices === false ? true : false; renderAdminProducts(); if (activeCategory) renderCategoryProducts(); persist(state.settings.showPrices ? 'Fiyatlar açıldı' : 'Fiyatlar gizlendi'); });
-      $('newCatForm').addEventListener('submit', function (e) { e.preventDefault(); var name = $('newCatName').value.trim(); if (!name) return; var id = name.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-3); state.categories.push({ id: id, name: name, desc: $('newCatDesc').value.trim() || 'Özel kategori', icon: 'fa-box', accent: 'bg-sky-700 text-white' }); $('newCatForm').reset(); renderAll(); renderAdminAll(); persist('Kategori eklendi'); });
+      $('prodCategory').addEventListener('change', function () { populateSubcatSelect(); });
+      $('adminFilterCat').addEventListener('change', renderAdminProducts);
+      $('toggleAllPricesBtn').addEventListener('click', function () { state.settings.showPrices = state.settings.showPrices === false ? true : false; renderPriceToggleBtn(); if (activeCategory) renderCategoryProducts(); persist(state.settings.showPrices ? 'Fiyatlar açıldı' : 'Fiyatlar gizlendi'); });
+
+      $('newCatForm').addEventListener('submit', function (e) { e.preventDefault(); var name = $('newCatName').value.trim(); if (!name) return; var id = name.toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString().slice(-3); state.categories.push({ id: id, name: name, desc: $('newCatDesc').value.trim() || 'Özel kategori', icon: 'fa-box-open', accent: 'bg-sky-700 text-white' }); $('newCatForm').reset(); renderAll(); renderAdminAll(); persist('Kategori eklendi'); });
       $('addSubCatBtn').addEventListener('click', function () { var cid = $('subCatParentSelect').value, sub = $('newSubCatName').value.trim(); if (!cid || !sub) return; state.settings.subcategories = state.settings.subcategories || {}; state.settings.subcategories[cid] = state.settings.subcategories[cid] || []; if (state.settings.subcategories[cid].indexOf(sub) === -1) state.settings.subcategories[cid].push(sub); $('newSubCatName').value = ''; renderAll(); renderAdminCategoryTree(); populateSubcatSelect(); persist('Alt kategori eklendi'); });
-      $('productForm').addEventListener('submit', function (e) { e.preventDefault(); var id = $('editProductId').value; var item = { id: id || 'p_' + Date.now(), category: $('prodCategory').value, subcategory: $('prodSubcategory').value, brand: $('prodBrand').value.trim(), name: $('prodName').value.trim(), price: formatPriceText($('prodPrice').value.trim()), vatEnabled: $('prodVatEnabled').checked, img: $('prodImgUrl').value.trim() || FALLBACK_IMG, desc: $('prodDesc').value.trim() }; if (id) { var i = state.products.findIndex(function (x) { return x.id === id; }); if (i > -1) state.products[i] = item; } else state.products.unshift(item); $('productForm').reset(); $('editProductId').value = ''; $('cancelEditBtn').classList.add('hidden'); lastRenderKey = ''; renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts(); persist('Ürün kaydedildi'); });
+
+      $('productForm').addEventListener('submit', function (e) { e.preventDefault(); var id = $('editProductId').value; var existing = id ? state.products.find(function (x) { return x.id === id; }) : null; var imgVal = $('prodImgUrl').value.trim() || (existing && existing.img) || FALLBACK_IMG; var item = { id: id || 'p_' + Date.now(), category: $('prodCategory').value, subcategory: $('prodSubcategory').value, brand: $('prodBrand').value.trim(), name: $('prodName').value.trim(), price: formatPriceText($('prodPrice').value.trim()), vatEnabled: $('prodVatEnabled').checked, img: imgVal, desc: $('prodDesc').value.trim() }; if (id) { var i = state.products.findIndex(function (x) { return x.id === id; }); if (i > -1) state.products[i] = item; } else state.products.unshift(item); $('productForm').reset(); $('editProductId').value = ''; $('cancelEditBtn').classList.add('hidden'); renderAdminProducts(); renderCategories(); if (activeCategory) renderCategoryProducts(); persist('Ürün kaydedildi'); });
       $('cancelEditBtn').addEventListener('click', function () { $('productForm').reset(); $('editProductId').value = ''; $('cancelEditBtn').classList.add('hidden'); });
-      $('saveBrandBtn').addEventListener('click', function () { var s = state.settings; s.headerHeight = +$('setHeaderHeight').value; s.navLogoCenter = $('setNavLogoCenter').checked; s.navLogoVisible = $('setNavLogoVisible').checked; s.navTextVisible = $('setNavTextVisible').checked; s.navLogoW = +$('setNavLogoW').value; s.navLogoH = +$('setNavLogoH').value; s.navLogoRadius = +$('setNavLogoRadius').value; s.bannerVisible = $('setBannerVisible').checked; s.bannerHeight = +$('setBannerHeight').value; s.bannerScale = +$('setBannerScale').value; s.bannerAlign = $('setBannerAlign').value; s.bannerFit = $('setBannerFit').value; var nextCatImgs = Object.assign({}, s.categoryImages || {}); document.querySelectorAll('[data-cat-url]').forEach(function (inp) { var cid = inp.getAttribute('data-cat-url'); var val = inp.value.trim(); if (val) nextCatImgs[cid] = val; else delete nextCatImgs[cid]; }); s.categoryImages = nextCatImgs; renderAll(); persist('Logo & banner kaydedildi'); });
-      $('saveCompanyBtn').addEventListener('click', function () { var s = state.settings; s.companyName = $('setCompanyName').value.trim() || 'Diyar Temizlik'; s.companySub = $('setCompanySub').value.trim(); s.phone = $('setPhone').value.trim(); s.instagram = normalizeInstagramUrl($('setInstagram').value); s.address = $('setAddress').value.trim(); s.locationUrl = $('setLocationUrl').value.trim(); s.heroDesc = $('setHeroDesc').value.trim(); if ($('setAdminPass').value.trim()) s.adminPass = $('setAdminPass').value.trim(); renderAll(); persist('Firma bilgileri kaydedildi'); });
-      $('prodImgFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'product'); e.target.value = ''; }); $('logoFileInput').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'logo'); e.target.value = ''; }); $('bgImageFileInput').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'bg'); e.target.value = ''; });
+
+      $('setHeaderHeight').addEventListener('input', function (e) { state.settings.headerHeight = +e.target.value; $('headerHeightVal').textContent = e.target.value + 'px'; renderBrand(); });
+      $('setNavLogoW').addEventListener('input', function (e) { state.settings.navLogoW = +e.target.value; $('navLogoWVal').textContent = e.target.value + 'px'; renderBrand(); });
+      $('setNavLogoH').addEventListener('input', function (e) { state.settings.navLogoH = +e.target.value; $('navLogoHVal').textContent = e.target.value + 'px'; renderBrand(); });
+      $('setNavLogoRadius').addEventListener('input', function (e) { state.settings.navLogoRadius = +e.target.value; $('navLogoRadiusVal').textContent = e.target.value + 'px'; renderBrand(); });
+      $('setNavLogoCenter').addEventListener('change', function (e) { state.settings.navLogoCenter = e.target.checked; renderBrand(); });
+      $('setNavLogoVisible').addEventListener('change', function (e) { state.settings.navLogoVisible = e.target.checked; renderBrand(); });
+      $('setNavTextVisible').addEventListener('change', function (e) { state.settings.navTextVisible = e.target.checked; renderBrand(); });
+      $('setBannerVisible').addEventListener('change', function (e) { state.settings.bannerVisible = e.target.checked; renderBrand(); });
+      $('setBannerHeight').addEventListener('input', function (e) { state.settings.bannerHeight = +e.target.value; $('bannerHeightVal').textContent = e.target.value + 'px'; renderBrand(); });
+      $('setBannerScale').addEventListener('input', function (e) { state.settings.bannerScale = +e.target.value; $('bannerScaleVal').textContent = e.target.value + '%'; renderBrand(); });
+      $('setBannerAlign').addEventListener('change', function (e) { state.settings.bannerAlign = e.target.value; renderBrand(); });
+      $('setBannerFit').addEventListener('change', function (e) { state.settings.bannerFit = e.target.value; renderBrand(); });
+
+      $('saveBrandBtn').addEventListener('click', function () {
+        var s = state.settings;
+        s.headerHeight = +$('setHeaderHeight').value; s.navLogoCenter = $('setNavLogoCenter').checked;
+        s.navLogoVisible = $('setNavLogoVisible').checked; s.navTextVisible = $('setNavTextVisible').checked;
+        s.navLogoW = +$('setNavLogoW').value; s.navLogoH = +$('setNavLogoH').value; s.navLogoRadius = +$('setNavLogoRadius').value;
+        s.bannerVisible = $('setBannerVisible').checked; s.bannerHeight = +$('setBannerHeight').value; s.bannerScale = +$('setBannerScale').value;
+        s.bannerAlign = $('setBannerAlign').value; s.bannerFit = $('setBannerFit').value;
+        var nextCatImgs = Object.assign({}, s.categoryImages || {});
+        document.querySelectorAll('[data-cat-url]').forEach(function (inp) { var cid = inp.getAttribute('data-cat-url'); var val = inp.value.trim(); if (val) nextCatImgs[cid] = val; else delete nextCatImgs[cid]; });
+        s.categoryImages = nextCatImgs;
+        renderAll(); persist('Logo & banner kaydedildi');
+      });
+
+      $('saveCompanyBtn').addEventListener('click', function () {
+        var s = state.settings;
+        s.companyName = $('setCompanyName').value.trim() || 'Diyar Temizlik'; s.companySub = $('setCompanySub').value.trim();
+        s.phone = $('setPhone').value.trim(); s.instagram = normalizeInstagramUrl($('setInstagram').value);
+        s.address = $('setAddress').value.trim(); s.locationUrl = $('setLocationUrl').value.trim(); s.heroDesc = $('setHeroDesc').value.trim();
+        if ($('setAdminPass').value.trim()) s.adminPass = $('setAdminPass').value.trim();
+        renderAll(); persist('Firma bilgileri kaydedildi');
+      });
+
+      $('prodImgFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'product'); e.target.value = ''; });
+      $('logoFileInput').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'logo'); e.target.value = ''; });
+      $('bgImageFileInput').addEventListener('change', function (e) { var f = e.target.files[0]; if (f) openCropModal(f, 'bg'); e.target.value = ''; });
       document.querySelectorAll('.crop-ratio').forEach(function (btn) { btn.addEventListener('click', function () { cropState.ratio = parseFloat(btn.getAttribute('data-ratio')); renderCropCanvas(false); }); });
-      $('cropCloseBtn').addEventListener('click', function () { $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); }); $('cropCancelBtn').addEventListener('click', function () { $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); });
-      $('cropZoom').addEventListener('input', function (e) { cropState.zoom = +e.target.value; $('zoomVal').textContent = Math.round(cropState.zoom * 100) + '%'; renderCropCanvas(false); }); $('cropBrightness').addEventListener('input', function (e) { cropState.brightness = +e.target.value; $('brightVal').textContent = e.target.value + '%'; renderCropCanvas(false); }); $('cropContrast').addEventListener('input', function (e) { cropState.contrast = +e.target.value; $('contrastVal').textContent = e.target.value + '%'; renderCropCanvas(false); });
-      $('cropRotateBtn').addEventListener('click', function () { cropState.rotation = (cropState.rotation + 90) % 360; renderCropCanvas(false); }); $('cropFlipBtn').addEventListener('click', function () { cropState.flipX *= -1; renderCropCanvas(false); }); $('cropResetBtn').addEventListener('click', function () { cropState.zoom = 1; cropState.panX = 0; cropState.panY = 0; cropState.rotation = 0; cropState.flipX = 1; cropState.brightness = 100; cropState.contrast = 100; renderCropCanvas(false); });
-      var cEl = $('cropCanvas'); cEl.addEventListener('mousedown', function (e) { cropState.dragging = true; cropState.lastX = e.clientX; cropState.lastY = e.clientY; }); window.addEventListener('mousemove', function (e) { if (!cropState.dragging) return; cropState.panX += e.clientX - cropState.lastX; cropState.panY += e.clientY - cropState.lastY; cropState.lastX = e.clientX; cropState.lastY = e.clientY; renderCropCanvas(false); }); window.addEventListener('mouseup', function () { cropState.dragging = false; });
-      $('cropApplyBtn').addEventListener('click', function () { var out = renderCropCanvas(true); if (!out) return; var dataUrl = out.toDataURL('image/jpeg', 0.8); if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kaydedildi'); } else if (cropState.mode === 'bg') { state.settings.backgroundImage = dataUrl; renderThemeAndBg(); persist('Arka plan kaydedildi'); } else if (cropState.mode === 'category' && cropState.targetCat) { state.settings.categoryImages[cropState.targetCat] = dataUrl; renderCategories(); renderCategoryImagesEditor(); persist('Kategori görseli kaydedildi'); } else $('prodImgUrl').value = dataUrl; $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); });
-      $('clearLogoBtn').addEventListener('click', function () { state.settings.logo = ''; renderBrand(); persist('Logo kaldırıldı'); }); $('clearBgImageBtn').addEventListener('click', function () { state.settings.backgroundImage = ''; renderThemeAndBg(); persist('Arka plan kaldırıldı'); });
-      $('setBgOpacity').addEventListener('input', function (e) { state.settings.bgOverlayOpacity = +e.target.value; $('bgOpacityVal').textContent = e.target.value + '%'; renderThemeAndBg(); }); $('saveThemeBtn').addEventListener('click', function () { state.settings.backgroundImage = $('setBgImageUrl').value.trim(); state.settings.bgOverlayOpacity = +$('setBgOpacity').value; renderThemeAndBg(); persist('Arka plan ve perde kaydedildi'); });
+      $('cropCloseBtn').addEventListener('click', function () { $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); });
+      $('cropCancelBtn').addEventListener('click', function () { $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); });
+      $('cropZoom').addEventListener('input', function (e) { cropState.zoom = +e.target.value; $('zoomVal').textContent = Math.round(cropState.zoom * 100) + '%'; renderCropCanvas(false); });
+      $('cropBrightness').addEventListener('input', function (e) { cropState.brightness = +e.target.value; $('brightVal').textContent = e.target.value + '%'; renderCropCanvas(false); });
+      $('cropContrast').addEventListener('input', function (e) { cropState.contrast = +e.target.value; $('contrastVal').textContent = e.target.value + '%'; renderCropCanvas(false); });
+      $('cropRotateBtn').addEventListener('click', function () { cropState.rotation = (cropState.rotation + 90) % 360; renderCropCanvas(false); });
+      $('cropFlipBtn').addEventListener('click', function () { cropState.flipX *= -1; renderCropCanvas(false); });
+      $('cropResetBtn').addEventListener('click', function () { cropState.zoom = 1; cropState.panX = 0; cropState.panY = 0; cropState.rotation = 0; cropState.flipX = 1; cropState.brightness = 100; cropState.contrast = 100; renderCropCanvas(false); });
+      var cEl = $('cropCanvas');
+      cEl.addEventListener('mousedown', function (e) { cropState.dragging = true; cropState.lastX = e.clientX; cropState.lastY = e.clientY; });
+      window.addEventListener('mousemove', function (e) { if (!cropState.dragging) return; cropState.panX += e.clientX - cropState.lastX; cropState.panY += e.clientY - cropState.lastY; cropState.lastX = e.clientX; cropState.lastY = e.clientY; renderCropCanvas(false); });
+      window.addEventListener('mouseup', function () { cropState.dragging = false; });
+      $('cropApplyBtn').addEventListener('click', function () { var out = renderCropCanvas(true); if (!out) return; var dataUrl = out.toDataURL('image/jpeg', 0.82); if (cropState.mode === 'logo') { state.settings.logo = dataUrl; renderBrand(); persist('Logo kaydedildi'); } else if (cropState.mode === 'bg') { state.settings.backgroundImage = dataUrl; renderThemeAndBg(); persist('Arka plan kaydedildi'); } else if (cropState.mode === 'category' && cropState.targetCat) { state.settings.categoryImages[cropState.targetCat] = dataUrl; renderCategories(); renderCategoryImagesEditor(); persist('Kategori görseli kaydedildi'); } else $('prodImgUrl').value = dataUrl; $('cropModal').classList.add('hidden'); $('cropModal').classList.remove('flex'); });
+      $('clearLogoBtn').addEventListener('click', function () { state.settings.logo = ''; renderBrand(); persist('Logo kaldırıldı'); });
+      $('clearBgImageBtn').addEventListener('click', function () { state.settings.backgroundImage = ''; renderThemeAndBg(); persist('Arka plan kaldırıldı'); });
+      $('setBgOpacity').addEventListener('input', function (e) { state.settings.bgOverlayOpacity = +e.target.value; $('bgOpacityVal').textContent = e.target.value + '%'; renderThemeAndBg(); });
+      $('saveThemeBtn').addEventListener('click', function () { state.settings.backgroundImage = $('setBgImageUrl').value.trim(); state.settings.bgOverlayOpacity = +$('setBgOpacity').value; renderThemeAndBg(); persist('Arka plan ve perde kaydedildi'); });
       $('qrGenBtn').addEventListener('click', function () { var u = $('qrUrlInput').value.trim(); if (u) { $('qrImg').src = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=' + encodeURIComponent(u); $('qrResult').classList.remove('hidden'); } });
       $('exportJsonBtn').addEventListener('click', function () { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' })); a.download = 'diyar-temizlik-yedek.json'; a.click(); });
       $('importJsonFile').addEventListener('change', function (e) { var f = e.target.files[0]; if (!f) return; var r = new FileReader(); r.onload = function (ev) { try { var d = JSON.parse(ev.target.result); if (d.settings && Array.isArray(d.products)) { state = normalize(d); renderAll(); renderAdminAll(); persist('Yedek yüklendi'); } } catch (_) { toast('Geçersiz yedek'); } }; r.readAsText(f); });
 
-      var cached = readLocalCache();
-      if (cached) { state = cached; lastJson = JSON.stringify(state); }
-      renderAll();
-      pull(!cached, false, false);
+      var cached = readLocalCache(); if (cached) { state = cached; lastJson = JSON.stringify(state); }
+      renderAll(); pull(!cached, false, false);
       setInterval(function () { if (!document.hidden && !isAdminAuth) pull(false, false, false); }, 60000);
       window.addEventListener('online', function () { pull(false, true, true); toast('Bağlantı geldi, eşitlendi'); });
     });
